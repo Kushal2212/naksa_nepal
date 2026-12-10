@@ -1,0 +1,43 @@
+"use client";
+
+import Link from "next/link";
+import { usePrefs } from "@/lib/store/prefs";
+import { translate } from "@/lib/i18n";
+
+export function Footer() {
+  const lang = usePrefs((s) => s.lang);
+  const t = (key: Parameters<typeof translate>[1]) => translate(lang, key);
+
+  return (
+    <footer className="site-footer">
+      <div className="wrap">
+        <div className="footer-grid">
+          <div>
+            <div className="footer-brand">नक्सा · Naksa</div>
+            <p className="footer-note">{t("footer.note")} {t("brand.tagline")}.</p>
+          </div>
+          <div className="footer-col">
+            <h4>{t("nav.play")}</h4>
+            <Link href="/play">{t("layer.provinces")}</Link>
+            <Link href="/play?layer=districts">{t("layer.districts")}</Link>
+            <Link href="/play?layer=hqs">{t("layer.hqs")}</Link>
+            <Link href="/play?layer=capitals">{t("layer.capitals")}</Link>
+          </div>
+          <div className="footer-col">
+            <h4>{t("nav.about")}</h4>
+            <Link href="/about">{t("about.boundariesTitle")}</Link>
+            <Link href="/about">{t("about.placesTitle")}</Link>
+            <Link href="/explore">{t("explore.title")}</Link>
+            <Link href="/stats">{t("stats.title")}</Link>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <span>{t("footer.data")}</span>
+          <span>
+            {t("footer.credit")} · <a href="https://kushal-dahal.com.np" target="_blank" rel="noopener noreferrer" className="footer-credit-link">Kushal Dahal</a> · kushal-dahal.com.np
+          </span>
+        </div>
+      </div>
+    </footer>
+  );
+}

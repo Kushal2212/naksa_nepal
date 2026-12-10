@@ -1,0 +1,629 @@
+{
+  "Phungling, Taplejung, Nepal": {
+    "lat": 27.3586978,
+    "lon": 87.6727257,
+    "osmName": "फुङलिङ",
+    "displayName": "फुङलिङ, फुङलिङ नगरपालिका, ताप्लेजुङ, कोशी प्रदेश, 57500, नेपाल",
+    "neName": "फुङलिङ",
+    "type": "town"
+  },
+  "Phidim, Panchthar, Nepal": {
+    "lat": 27.1441345,
+    "lon": 87.7660956,
+    "osmName": "फिदिम",
+    "displayName": "फिदिम, फिदिम नगरपालिका, पाँचथर जिल्ला, कोशी प्रदेश, नेपाल",
+    "neName": "फिदिम",
+    "type": "town"
+  },
+  "Ilam, Ilam, Nepal": {
+    "lat": 26.9103896,
+    "lon": 87.9281937,
+    "osmName": "इलाम",
+    "displayName": "इलाम, इलाम नगरपालिका, इलाम जिल्ला, कोशी प्रदेश, 57300, नेपाल",
+    "neName": "इलाम",
+    "type": "town"
+  },
+  "Chandragadhi, Jhapa, Nepal": {
+    "lat": 26.5675056,
+    "lon": 88.0688835,
+    "osmName": "चन्द्रगढी",
+    "displayName": "चन्द्रगढी, Bhadrapur-07, भद्रपुर, भद्रपुर नगरपालिका, झापा जिल्ला, कोशी प्रदेश, नेपाल",
+    "neName": "चन्द्रगढी",
+    "type": "suburb"
+  },
+  "Biratnagar, Morang, Nepal": {
+    "lat": 26.4623007,
+    "lon": 87.281617,
+    "osmName": "बिराटनगर महानगरपालिका",
+    "displayName": "बिराटनगर महानगरपालिका, मोरङ जिल्ला, कोशी प्रदेश, 56613, नेपाल",
+    "neName": "बिराटनगर महानगरपालिका",
+    "type": "administrative"
+  },
+  "Inaruwa, Sunsari, Nepal": {
+    "lat": 26.5999315,
+    "lon": 87.1680625,
+    "osmName": "इनरुवा नगरपालिका",
+    "displayName": "इनरुवा नगरपालिका, सुनसरी जिल्ला, कोशी प्रदेश, नेपाल",
+    "neName": "इनरुवा नगरपालिका",
+    "type": "administrative"
+  },
+  "Dhankuta, Dhankuta, Nepal": {
+    "lat": 26.9825083,
+    "lon": 87.3451034,
+    "osmName": "धनकुटा",
+    "displayName": "धनकुटा, धनकुटा नगरपालिका, धनकुटा, कोशी प्रदेश, 56800, नेपाल",
+    "neName": "धनकुटा",
+    "type": "town"
+  },
+  "Myanglung, Terhathum, Nepal": {
+    "lat": 27.1200086,
+    "lon": 87.5364049,
+    "osmName": "Myanglung Municipal Office",
+    "displayName": "Myanglung Municipal Office, Myanglung-BusPark-Okhre, Loktantrik Chok, Myanglung-02, म्याङलुङ, म्याङलुङ नगरपालिका, तेह्रथुम, कोशी प्रदेश, नेपाल",
+    "neName": null,
+    "type": "government"
+  },
+  "Khandbari, Sankhuwasabha, Nepal": {
+    "lat": 27.3666794,
+    "lon": 87.2067999,
+    "osmName": "खाँदबारी नगरपालिका",
+    "displayName": "खाँदबारी नगरपालिका, सङ्खुवासभा, कोशी प्रदेश, नेपाल",
+    "neName": "खाँदबारी नगरपालिका",
+    "type": "administrative"
+  },
+  "Bhojpur, Bhojpur, Nepal": {
+    "lat": 27.1879842,
+    "lon": 87.0498443,
+    "osmName": "भोजपुर नगरपालिका",
+    "displayName": "भोजपुर नगरपालिका, भोजपुर जिल्ला, कोशी प्रदेश, नेपाल",
+    "neName": "भोजपुर नगरपालिका",
+    "type": "administrative"
+  },
+  "Salleri, Solukhumbu, Nepal": {
+    "lat": 27.5034009,
+    "lon": 86.5860388,
+    "osmName": "सल्लेरी",
+    "displayName": "सल्लेरी, सोलुदुधकुण्ड नगरपालिका, सोलुखुम्बु जिल्ला, कोशी प्रदेश, 50600, नेपाल",
+    "neName": "सल्लेरी",
+    "type": "town"
+  },
+  "Diktel, Khotang, Nepal": {
+    "lat": 27.213278,
+    "lon": 86.793175,
+    "osmName": "दिक्तेल",
+    "displayName": "दिक्तेल, Diktel Rupakot Majhuwagadhi-01, दिक्तेल रुपाकोट मझुवागढी नगरपालिका, खोटाङ जिल्ला, कोशी प्रदेश, नेपाल",
+    "neName": "दिक्तेल",
+    "type": "suburb"
+  },
+  "Okhaldhunga, Nepal": {
+    "lat": 27.3363024,
+    "lon": 86.4489456,
+    "osmName": "ओखलढुङ्गा जिल्ला",
+    "displayName": "ओखलढुङ्गा जिल्ला, कोशी प्रदेश, नेपाल",
+    "neName": "ओखलढुङ्गा जिल्ला",
+    "type": "administrative"
+  },
+  "Gaighat, Udayapur, Nepal": {
+    "lat": 26.7931894,
+    "lon": 86.7001651,
+    "osmName": "DIPROSC, Gaighat - Udhayapur",
+    "displayName": "DIPROSC, Gaighat - Udhayapur, Namuna Marg, Triyuga-11, त्रियुगा नगरपालिका, उदयपुर जिल्ला, कोशी प्रदेश, 56300, नेपाल",
+    "neName": null,
+    "type": "bank"
+  },
+  "Rajbiraj, Saptari, Nepal": {
+    "lat": 26.539598,
+    "lon": 86.74855,
+    "osmName": "राजविराज नगरपालिका",
+    "displayName": "राजविराज नगरपालिका, सप्तरी जिल्ला, मधेश प्रदेश, 54600, नेपाल",
+    "neName": "राजविराज नगरपालिका",
+    "type": "administrative"
+  },
+  "Siraha, Nepal": {
+    "lat": 26.7416703,
+    "lon": 86.3494352,
+    "osmName": "सिराहा जिल्ला",
+    "displayName": "सिराहा जिल्ला, मधेश प्रदेश, नेपाल",
+    "neName": "सिराहा जिल्ला",
+    "type": "administrative"
+  },
+  "Janakpur, Dhanusha, Nepal": {
+    "lat": 26.7284541,
+    "lon": 85.9249005,
+    "osmName": "जनकपुर",
+    "displayName": "जनकपुर, जनकपुर उपमहानगरपालिका, धनुषा जिल्ला, मधेश प्रदेश, नेपाल",
+    "neName": "जनकपुर",
+    "type": "city"
+  },
+  "Jaleshwar, Mahottari, Nepal": {
+    "lat": 26.649191,
+    "lon": 85.800087,
+    "osmName": "जलेश्वर",
+    "displayName": "जलेश्वर, जलेश्वर नगरपालिका, महोत्तरी जिल्ला, मधेश प्रदेश, 45700, नेपाल",
+    "neName": "जलेश्वर",
+    "type": "town"
+  },
+  "Malangwa, Sarlahi, Nepal": {
+    "lat": 26.858263,
+    "lon": 85.5586014,
+    "osmName": "Prabi Malangwa 3 Sarlahi",
+    "displayName": "Prabi Malangwa 3 Sarlahi, NH32, Malangawa-09, मलंगवा नगरपालिका, Bhaktipur, सर्लाही जिल्ला, मधेश प्रदेश, नेपाल",
+    "neName": null,
+    "type": "school"
+  },
+  "Gaur, Rautahat, Nepal": {
+    "lat": 26.7660963,
+    "lon": 85.2749238,
+    "osmName": "गौर",
+    "displayName": "गौर, गौर नगरपालिका, रौतहट जिल्ला, मधेश प्रदेश, नेपाल",
+    "neName": "गौर",
+    "type": "town"
+  },
+  "Kalaiya, Bara, Nepal": {
+    "lat": 27.032719,
+    "lon": 85.00219,
+    "osmName": "कलैया उपमहानगरपालिका",
+    "displayName": "कलैया उपमहानगरपालिका, बारा जिल्ला, मधेश प्रदेश, नेपाल",
+    "neName": "कलैया उपमहानगरपालिका",
+    "type": "administrative"
+  },
+  "Birgunj, Parsa, Nepal": {
+    "lat": 27.0135196,
+    "lon": 84.8763804,
+    "osmName": "वीरगञ्ज",
+    "displayName": "वीरगञ्ज, बीरगन्ज महानगरपालिका, पर्सा जिल्ला, मधेश प्रदेश, 44300, नेपाल",
+    "neName": "वीरगञ्ज",
+    "type": "city"
+  },
+  "Sindhulimadhi, Sindhuli, Nepal": {
+    "lat": 27.2042794,
+    "lon": 85.9126894,
+    "osmName": "Nepal",
+    "displayName": "Nepal, Bank Road, Sindhuli Bazar 2, Kamalamai-06, सिन्धुलीमाढी, कमलामाई नगरपालिका, सिन्धुली जिल्ला, बागमती प्रदेश, 45900, नेपाल",
+    "neName": "Nepal",
+    "type": "community_centre"
+  },
+  "Manthali, Ramechhap, Nepal": {
+    "lat": 27.3816177,
+    "lon": 86.0607558,
+    "osmName": "मन्थली",
+    "displayName": "मन्थली, मन्थली नगरपालिका, रामेछाप जिल्ला, बागमती प्रदेश, नेपाल",
+    "neName": "मन्थली",
+    "type": "town"
+  },
+  "Charikot, Dolakha, Nepal": {
+    "lat": 27.6635631,
+    "lon": 86.0488323,
+    "osmName": "भिमेश्वर",
+    "displayName": "भिमेश्वर, भीमेश्वर नगरपालिका, दोलखा जिल्ला, बागमती प्रदेश, 45500, नेपाल",
+    "neName": "भिमेश्वर",
+    "type": "town"
+  },
+  "Chautara, Sindhupalchok, Nepal": {
+    "lat": 27.7513265,
+    "lon": 85.7267833,
+    "osmName": "चौतारा साँगाचोकगढी नगरपालिका",
+    "displayName": "चौतारा साँगाचोकगढी नगरपालिका, सिन्धुपाल्चोक जिल्ला, बागमती प्रदेश, 45300, नेपाल",
+    "neName": "चौतारा साँगाचोकगढी नगरपालिका",
+    "type": "administrative"
+  },
+  "Dhulikhel, Kavrepalanchok, Nepal": {
+    "lat": 27.618921,
+    "lon": 85.552917,
+    "osmName": "धुलिखेल",
+    "displayName": "धुलिखेल, दुधौली नगरपालिका, काभ्रेपलाञ्चोक जिल्ला, बागमती प्रदेश, 09771, नेपाल",
+    "neName": "धुलिखेल",
+    "type": "city"
+  },
+  "Patan, Lalitpur, Nepal": {
+    "lat": 27.6765635,
+    "lon": 85.3166069,
+    "osmName": "ललितपुर",
+    "displayName": "ललितपुर, ललितपुर महानगरपालिका, ललितपुर जिल्ला, बागमती प्रदेश, 44707, नेपाल",
+    "neName": "ललितपुर",
+    "type": "city"
+  },
+  "Bhaktapur, Nepal": {
+    "lat": 27.6711133,
+    "lon": 85.4261675,
+    "osmName": "भक्तपुर",
+    "displayName": "भक्तपुर, भक्तपुर नगरपालिका, भक्तपुर जिल्ला, बागमती प्रदेश, 89130, नेपाल",
+    "neName": "भक्तपुर",
+    "type": "city"
+  },
+  "Kathmandu, Nepal": {
+    "lat": 27.708317,
+    "lon": 85.3205817,
+    "osmName": "काठमाडौँ महानगरपालिका",
+    "displayName": "काठमाडौँ महानगरपालिका, काठमाडौं जिल्ला, बागमती प्रदेश, नेपाल",
+    "neName": "काठमाडौँ महानगरपालिका",
+    "type": "administrative"
+  },
+  "Bidur, Nuwakot, Nepal": {
+    "lat": 27.89526,
+    "lon": 85.146446,
+    "osmName": "बिदुर",
+    "displayName": "बिदुर, बिदुर नगरपालिका, नुवाकोट जिल्ला, बागमती प्रदेश, 44900, नेपाल",
+    "neName": "बिदुर",
+    "type": "town"
+  },
+  "Dhunche, Rasuwa, Nepal": {
+    "lat": 28.1127948,
+    "lon": 85.2960583,
+    "osmName": "धुन्चे",
+    "displayName": "धुन्चे, Gosaikunda-06, गोसाइँकुण्ड, गोसाइँकुण्ड गाउँपालिका, रसुवा जिल्ला, बागमती प्रदेश, नेपाल",
+    "neName": "धुन्चे",
+    "type": "suburb"
+  },
+  "Dhading Besi, Nepal": {
+    "lat": 27.9116035,
+    "lon": 84.8931152,
+    "osmName": "धादिंग बेंसी",
+    "displayName": "धादिंग बेंसी, Nilkantha-03, नीलकण्ठ, नीलकण्ठ नगरपालिका, धादिङ जिल्ला, बागमती प्रदेश, नेपाल",
+    "neName": "धादिंग बेंसी",
+    "type": "suburb"
+  },
+  "Hetauda, Makwanpur, Nepal": {
+    "lat": 27.4295853,
+    "lon": 85.0326586,
+    "osmName": "हेटौँडा",
+    "displayName": "हेटौँडा, हेटौँडा उपमहानगरपालिका, मकवानपुर जिल्ला, बागमती प्रदेश, 44107, नेपाल",
+    "neName": "हेटौँडा",
+    "type": "city"
+  },
+  "Bharatpur, Chitwan, Nepal": {
+    "lat": 27.6811896,
+    "lon": 84.4301652,
+    "osmName": "भरतपुर",
+    "displayName": "भरतपुर, चितवन जिल्ला, बागमती प्रदेश, 44207, नेपाल",
+    "neName": "भरतपुर",
+    "type": "city"
+  },
+  "Gorkha, Gorkha, Nepal": {
+    "lat": 27.9774672,
+    "lon": 84.6048187,
+    "osmName": "गोरखा",
+    "displayName": "गोरखा, गण्डकी प्रदेश, नेपाल",
+    "neName": "गोरखा",
+    "type": "administrative"
+  },
+  "Besisahar, Lamjung, Nepal": {
+    "lat": 28.231316,
+    "lon": 84.376144,
+    "osmName": "बेसीसहर",
+    "displayName": "बेसीसहर, Besishahar, लमजुङ, गण्डकी प्रदेश, 33600, नेपाल",
+    "neName": "बेसीसहर",
+    "type": "town"
+  },
+  "Chame, Manang, Nepal": {
+    "lat": 28.5507325,
+    "lon": 84.2423535,
+    "osmName": "Chame",
+    "displayName": "Chame, मनाङ, गण्डकी प्रदेश, नेपाल",
+    "neName": "Chame",
+    "type": "village"
+  },
+  "Pokhara, Kaski, Nepal": {
+    "lat": 28.209538,
+    "lon": 83.991402,
+    "osmName": "पोखरा महानगरपालिका",
+    "displayName": "पोखरा महानगरपालिका, कास्की, गण्डकी प्रदेश, नेपाल",
+    "neName": "पोखरा महानगरपालिका",
+    "type": "administrative"
+  },
+  "Damauli, Tanahun, Nepal": {
+    "lat": 27.9828293,
+    "lon": 84.2655773,
+    "osmName": "Damauli Forest",
+    "displayName": "Damauli Forest, Byas-04, व्यास (दमौली), Byas, तनहुँ जिल्ला, गण्डकी प्रदेश, नेपाल",
+    "neName": null,
+    "type": "wood"
+  },
+  "Putalibazar, Syangja, Nepal": {
+    "lat": 28.0980009,
+    "lon": 83.8747285,
+    "osmName": "पुतलीबजार",
+    "displayName": "पुतलीबजार, Putalibazar, स्याङ्जा, गण्डकी प्रदेश, 33800, नेपाल",
+    "neName": "पुतलीबजार",
+    "type": "town"
+  },
+  "Kushma, Parbat, Nepal": {
+    "lat": 28.2339254,
+    "lon": 83.6860455,
+    "osmName": "Kushma",
+    "displayName": "Kushma, पर्वत, गण्डकी प्रदेश, 33400, नेपाल",
+    "neName": null,
+    "type": "administrative"
+  },
+  "Baglung, Nepal": {
+    "lat": 28.3562467,
+    "lon": 83.1426241,
+    "osmName": "बागलुङ",
+    "displayName": "बागलुङ, गण्डकी प्रदेश, नेपाल",
+    "neName": "बागलुङ",
+    "type": "administrative"
+  },
+  "Beni, Myagdi, Nepal": {
+    "lat": 28.344498,
+    "lon": 83.566635,
+    "osmName": "Beni",
+    "displayName": "Beni, म्याग्दी, गण्डकी प्रदेश, नेपाल",
+    "neName": "Beni",
+    "type": "town"
+  },
+  "Jomsom, Mustang, Nepal": {
+    "lat": 28.7838097,
+    "lon": 83.7304953,
+    "osmName": "Jomsom",
+    "displayName": "Jomsom, Gharapjhong, मुस्ताङ, गण्डकी प्रदेश, नेपाल",
+    "neName": "Jomsom",
+    "type": "village"
+  },
+  "Kawasoti, Nawalpur, Nepal": {
+    "lat": 27.6415327,
+    "lon": 84.1251637,
+    "osmName": "Kawasoti",
+    "displayName": "Kawasoti, नवलपुर जिल्ला, गण्डकी प्रदेश, नेपाल",
+    "neName": null,
+    "type": "town"
+  },
+  "Tansen, Palpa, Nepal": {
+    "lat": 27.866366,
+    "lon": 83.5469084,
+    "osmName": "तानसेन",
+    "displayName": "तानसेन, Tansen, पाल्पा, लुम्बिनी प्रदेश, 22400, नेपाल",
+    "neName": "तानसेन",
+    "type": "town"
+  },
+  "Ramgram, Parasi, Nepal": {
+    "lat": 27.5341293,
+    "lon": 83.6676038,
+    "osmName": "Nepal Telecome Association",
+    "displayName": "Nepal Telecome Association, Madhan Bhandari Road, Agriculture land, Ramgram-02, Sunwal, Ramgram, नवलपरासी पश्चिम, लुम्बिनी प्रदेश, 33007, नेपाल",
+    "neName": null,
+    "type": "telecommunication"
+  },
+  "Siddharthanagar, Rupandehi, Nepal": {
+    "lat": 27.5116352,
+    "lon": 83.4528807,
+    "osmName": "सिद्धार्थनगर",
+    "displayName": "सिद्धार्थनगर, Siddharthanagar, रुपन्देही, लुम्बिनी प्रदेश, 32900, नेपाल",
+    "neName": "सिद्धार्थनगर",
+    "type": "town"
+  },
+  "Taulihawa, Kapilvastu, Nepal": {
+    "lat": 27.5436472,
+    "lon": 83.0525748,
+    "osmName": "कपिलवस्तु",
+    "displayName": "कपिलवस्तु, Kapilbastu, कपिलवस्तु, लुम्बिनी प्रदेश, नेपाल",
+    "neName": "कपिलवस्तु",
+    "type": "town"
+  },
+  "Sandhikharka, Arghakhanchi, Nepal": {
+    "lat": 27.975697,
+    "lon": 83.127113,
+    "osmName": "सन्धिखर्क",
+    "displayName": "सन्धिखर्क, Sandhikharka, अर्घाखाँची, लुम्बिनी प्रदेश, 32700, नेपाल",
+    "neName": "सन्धिखर्क",
+    "type": "town"
+  },
+  "Tamghas, Gulmi, Nepal": {
+    "lat": 28.0687018,
+    "lon": 83.248442,
+    "osmName": "तम्घास",
+    "displayName": "तम्घास, Resunga, गुल्मी, लुम्बिनी प्रदेश, नेपाल",
+    "neName": "तम्घास",
+    "type": "town"
+  },
+  "Rukumkot, Rukum, Nepal": {
+    "lat": 28.6254129,
+    "lon": 82.601069,
+    "osmName": "Rukumkot",
+    "displayName": "Rukumkot, Sisne, पूर्वी रुकुम, लुम्बिनी प्रदेश, नेपाल",
+    "neName": null,
+    "type": "village"
+  },
+  "Liwang, Rolpa, Nepal": {
+    "lat": 28.3034253,
+    "lon": 82.6370932,
+    "osmName": "लिवाङ्",
+    "displayName": "लिवाङ्, रोल्पा, लुम्बिनी प्रदेश, नेपाल",
+    "neName": "लिवाङ्",
+    "type": "town"
+  },
+  "Pyuthan Khalanga, Pyuthan, Nepal": null,
+  "Pyuthan Khalanga, Nepal": null,
+  "Ghorahi, Dang, Nepal": {
+    "lat": 28.0393605,
+    "lon": 82.4866861,
+    "osmName": "घोराही",
+    "displayName": "घोराही, दाङ देउखुरी, लुम्बिनी प्रदेश, 22415, नेपाल",
+    "neName": "घोराही",
+    "type": "city"
+  },
+  "Nepalgunj, Banke, Nepal": {
+    "lat": 28.1023045,
+    "lon": 81.6622794,
+    "osmName": "Nepalgunj Airport",
+    "displayName": "Nepalgunj Airport, Airport Road, Manikapur, Nepalgunj-20, नेपालगञ्ज, NSMC-24 | Khas Karkando, बाँके, लुम्बिनी प्रदेश, 22010, नेपाल",
+    "neName": "Nepalgunj Airport",
+    "type": "aerodrome"
+  },
+  "Gulariya, Bardiya, Nepal": {
+    "lat": 28.2099982,
+    "lon": 81.360711,
+    "osmName": "गुलरिया",
+    "displayName": "गुलरिया, बर्दिया, लुम्बिनी प्रदेश, 21800, नेपाल",
+    "neName": "गुलरिया",
+    "type": "administrative"
+  },
+  "Musikot, Rukum, Nepal": {
+    "lat": 28.6292298,
+    "lon": 82.455626,
+    "osmName": "मुसिकोट",
+    "displayName": "मुसिकोट, Musikot, पश्चिमी रुकुम, कर्णाली प्रदेश, 22000, नेपाल",
+    "neName": "मुसिकोट",
+    "type": "town"
+  },
+  "Salyan Khalanga, Salyan, Nepal": {
+    "lat": 28.376621,
+    "lon": 82.1616243,
+    "osmName": "सल्यान खलङ्गा",
+    "displayName": "सल्यान खलङ्गा, Sharada, सल्यान, कर्णाली प्रदेश, नेपाल",
+    "neName": "सल्यान खलङ्गा",
+    "type": "town"
+  },
+  "Birendranagar, Surkhet, Nepal": {
+    "lat": 28.595387,
+    "lon": 81.628494,
+    "osmName": "वीरेन्द्रनगर",
+    "displayName": "वीरेन्द्रनगर, Birendranagar, सुर्खेत, कर्णाली प्रदेश, 21700, नेपाल",
+    "neName": "वीरेन्द्रनगर",
+    "type": "city"
+  },
+  "Khalanga, Jajarkot, Nepal": {
+    "lat": 28.6988942,
+    "lon": 82.200159,
+    "osmName": "Jajarkot CDO Office",
+    "displayName": "Jajarkot CDO Office, Khalanga, NH57, Bheri-04, जाजरकोट, Bheri, जाजरकोट, कर्णाली प्रदेश, 21500, नेपाल",
+    "neName": null,
+    "type": "government"
+  },
+  "Narayan, Dailekh, Nepal": {
+    "lat": 28.8776184,
+    "lon": 81.7394918,
+    "osmName": "Narayan",
+    "displayName": "Narayan, दैलेख, कर्णाली प्रदेश, नेपाल",
+    "neName": "Narayan",
+    "type": "administrative"
+  },
+  "Dunai, Dolpa, Nepal": {
+    "lat": 28.9542898,
+    "lon": 82.8942231,
+    "osmName": "Dunai",
+    "displayName": "Dunai, Thuli Bheri-03, Thuibheri, Thuli Bheri, डोल्पा, कर्णाली प्रदेश, नेपाल",
+    "neName": "Dunai",
+    "type": "suburb"
+  },
+  "Jumla, Nepal": {
+    "lat": 29.2388968,
+    "lon": 82.1979992,
+    "osmName": "जुम्ला",
+    "displayName": "जुम्ला, कर्णाली प्रदेश, 21200, नेपाल",
+    "neName": "जुम्ला",
+    "type": "administrative"
+  },
+  "Manma, Kalikot, Nepal": {
+    "lat": 29.1503646,
+    "lon": 81.612609,
+    "osmName": "dolpa",
+    "displayName": "dolpa, Khandachakra, कालीकोट, कर्णाली प्रदेश, 21300, नेपाल",
+    "neName": "dolpa",
+    "type": "town"
+  },
+  "Gamgadhi, Mugu, Nepal": {
+    "lat": 29.548027,
+    "lon": 82.154404,
+    "osmName": "गामगढीं",
+    "displayName": "गामगढीं, Chhayanath Rara, मुगु, कर्णाली प्रदेश, 21100, नेपाल",
+    "neName": "गामगढीं",
+    "type": "village"
+  },
+  "Simikot, Humla, Nepal": {
+    "lat": 29.9728637,
+    "lon": 81.8201602,
+    "osmName": "सिमिकोट",
+    "displayName": "सिमिकोट, Simkot, हुम्ला, कर्णाली प्रदेश, नेपाल",
+    "neName": "सिमिकोट",
+    "type": "town"
+  },
+  "Chainpur, Bajhang, Nepal": {
+    "lat": 29.5508851,
+    "lon": 81.1963195,
+    "osmName": "Chainpur",
+    "displayName": "Chainpur, JayaPrithvi, बझाङ, सुदूरपश्चिम प्रदेश, नेपाल",
+    "neName": "Chainpur",
+    "type": "town"
+  },
+  "Martadi, Bajura, Nepal": {
+    "lat": 29.458003,
+    "lon": 81.4795125,
+    "osmName": "Martadi",
+    "displayName": "Martadi, Badimalika, बाजुरा, सुदूरपश्चिम प्रदेश, 10600, नेपाल",
+    "neName": "Martadi",
+    "type": "village"
+  },
+  "Mangalsen, Achham, Nepal": {
+    "lat": 29.1409232,
+    "lon": 81.2564508,
+    "osmName": "Mangalsen",
+    "displayName": "Mangalsen, अछाम, सुदूरपश्चिम प्रदेश, नेपाल",
+    "neName": "Mangalsen",
+    "type": "town"
+  },
+  "Dipayal Silgadhi, Doti, Nepal": {
+    "lat": 29.2622053,
+    "lon": 80.9362609,
+    "osmName": "दिपायल सिलगढी विमानस्थल",
+    "displayName": "दिपायल सिलगढी विमानस्थल, NH65, Dumri, Dipayal Silgadi-02, दिपायल, Dipayal Silgadi, डोटी, सुदूरपश्चिम प्रदेश, नेपाल",
+    "neName": "दिपायल सिलगढी विमानस्थल",
+    "type": "aerodrome"
+  },
+  "Dhangadhi, Kailali, Nepal": {
+    "lat": 28.703304,
+    "lon": 80.567017,
+    "osmName": "धनगढी",
+    "displayName": "धनगढी, Dhangadhi, कैलाली, सुदूरपश्चिम प्रदेश, नेपाल",
+    "neName": "धनगढी",
+    "type": "city"
+  },
+  "Bhimdatta, Kanchanpur, Nepal": {
+    "lat": 28.9665746,
+    "lon": 80.1785465,
+    "osmName": "भिमदत्त",
+    "displayName": "भिमदत्त, कञ्चनपुर जिल्ला, सुदूरपश्चिम प्रदेश, 10400, नेपाल",
+    "neName": "भिमदत्त",
+    "type": "city"
+  },
+  "Dadeldhura, Nepal": {
+    "lat": 29.2091933,
+    "lon": 80.5008657,
+    "osmName": "डडेलधुरा",
+    "displayName": "डडेलधुरा, सुदूरपश्चिम प्रदेश, 10300, नेपाल",
+    "neName": "डडेलधुरा",
+    "type": "administrative"
+  },
+  "Baitadi, Nepal": {
+    "lat": 29.5086945,
+    "lon": 80.5585666,
+    "osmName": "बैतडी",
+    "displayName": "बैतडी, सुदूरपश्चिम प्रदेश, नेपाल",
+    "neName": "बैतडी",
+    "type": "administrative"
+  },
+  "Khalanga, Darchula, Nepal": {
+    "lat": 29.8435629,
+    "lon": 80.5398695,
+    "osmName": "Khalanga",
+    "displayName": "Khalanga, Mahakali, दार्चुला, सुदूरपश्चिम प्रदेश, नेपाल",
+    "neName": null,
+    "type": "town"
+  },
+  "Deukhuri, Dang, Nepal": null,
+  "Deukhuri, Nepal": {
+    "lat": 29.8546252,
+    "lon": 81.8904384,
+    "osmName": "Deukhuri",
+    "displayName": "Deukhuri, Kharpunath-01, Gopka, Kharpunath, हुम्ला, कर्णाली प्रदेश, नेपाल",
+    "neName": null,
+    "type": "hamlet"
+  },
+  "Godawari, Kailali, Nepal": {
+    "lat": 28.86243,
+    "lon": 80.5816392,
+    "osmName": "Godawari",
+    "displayName": "Godawari, कैलाली, सुदूरपश्चिम प्रदेश, नेपाल",
+    "neName": "Godawari",
+    "type": "administrative"
+  }
+}

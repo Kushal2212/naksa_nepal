@@ -1,0 +1,382 @@
+{
+ "taplejung": {
+  "lat": 27.36234,
+  "lon": 87.66599,
+  "place": "Phungling"
+ },
+ "panchthar": {
+  "lat": 27.14556,
+  "lon": 87.76698,
+  "place": "Phidim"
+ },
+ "ilam": {
+  "lat": 26.90943,
+  "lon": 87.92824,
+  "place": "Il\u0101m"
+ },
+ "jhapa": {
+  "lat": 26.585,
+  "lon": 88.06,
+  "place": "Chandra Garhi"
+ },
+ "morang": {
+  "lat": 26.45505,
+  "lon": 87.27007,
+  "place": "Biratnagar"
+ },
+ "sunsari": {
+  "lat": 26.60675,
+  "lon": 87.1478,
+  "place": "Inaruwa"
+ },
+ "dhankuta": {
+  "lat": 26.98333,
+  "lon": 87.33333,
+  "place": "Dhankut\u0101"
+ },
+ "terhathum": {
+  "lat": 27.11571,
+  "lon": 87.54184,
+  "place": "Myanglung"
+ },
+ "sankhuwasabha": {
+  "lat": 27.37647,
+  "lon": 87.20773,
+  "place": "Kh\u0101\u0303db\u0101ri\u0307\u0304"
+ },
+ "bhojpur": {
+  "lat": 27.1715,
+  "lon": 87.04607,
+  "place": "Bhojpur"
+ },
+ "solukhumbu": {
+  "lat": 27.50383,
+  "lon": 86.58605,
+  "place": "Salleri\u0307\u0304"
+ },
+ "khotang": {
+  "lat": 27.21586,
+  "lon": 86.79398,
+  "place": "Diktel Baj\u0101r"
+ },
+ "okhaldhunga": {
+  "lat": 27.31134,
+  "lon": 86.50471,
+  "place": "Okhal\u1e0dhu\u1e45g\u0101"
+ },
+ "udayapur": {
+  "lat": 26.79167,
+  "lon": 86.69923,
+  "place": "G\u0101i\u0307\u0304gh\u0101\u1e6d"
+ },
+ "saptari": {
+  "lat": 26.53968,
+  "lon": 86.74796,
+  "place": "R\u0101jbir\u0101j"
+ },
+ "siraha": {
+  "lat": 26.65422,
+  "lon": 86.20795,
+  "place": "Siraha"
+ },
+ "dhanusha": {
+  "lat": 26.72882,
+  "lon": 85.92628,
+  "place": "Janakpur"
+ },
+ "mahottari": {
+  "lat": 26.64874,
+  "lon": 85.79996,
+  "place": "Jaleshwar"
+ },
+ "sarlahi": {
+  "lat": 26.85622,
+  "lon": 85.56032,
+  "place": "Mala\u1e45gaw\u0101"
+ },
+ "rautahat": {
+  "lat": 26.76371,
+  "lon": 85.27659,
+  "place": "Gaur"
+ },
+ "bara": {
+  "lat": 27.03226,
+  "lon": 85.00264,
+  "place": "Kalaiy\u0101"
+ },
+ "parsa": {
+  "lat": 27.01736,
+  "lon": 84.88047,
+  "place": "Birga\u00f1j"
+ },
+ "sindhuli": {
+  "lat": 27.21166,
+  "lon": 85.90837,
+  "place": "Sindhulimadhi"
+ },
+ "ramechhap": {
+  "lat": 27.38965,
+  "lon": 86.0617,
+  "place": "Manthali"
+ },
+ "dolakha": {
+  "lat": 27.66824,
+  "lon": 86.0519,
+  "place": "Chari\u0307\u0304ko\u1e6d"
+ },
+ "sindhupalchok": {
+  "lat": 27.7763,
+  "lon": 85.7127,
+  "place": "Chaut\u0101r\u0101"
+ },
+ "kavrepalanchok": {
+  "lat": 27.6221,
+  "lon": 85.54281,
+  "place": "Dhulikhel"
+ },
+ "lalitpur": {
+  "lat": 27.67658,
+  "lon": 85.31417,
+  "place": "P\u0101tan"
+ },
+ "bhaktapur": {
+  "lat": 27.67298,
+  "lon": 85.43005,
+  "place": "Bhaktapur"
+ },
+ "kathmandu": {
+  "lat": 27.70169,
+  "lon": 85.3206,
+  "place": "Kathmandu"
+ },
+ "nuwakot": {
+  "lat": 27.92981,
+  "lon": 85.15774,
+  "place": "Bidur"
+ },
+ "rasuwa": {
+  "lat": 28.11252,
+  "lon": 85.29923,
+  "place": "Dhunche"
+ },
+ "dhading": {
+  "lat": 27.91483,
+  "lon": 84.89997,
+  "place": "Dhading  Besi"
+ },
+ "makwanpur": {
+  "lat": 27.42839,
+  "lon": 85.03219,
+  "place": "Hetauda"
+ },
+ "chitwan": {
+  "lat": 27.68027,
+  "lon": 84.43647,
+  "place": "Bharatpur"
+ },
+ "gorkha": {
+  "lat": 28.00242,
+  "lon": 84.62009,
+  "place": "Gorkha"
+ },
+ "manang": {
+  "lat": 28.55369,
+  "lon": 84.25097,
+  "place": "Chame"
+ },
+ "kaski": {
+  "lat": 28.26689,
+  "lon": 83.96851,
+  "place": "Pokhara"
+ },
+ "tanahun": {
+  "lat": 27.97763,
+  "lon": 84.26486,
+  "place": "Damauli"
+ },
+ "syangja": {
+  "lat": 28.0955,
+  "lon": 83.87464,
+  "place": "Putalibazar"
+ },
+ "parbat": {
+  "lat": 28.22266,
+  "lon": 83.6826,
+  "place": "Kusma"
+ },
+ "baglung": {
+  "lat": 28.26728,
+  "lon": 83.59956,
+  "place": "B\u0101glu\u1e45"
+ },
+ "myagdi": {
+  "lat": 28.34664,
+  "lon": 83.56699,
+  "place": "Beni\u0307\u0304"
+ },
+ "mustang": {
+  "lat": 28.78442,
+  "lon": 83.733,
+  "place": "Jomsom"
+ },
+ "nawalpur": {
+  "lat": 27.62523,
+  "lon": 84.10939,
+  "place": "Kawasoti"
+ },
+ "palpa": {
+  "lat": 27.86655,
+  "lon": 83.54587,
+  "place": "T\u0101nsen"
+ },
+ "parasi": {
+  "lat": 27.532,
+  "lon": 83.66782,
+  "place": "Ramgram Parasi"
+ },
+ "rupandehi": {
+  "lat": 27.5,
+  "lon": 83.45,
+  "place": "Siddharthanagar"
+ },
+ "kapilvastu": {
+  "lat": 27.54563,
+  "lon": 83.05419,
+  "place": "Taulihaw\u0101"
+ },
+ "gulmi": {
+  "lat": 28.06754,
+  "lon": 83.24625,
+  "place": "Gulmi\u0307\u0304 Tamgh\u0101s"
+ },
+ "rukum-east": {
+  "lat": 28.62013,
+  "lon": 82.61745,
+  "place": "Rukumko\u1e6d"
+ },
+ "rolpa": {
+  "lat": 28.30213,
+  "lon": 82.63703,
+  "place": "Lib\u0101\u1e45"
+ },
+ "pyuthan": {
+  "lat": 28.08867,
+  "lon": 82.88427,
+  "place": "Py\u016bth\u0101n"
+ },
+ "dang": {
+  "lat": 28.04324,
+  "lon": 82.48625,
+  "place": "Ghorahi"
+ },
+ "banke": {
+  "lat": 28.05,
+  "lon": 81.61667,
+  "place": "Nepalgunj"
+ },
+ "bardiya": {
+  "lat": 28.2058,
+  "lon": 81.34532,
+  "place": "Gulariy\u0101"
+ },
+ "rukum-west": {
+  "lat": 28.62997,
+  "lon": 82.45602,
+  "place": "Musiko\u1e6d-Khala\u1e45g\u0101"
+ },
+ "salyan": {
+  "lat": 28.37858,
+  "lon": 82.1703,
+  "place": "Saly\u0101n"
+ },
+ "surkhet": {
+  "lat": 28.59669,
+  "lon": 81.61658,
+  "place": "Birendranagar"
+ },
+ "jajarkot": {
+  "lat": 28.69801,
+  "lon": 82.19554,
+  "place": "J\u0101jarko\u1e6d-Khala\u1e45g\u0101"
+ },
+ "dolpa": {
+  "lat": 28.95283,
+  "lon": 82.89424,
+  "place": "Dunai"
+ },
+ "jumla": {
+  "lat": 29.27472,
+  "lon": 82.18383,
+  "place": "Jumla"
+ },
+ "kalikot": {
+  "lat": 29.14582,
+  "lon": 81.59655,
+  "place": "Manma"
+ },
+ "mugu": {
+  "lat": 29.54759,
+  "lon": 82.15774,
+  "place": "Gamga\u1e0dhi\u0307\u0304"
+ },
+ "humla": {
+  "lat": 29.97142,
+  "lon": 81.81968,
+  "place": "Simiko\u1e6d"
+ },
+ "bajhang": {
+  "lat": 29.55637,
+  "lon": 81.19858,
+  "place": "Chainpur"
+ },
+ "bajura": {
+  "lat": 29.4576,
+  "lon": 81.48032,
+  "place": "M\u0101rta\u1e0di\u0307\u0304"
+ },
+ "achham": {
+  "lat": 29.14256,
+  "lon": 81.25908,
+  "place": "Mangalsen"
+ },
+ "doti": {
+  "lat": 29.26083,
+  "lon": 80.94,
+  "place": "Dipayal"
+ },
+ "kailali": {
+  "lat": 28.70159,
+  "lon": 80.58991,
+  "place": "Dhanga\u1e0dhi\u0307\u0304"
+ },
+ "kanchanpur": {
+  "lat": 28.96399,
+  "lon": 80.17715,
+  "place": "Bhimdatta"
+ },
+ "dadeldhura": {
+  "lat": 29.29922,
+  "lon": 80.58333,
+  "place": "Amarga\u1e0dhi\u0307\u0304"
+ },
+ "baitadi": {
+  "lat": 29.57113,
+  "lon": 80.43722,
+  "place": "Baitad\u012b"
+ },
+ "darchula": {
+  "lat": 29.83,
+  "lon": 80.55,
+  "place": "D\u0101rchul\u0101"
+ },
+ "deukhuri": {
+  "lat": 27.83043,
+  "lon": 82.72858,
+  "place": "Deukhuri"
+ },
+ "godawari-kailali": {
+  "lat": 28.86243,
+  "lon": 80.5816392,
+  "place": "Godawari"
+ }
+}
