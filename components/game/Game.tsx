@@ -362,7 +362,8 @@ export function Game({ config, daily = false, dailyDate }: GameProps) {
       if (current.difficulty !== "easy") return "none";
       if (current.layer === "provinces") return "provinces";
       if (current.layer === "districts") return "districts";
-      if (isPlaceLayer) return "provinces";
+      // Place layers print every HQ/capital name in easy mode, so province
+      // names would only collide with them. Keep the map to the answer labels.
       return "none";
     }
     // Easy "Name it" on a point layer keeps local context without printing the answer.

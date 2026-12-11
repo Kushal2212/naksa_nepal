@@ -392,15 +392,16 @@ export function NepalMap({
     />
   ));
 
-  const provinceLabels = labels !== "none" ? (
-    <g>
-      {geo.provinces.map((p) => (
-        <text key={p.id} x={p.centroid[0]} y={p.centroid[1]} className="province-label">
-          {p.name[lang]}
-        </text>
-      ))}
-    </g>
-  ) : null;
+  const provinceLabels =
+    labels === "provinces" || labels === "all" ? (
+      <g>
+        {geo.provinces.map((p) => (
+          <text key={p.id} x={p.centroid[0]} y={p.centroid[1]} className="province-label">
+            {p.name[lang]}
+          </text>
+        ))}
+      </g>
+    ) : null;
 
   const districtPaths = geo.districts.map((d) => (
     <g key={d.id}>
@@ -438,57 +439,21 @@ export function NepalMap({
     </g>
   ));
 
-  const districtLabels = labels !== "none" ? (
-    <g>
-      {geo.districts.map((d) => (
-        <text
-          key={d.id}
-          x={d.centroid[0]}
-          y={d.centroid[1]}
-          className={`district-label${VALLEY.includes(d.id) ? " is-valley" : ""}`}
-        >
-          {d.name[lang]}
-        </text>
-      ))}
-    </g>
-  ) : null;
-
-  const placeHits = markedPlaces || correct || highlight || wrong ? (
-    <g>
-      {places.map((p) => {
-        const state = stateFor(p.id, "place");
-        // Always show labels - no opacity-based hiding
-        const showLabel =
-          placeLabels ||
-          (labels === "all" && k > 1.3) ||
-          correct === p.id ||
-          (highlight === p.id && !hideHighlightLabel) ||
-          (layer === "capitals" && k > 1.1);
-        return (
-          <g key={p.id}>
-            <circle
-              cx={p.xy[0]}
-              cy={p.xy[1]}
-              r={12}
-              className="place-hit"
-              data-id={p.id}
-              role={interactive ? "button" : undefined}
-              tabIndex={interactive ? 0 : undefined}
-              aria-label={interactive ? placeText(p) : undefined}
-              onClick={(e) => {
-                e.stopPropagation();
-                handlePick(p.id);
-              }}
-              onPointerDown={(e) => e.stopPropagation()}
-              onKeyDown={(e) => onRegionKeyDown(e, p.id)}
-            >
-              <title>{placeText(p)}</title>
-            </circle>
-          </g>
-        );
-      })}
-    </g>
-  ) : null;
+  const districtLabels =
+    labels === "districts" || labels === "all" ? (
+      <g>
+        {geo.districts.map((d) => (
+          <text
+            key={d.id}
+            x={d.centroid[0]}
+            y={d.centroid[1]}
+            className={`district-label${VALLEY.includes(d.id) ? " is-valley" : ""}`}
+          >
+            {d.name[lang]}
+          </text>
+        ))}
+      </g>
+    ) : null;
 
   return (
     <div
@@ -534,19 +499,46 @@ export function NepalMap({
             </g>
           ) : null}
 
-          {markedPlaces || places.length ? (
+          {places.length ? (
             <g>
               {places.map((p) => {
                 const state = stateFor(p.id, "place");
-                // Always show labels - no opacity-based hiding based on zoom
                 const showLabel =
                   placeLabels ||
                   (labels === "all" && k > 1.3) ||
                   correct === p.id ||
                   (highlight === p.id && !hideHighlightLabel) ||
                   (layer === "capitals" && k > 1.1);
+                const active = state === "correct" || state === "target";
                 return (
-                  <g key={p.id}>
+                  <g key={p.id} className="place-marker" data-state={state}>
+                    {active ? (
+                      <circle
+                        className="place-halo"
+                        cx={p.xy[0]}
+                        cy={p.xy[1]}
+                        r={9}
+                        data-state={state}
+                      />
+                    ) : null}
+                    <circle
+                      className="place-dot"
+                      cx={p.xy[0]}
+                      cy={p.xy[1]}
+                      r={active ? 4.6 : 3.4}
+                      data-state={state}
+                      aria-hidden="true"
+                    />
+                    {showLabel ? (
+                      <text
+                        className="place-label"
+                        x={p.xy[0]}
+                        y={p.xy[1] - 7}
+                        textAnchor="middle"
+                      >
+                        {placeText(p)}
+                      </text>
+                    ) : null}
                     <circle
                       cx={p.xy[0]}
                       cy={p.xy[1]}
@@ -576,12 +568,12 @@ export function NepalMap({
       {showInset && valleyBox && (
         <div className="map-inset">
           <div className="inset-title">
-            <span>Kathmandu Valley ×6</span>
+            <span>{lang === "ne" ? "काठमाडौं उपत्यका ×6" : "Kathmandu Valley ×6"}</span>
           </div>
           <svg
             viewBox={`${valleyBox[0]} ${valleyBox[1]} ${valleyBox[2] - valleyBox[0]} ${valleyBox[3] - valleyBox[1]}`}
             role="group"
-            aria-label="Kathmandu Valley inset"
+            aria-label={lang === "ne" ? "काठमाडौं उपत्यका" : "Kathmandu Valley inset"}
           >
             {VALLEY.map((id) => {
               const d = districtById.get(id);
@@ -625,6 +617,8 @@ export function NepalMap({
           </svg>
         </div>
       )}
+
+      {children}
     </div>
   );
 }

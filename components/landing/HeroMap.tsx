@@ -58,49 +58,53 @@ export function HeroMap() {
   };
 
   return (
-    <div className="map-frame">
-      <NepalMap
-        geo={geo}
-        layer="hqs"
-        lang={lang}
-        labels="provinces"
-        tinted
-        showInset
-        showPlaces
-        interactive={!answered}
-        onPick={pick}
-        correct={answered ? TARGET : null}
-        wrong={wrongId}
-        dimOthers={answered}
-        ariaLabel={t("hero.find")}
-        className="hero-stage"
-      >
-        <div className="map-toolbar">
-          <span className="map-kicker">
-            <span className="dot" /> {t("layer.districts")} · 77
-          </span>
-        </div>
-
-        <div className="hero-question" aria-live="polite">
+    <div className="hero-map-stack">
+      <div className="hero-question" aria-live="polite">
+        <div className="hero-question-copy">
           <span className="eyebrow">{t("hero.find")}</span>
           <h2>{featureLabel(geo, "hqs", TARGET, lang)}</h2>
           {!answered ? <p className="hint">{t("hero.hint")}</p> : null}
-
-          {answered ? (
-            <>
-              <div className="hero-feedback" data-kind={correct ? "correct" : "wrong"}>
-                <span className="feedback-icon" aria-hidden="true">
-                  {correct ? <Check size={15} /> : <X size={15} />}
-                </span>
-                <span>{correct ? t("hero.answeredCorrect") : t("hero.answeredWrong")}</span>
-              </div>
-              <Link href="/play" className="btn btn-primary btn-sm" style={{ marginTop: 12 }}>
-                {t("hero.next")} <ArrowRight size={15} />
-              </Link>
-            </>
-          ) : null}
         </div>
-      </NepalMap>
+
+        {answered ? (
+          <div className="hero-question-result">
+            <div className="hero-feedback" data-kind={correct ? "correct" : "wrong"}>
+              <span className="feedback-icon" aria-hidden="true">
+                {correct ? <Check size={15} /> : <X size={15} />}
+              </span>
+              <span>{correct ? t("hero.answeredCorrect") : t("hero.answeredWrong")}</span>
+            </div>
+            <Link href="/play" className="btn btn-primary btn-sm">
+              {t("hero.next")} <ArrowRight size={15} />
+            </Link>
+          </div>
+        ) : null}
+      </div>
+
+      <div className="map-frame">
+        <NepalMap
+          geo={geo}
+          layer="hqs"
+          lang={lang}
+          labels={answered ? "none" : "provinces"}
+          tinted
+          showInset
+          showPlaces
+          interactive={!answered}
+          onPick={pick}
+          correct={answered ? TARGET : null}
+          wrong={wrongId}
+          dimOthers={answered}
+          ariaLabel={t("hero.find")}
+          className="hero-stage"
+        >
+          <div className="map-toolbar">
+            <span className="map-kicker">
+              <span className="dot" /> {t("layer.hqs")} · 77
+            </span>
+          </div>
+        </NepalMap>
+      </div>
     </div>
   );
 }

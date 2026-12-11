@@ -1,35 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { LiquidGlassTabBar } from "@/components/ui/liquid-glass-tab-bar";
+import { usePathname } from "next/navigation";
+import { BarChart3, CalendarDays, Compass, Info, Map } from "lucide-react";
+import { LiquidGlassTabBar, type LiquidGlassTab } from "@/components/ui/liquid-glass-tab-bar";
 import { usePrefs } from "@/lib/store/prefs";
 import { translate } from "@/lib/i18n";
 import { BrandMark } from "./BrandMark";
 
 type MsgKey = Parameters<typeof translate>[1];
-type NavItem = { href: string; key: MsgKey };
-
-const nav = [
-  { href: "/play", key: "nav.play" },
-  { href: "/explore", key: "nav.explore" },
-  { href: "/daily", key: "nav.daily" },
-  { href: "/stats", key: "nav.stats" },
-  { href: "/about", key: "nav.about" },
-] as const satisfies readonly NavItem[];
-
-; const liquidNav = [
-  { href: "/play", key: "nav.play" },
-  { href: "/explore", key: "nav.explore" },
-  { href: "/stats", key: "nav.stats" },
-  { href: "/daily", key: "nav.daily" },
-  { href: "/about", key: "nav.about" },
-] as const satisfies readonly NavItem[];
-
-const extraNav = [
-  { href: "/daily", key: "nav.daily" },
-  { href: "/about", key: "nav.about" },
-] as const satisfies readonly NavItem[];
 
 function isCurrent(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(href + "/");
@@ -37,33 +16,21 @@ function isCurrent(pathname: string, href: string) {
 
 export function Header() {
   const pathname = usePathname() ?? "";
-  const router = useRouter();
   const lang = usePrefs((s) => s.lang);
   const toggleLang = usePrefs((s) => s.toggleLang);
   const t = (key: MsgKey) => translate(lang, key);
 
-  const renderLink = (item: NavItem) => (
-    <Link
-      key={item.href}
-      href={item.href}
-      aria-current={isCurrent(pathname, item.href) ? "page" : undefined}
-    >
-      {t(item.key)}
-    </Link>
-  );
-
-  const liquidLabels: [string, string, string, string, string] = [
-    t(liquidNav[0].key),
-    t(liquidNav[1].key),
-    t(liquidNav[2].key),
-    t(liquidNav[3].key),
-    t(liquidNav[4].key),
+  const tabs: LiquidGlassTab[] = [
+    { href: "/play", label: t("nav.play"), icon: Compass },
+    { href: "/explore", label: t("nav.explore"), icon: Map },
+    { href: "/stats", label: t("nav.stats"), icon: BarChart3 },
+    { href: "/daily", label: t("nav.daily"), icon: CalendarDays },
+    { href: "/about", label: t("nav.about"), icon: Info },
   ];
-  const activeTab = liquidNav.findIndex((item) => isCurrent(pathname, item.href));
-  const links = nav.map(renderLink);
+  const activeIndex = tabs.findIndex((item) => isCurrent(pathname, item.href));
 
   return (
-    <header className="site-header site-header-liquid">
+    <header className="site-header">
       <div className="wrap header-inner">
         <Link href="/" className="brand" aria-label="Naksa home">
           <span className="brand-mark">
@@ -74,18 +41,7 @@ export function Header() {
           </span>
         </Link>
 
-        <nav className="liquid-nav" aria-label="Main">
-          <LiquidGlassTabBar
-            key={activeTab}
-            labels={liquidLabels}
-            defaultIndex={activeTab}
-            onChange={(index) => {
-              const item = liquidNav[index];
-              if (item) router.push(item.href);
-            }}
-            className="site-liquid-nav"
-          />
-        </nav>
+        <LiquidGlassTabBar items={tabs} activeIndex={activeIndex} ariaLabel="Main" />
 
         <div className="header-actions">
           <div className="lang-toggle" role="group" aria-label={t("common.language")}>
@@ -100,10 +56,6 @@ export function Header() {
             {t("nav.play")}
           </Link>
         </div>
-      </div>
-
-      <div className="mobile-nav" id="mobile-nav">
-        <div className="wrap mobile-nav-inner">{links}</div>
       </div>
     </header>
   );

@@ -34,7 +34,14 @@ export function Footer() {
         <div className="footer-bottom">
           <span>{t("footer.data")}</span>
           <span>
-            {t("footer.credit")} · <a href="https://kushal-dahal.com.np" target="_blank" rel="noopener noreferrer" className="footer-credit-link">Kushal Dahal</a> · kushal-dahal.com.np
+            <a
+              href="https://kushal-dahal.com.np"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-credit-link"
+            >
+              {t("footer.credit")}
+            </a>
           </span>
         </div>
       </div>
