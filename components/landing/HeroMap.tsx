@@ -90,6 +90,7 @@ export function HeroMap() {
           tinted
           showInset
           showPlaces
+          showTooltips={answered}
           interactive={!answered}
           onPick={pick}
           correct={answered ? TARGET : null}

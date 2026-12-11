@@ -506,6 +506,7 @@ export function Game({ config, daily = false, dailyDate }: GameProps) {
             borders={borderMode}
             showPlaces={current.format === "find" && isPlaceLayer}
             placeLabels={current.format === "find" && isPlaceLayer && current.difficulty === "easy"}
+            showTooltips={phase !== "asking"}
             hideHighlightLabel={current.format === "name" && phase === "asking"}
             showInset={current.layer === "districts" && current.difficulty !== "hard"}
             interactive={current.format === "find" && phase === "asking"}

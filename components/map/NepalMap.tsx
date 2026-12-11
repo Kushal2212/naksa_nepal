@@ -27,6 +27,8 @@ export interface NepalMapProps {
   /** Extra place ids to draw without revealing every place, e.g. a district's HQ in Explore. */
   markedPlaces?: string[];
   showInset?: boolean;
+  /** Native hover tooltips with district/place names. Disable while a question is being asked. */
+  showTooltips?: boolean;
   interactive?: boolean;
   pinMode?: boolean;
   onPick?: (id: string) => void;
@@ -70,6 +72,7 @@ export function NepalMap({
   hideHighlightLabel = false,
   markedPlaces,
   showInset = false,
+  showTooltips = true,
   interactive = false,
   pinMode = false,
   onPick,
@@ -434,7 +437,7 @@ export function NepalMap({
         onPointerDown={(e) => e.stopPropagation()}
         onKeyDown={(e) => onRegionKeyDown(e, d.id)}
       >
-        <title>{d.name[lang]}</title>
+        {showTooltips ? <title>{d.name[lang]}</title> : null}
       </path>
     </g>
   ));
@@ -555,7 +558,7 @@ export function NepalMap({
                       onPointerDown={(e) => e.stopPropagation()}
                       onKeyDown={(e) => onRegionKeyDown(e, p.id)}
                     >
-                      <title>{placeText(p)}</title>
+                      {showTooltips ? <title>{placeText(p)}</title> : null}
                     </circle>
                   </g>
                 );
@@ -595,7 +598,7 @@ export function NepalMap({
                   onPointerDown={(e) => e.stopPropagation()}
                   onKeyDown={(e) => onRegionKeyDown(e, d.id)}
                 >
-                  <title>{d.name[lang]}</title>
+                  {showTooltips ? <title>{d.name[lang]}</title> : null}
                 </path>
               );
             })}
