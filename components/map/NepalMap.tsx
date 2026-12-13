@@ -26,6 +26,8 @@ export interface NepalMapProps {
   placeLabels?: boolean;
   /** Suppress the label on the highlighted place while it is the answer being asked for. */
   hideHighlightLabel?: boolean;
+  /** Keep this line's label when decluttering, without styling it as the answer. */
+  priorityLabelId?: string | null;
   /** Extra place ids to draw without revealing every place, e.g. a district's HQ in Explore. */
   markedPlaces?: string[];
   showInset?: boolean;
@@ -73,6 +75,7 @@ export function NepalMap({
   showPlaces = false,
   placeLabels = false,
   hideHighlightLabel = false,
+  priorityLabelId = null,
   markedPlaces,
   showInset = false,
   showTooltips = true,
@@ -496,27 +499,31 @@ export function NepalMap({
 
   const lineLabelIds = useMemo(() => {
     if (labels !== "lines" && labels !== "all") return new Set<string>();
+    const priority = priorityLabelId ?? correct;
     const ordered = [...lineFeatures]
       .filter(({ line }) => !(hideHighlightLabel && highlight === line.id))
       .sort((a, b) => {
-        if (a.line.id === correct) return -1;
-        if (b.line.id === correct) return 1;
+        if (a.line.id === priority) return -1;
+        if (b.line.id === priority) return 1;
         return b.line.lengthKm - a.line.lengthKm;
       });
-    const taken: [number, number][] = [];
+    const taken: [number, number, number][] = [];
     const ids = new Set<string>();
     for (const { line } of ordered) {
       const [x, y] = line.centroid;
-      // Rough label-box collision test: keep the map readable when every line
-      // would otherwise print its name at once.
-      const clash = taken.some(([tx, ty]) => Math.abs(tx - x) < 46 && Math.abs(ty - y) < 12);
-      if (line.id === correct || !clash) {
+      // Approximate the rendered label box at 9px; suppress a label if it would
+      // sit on one already placed, unless it is the answer.
+      const width = Math.max(18, line.name[lang].length * 5);
+      const clash = taken.some(
+        ([tx, ty, tw]) => Math.abs(tx - x) < (tw + width) / 2 + 2 && Math.abs(ty - y) < 11
+      );
+      if (line.id === priority || !clash) {
         ids.add(line.id);
-        taken.push([x, y]);
+        taken.push([x, y, width]);
       }
     }
     return ids;
-  }, [labels, lineFeatures, correct, hideHighlightLabel, highlight]);
+  }, [labels, lineFeatures, priorityLabelId, correct, hideHighlightLabel, highlight, lang]);
 
   const linePaths = lineFeatures.map(({ line, kind }) => {
     const state = stateFor(line.id, "district");

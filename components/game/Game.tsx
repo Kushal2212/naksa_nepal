@@ -522,6 +522,11 @@ export function Game({ config, daily = false, dailyDate }: GameProps) {
             placeLabels={current.format === "find" && isPlaceLayer && current.difficulty === "easy"}
             showTooltips={phase !== "asking"}
             hideHighlightLabel={current.format === "name" && phase === "asking"}
+            priorityLabelId={
+              current.format === "find" && phase === "asking" && isLineLayer(current.layer)
+                ? current.answerId
+                : null
+            }
             showInset={current.layer === "districts" && current.difficulty !== "hard"}
             interactive={current.format === "find" && phase === "asking"}
             pinMode={current.format === "pin" && phase === "asking"}
