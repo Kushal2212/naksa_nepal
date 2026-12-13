@@ -43,6 +43,9 @@ export function AboutContent({ countryPath, viewBox }: { countryPath: string; vi
           <h2>{t("about.placesTitle")}</h2>
           <p>{t("about.places")}</p>
 
+          <h2>{t("about.linesTitle")}</h2>
+          <p>{t("about.lines")}</p>
+
           <h2>{t("about.scopeTitle")}</h2>
           <p>{t("about.scope")}</p>
 

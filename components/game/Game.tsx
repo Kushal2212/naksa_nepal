@@ -17,6 +17,7 @@ import {
   acceptedAnswers,
   featureKey,
   featureLabel,
+  isLineLayer,
   makeQuestions,
   maxAttempts,
   type Question,
@@ -146,6 +147,10 @@ export function Game({ config, daily = false, dailyDate }: GameProps) {
     if (layer === "provinces") {
       const province = geo.provinces.find((p) => p.id === id);
       return province ? unprojectPoint(geo.meta, province.centroid[0], province.centroid[1]) : null;
+    }
+    if (layer === "rivers" || layer === "highways") {
+      const line = (layer === "rivers" ? geo.rivers : geo.highways).find((l) => l.id === id);
+      return line ? unprojectPoint(geo.meta, line.centroid[0], line.centroid[1]) : null;
     }
     const district = geo.districts.find((d) => d.id === id);
     return district ? unprojectPoint(geo.meta, district.centroid[0], district.centroid[1]) : null;
@@ -344,7 +349,11 @@ export function Game({ config, daily = false, dailyDate }: GameProps) {
           ? geo.provinces.find((p) => p.id === selected)
           : current.layer === "districts"
             ? geo.districts.find((d) => d.id === selected)
-            : geo.places.find((p) => p.id === selected);
+            : current.layer === "rivers"
+              ? geo.rivers.find((l) => l.id === selected)
+              : current.layer === "highways"
+                ? geo.highways.find((l) => l.id === selected)
+                : geo.places.find((p) => p.id === selected);
       if (feature && "centroid" in feature) return feature.centroid as [number, number];
       if (feature && "xy" in feature) return feature.xy as [number, number];
     }
@@ -356,12 +365,13 @@ export function Game({ config, daily = false, dailyDate }: GameProps) {
 
   const displayLayer = current?.layer ?? config.layer;
 
-  const labels: "none" | "provinces" | "districts" | "all" = (() => {
+  const labels: "none" | "provinces" | "districts" | "lines" | "all" = (() => {
     if (!current) return "none";
     if (current.format === "find") {
       if (current.difficulty !== "easy") return "none";
       if (current.layer === "provinces") return "provinces";
       if (current.layer === "districts") return "districts";
+      if (current.layer === "rivers" || current.layer === "highways") return "lines";
       // Place layers print every HQ/capital name in easy mode, so province
       // names would only collide with them. Keep the map to the answer labels.
       return "none";
@@ -442,9 +452,13 @@ export function Game({ config, daily = false, dailyDate }: GameProps) {
             ? "game.namePromptProvince"
             : current.layer === "districts"
               ? "game.namePromptDistrict"
-              : current.layer === "capitals"
-                ? "game.namePromptCapital"
-                : "game.namePromptHQ"
+              : current.layer === "rivers"
+                ? "game.namePromptRiver"
+                : current.layer === "highways"
+                  ? "game.namePromptHighway"
+                  : current.layer === "capitals"
+                    ? "game.namePromptCapital"
+                    : "game.namePromptHQ"
         );
 
   const feedbackKind = phase === "revealing" ? (answeredCorrect ? "correct" : "wrong") : "info";
@@ -531,7 +545,10 @@ export function Game({ config, daily = false, dailyDate }: GameProps) {
                 ? `${Math.round(distanceKm)} ${t("common.km")}`
                 : undefined
             }
-            dimOthers={phase === "revealing" && current.format !== "pin"}
+            dimOthers={
+              (phase === "asking" && current.format === "name") ||
+              (phase === "revealing" && current.format !== "pin")
+            }
             frameKey={phase === "revealing" ? `reveal-${round}-${index}` : undefined}
             resetKey={daily ? `daily-${index}` : `${round}-${index}`}
             ariaLabel={t(`layer.${current.layer}` as MsgKey)}
@@ -568,7 +585,9 @@ export function Game({ config, daily = false, dailyDate }: GameProps) {
                   ? t("game.tapMapFind")
                   : typedMode
                     ? t("game.typePrompt")
-                    : t("format.name.desc")}
+                    : t(
+                        isLineLayer(current.layer) ? "format.name.desc.line" : "format.name.desc"
+                      )}
             </p>
           ) : null}
 
@@ -774,6 +793,14 @@ function factLine(
   lang: "en" | "ne",
   t: (key: MsgKey, vars?: Record<string, string | number>) => string
 ): string {
+  if (question.layer === "rivers" || question.layer === "highways") {
+    const line = (question.layer === "rivers" ? geo.rivers : geo.highways).find(
+      (l) => l.id === question.answerId
+    );
+    if (!line) return "";
+    const km = `${Math.round(line.lengthKm)} ${t("common.km")}`;
+    return [line.note[lang], `${t("common.length")}: ${km}`].filter(Boolean).join(" · ");
+  }
   if (question.layer === "districts") {
     const district = geo.districts.find((d) => d.id === question.answerId);
     if (!district) return "";

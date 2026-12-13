@@ -9,7 +9,7 @@ import { translate, type MsgKey } from "@/lib/i18n";
 import { usePrefs } from "@/lib/store/prefs";
 import { NepalMap } from "@/components/map/NepalMap";
 
-type Tab = "all" | "provinces" | "districts" | "hqs" | "capitals";
+type Tab = "all" | "provinces" | "districts" | "hqs" | "capitals" | "rivers" | "highways";
 
 interface ExploreItem {
   key: string;
@@ -20,13 +20,15 @@ interface ExploreItem {
   search: string;
 }
 
-const TABS: Tab[] = ["all", "provinces", "districts", "hqs", "capitals"];
+const TABS: Tab[] = ["all", "provinces", "districts", "hqs", "capitals", "rivers", "highways"];
 
 const TAB_LAYER: Record<Exclude<Tab, "all">, Layer> = {
   provinces: "provinces",
   districts: "districts",
   hqs: "hqs",
   capitals: "capitals",
+  rivers: "rivers",
+  highways: "highways",
 };
 
 export function Explore() {
@@ -159,6 +161,28 @@ export function Explore() {
       });
     }
 
+    for (const line of geo.rivers) {
+      out.push({
+        key: `rivers:${line.id}`,
+        layer: "rivers",
+        id: line.id,
+        label: line.name,
+        sub: line.note,
+        search: [line.name.en, line.name.ne, ...line.aliases].join(" ").toLowerCase(),
+      });
+    }
+
+    for (const line of geo.highways) {
+      out.push({
+        key: `highways:${line.id}`,
+        layer: "highways",
+        id: line.id,
+        label: line.name,
+        sub: line.note,
+        search: [line.name.en, line.name.ne, ...line.aliases].join(" ").toLowerCase(),
+      });
+    }
+
     return out;
   }, [geo, provinceById, districtById, placeById]);
 
@@ -170,6 +194,15 @@ export function Explore() {
   }, [items, tab, query, lang]);
 
   const mapLayer: Layer = selected?.layer ?? (tab === "all" ? "districts" : TAB_LAYER[tab]);
+
+  const lineView: "rivers" | "highways" | "both" | "none" =
+    selected?.layer === "rivers" || selected?.layer === "highways"
+      ? selected.layer
+      : tab === "rivers" || tab === "highways"
+        ? (TAB_LAYER[tab] as "rivers" | "highways")
+        : tab === "all"
+          ? "both"
+          : "none";
 
   const markedPlaces = useMemo(() => {
     if (!selected) return [];
@@ -276,6 +309,7 @@ export function Explore() {
                 layer={mapLayer}
                 lang={lang}
                 labels={mapLayer === "provinces" ? "none" : "provinces"}
+                lineLayer={lineView}
                 tinted
                 showPlaces={mapLayer === "hqs" || mapLayer === "capitals"}
                 placeLabels={mapLayer === "capitals"}
@@ -383,6 +417,27 @@ function Detail({
           <Item label={t("explore.capital")} value={capital ? placeLabel(capital, geo)[lang] : "—"} />
           <Item label={t("common.districts")} value={String(province.districtIds.length)} />
         </div>
+      </div>
+    );
+  }
+
+  if (selected.layer === "rivers" || selected.layer === "highways") {
+    const line = (selected.layer === "rivers" ? geo.rivers : geo.highways).find(
+      (l) => l.id === selected.id
+    );
+    if (!line) return null;
+    return (
+      <div className="detail-card">
+        <span className="eyebrow">{t(`layer.${selected.layer}` as MsgKey)}</span>
+        <h2 className="display" style={{ fontSize: 27, marginTop: 6 }}>
+          {line.name[lang]}
+        </h2>
+        <div className="detail-grid">
+          <Item label={t("common.length")} value={`${Math.round(line.lengthKm)} ${t("common.km")}`} />
+        </div>
+        <p className="small" style={{ marginTop: 14 }}>
+          {line.note[lang]}
+        </p>
       </div>
     );
   }

@@ -773,6 +773,84 @@ svg {
   letter-spacing: 0.03em;
 }
 
+/* Rivers and highways are drawn as lines, not filled shapes. */
+.line-visible {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  transition: stroke 140ms ease, stroke-width 140ms ease, opacity 200ms ease;
+}
+
+.line-visible.rivers {
+  stroke: color-mix(in srgb, var(--navy) 90%, transparent);
+  stroke-width: 2.1;
+}
+
+.line-visible.highways {
+  stroke: var(--orange-deep);
+  stroke-width: 2;
+}
+
+.line-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 16;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: stroke;
+  cursor: pointer;
+}
+
+.line-hit:hover + .line-visible,
+.line-hit:focus-visible + .line-visible {
+  stroke-width: 3;
+}
+
+.line-hit:hover + .line-visible.highways,
+.line-hit:focus-visible + .line-visible.highways {
+  stroke: color-mix(in srgb, var(--orange-deep) 75%, var(--navy));
+}
+
+.line-visible[data-state="target"] {
+  stroke: var(--orange);
+  stroke-width: 5;
+  filter: drop-shadow(0 0 1.5px color-mix(in srgb, var(--navy) 70%, transparent));
+}
+
+.line-visible[data-state="correct"] {
+  stroke: var(--orange);
+  stroke-width: 4.2;
+}
+
+.line-visible[data-state="wrong"] {
+  stroke: var(--navy);
+  stroke-width: 2.4;
+  stroke-dasharray: 6 4;
+}
+
+.line-visible[data-state="muted"] {
+  opacity: 0.28;
+}
+
+.line-label {
+  font-family: "Mukta", sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  fill: var(--navy);
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 2.8px;
+  stroke-linejoin: round;
+  pointer-events: none;
+  letter-spacing: 0.01em;
+}
+
+.line-feature.highways .line-label {
+  fill: var(--orange-deep);
+}
+
 .place-dot {
   fill: var(--navy);
   stroke: var(--paper);

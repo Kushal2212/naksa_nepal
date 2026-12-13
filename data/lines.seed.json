@@ -1,0 +1,644 @@
+{
+  "rivers": [
+    {
+      "id": "karnali",
+      "nameEn": "Karnali",
+      "nameNe": "कर्णाली",
+      "aliases": ["Karnali River", "कर्णाली नदी"],
+      "match": ["Karnali", "Karnali River", "कर्णाली", "कर्णाली नदी"],
+      "patterns": ["^karnali$", "^karnali river$"],
+      "noteEn": "Nepal's longest river, from the Humla border down to the Karnali plain.",
+      "noteNe": "नेपालको सबैभन्दा लामो नदी, हुम्ला सीमादेखि कर्णाली तराईसम्म बग्ने।"
+    },
+    {
+      "id": "bheri",
+      "nameEn": "Bheri",
+      "nameNe": "भेरी",
+      "aliases": ["Bheri River", "भेरी नदी"],
+      "match": ["Bheri", "Bheri River", "Bheri Nadi", "Bheri Khola", "भेरी", "भेरी नदी"],
+      "patterns": ["^bheri$", "^bheri river$", "^bheri nadi$", "^bheri khola$"],
+      "noteEn": "A major Karnali tributary through Surkhet and Banke.",
+      "noteNe": "सुर्खेत र बाँके हुँदै बग्ने कर्णालीको प्रमुख सहायक नदी।"
+    },
+    {
+      "id": "thuli-bheri",
+      "nameEn": "Thuli Bheri",
+      "nameNe": "ठूली भेरी",
+      "aliases": ["Thuli Bheri Nadi", "ठूली भेरी नदी"],
+      "match": ["Thuli Bheri", "Thuli Bheri Nadi", "ठूली भेरी", "ठूली भेरी नदी"],
+      "patterns": ["^thuli bheri$", "^thuli bheri nadi$"],
+      "noteEn": "The 'Great Bheri', draining Dolpa's high valleys.",
+      "noteNe": "डोल्पाका उच्च उपत्यकाबाट बग्ने 'ठूली भेरी'।"
+    },
+    {
+      "id": "tila",
+      "nameEn": "Tila",
+      "nameNe": "टीला",
+      "aliases": ["Tila Nadi", "टीला नदी"],
+      "match": ["Tila", "Tila Nadi", "टीला", "टिला"],
+      "patterns": ["^tila$", "^tila nadi$"],
+      "noteEn": "A Karnali tributary in Jumla and Kalikot.",
+      "noteNe": "जुम्ला र कालीकोटको कर्णाली सहायक नदी।"
+    },
+    {
+      "id": "mahakali",
+      "nameEn": "Mahakali",
+      "nameNe": "महाकाली",
+      "aliases": ["Mahakali River", "Sharda", "Sharda River", "महाकाली नदी", "शारदा"],
+      "match": ["Sharda", "Mahakali River", "महाकाली नदी", "महाकाली"],
+      "patterns": ["^mahakali$", "^mahakali river$", "^sharda$"],
+      "noteEn": "The western border river, also called the Sharda.",
+      "noteNe": "पश्चिमी सीमा नदी, शारदा पनि भनिने।"
+    },
+    {
+      "id": "seti-gandaki",
+      "nameEn": "Seti Gandaki",
+      "nameNe": "सेती गण्डकी",
+      "aliases": ["Seti Gandaki River", "सेती गण्डकी नदी"],
+      "match": ["Seti Gandaki River", "Seti Gandaki", "सेती गण्डकी", "सेती गण्डकी नदी"],
+      "patterns": ["^seti gandaki( river)?$"],
+      "noteEn": "The river that cuts through Pokhara.",
+      "noteNe": "पोखरा हुँदै बग्ने नदी।"
+    },
+    {
+      "id": "kali-gandaki",
+      "nameEn": "Kali Gandaki",
+      "nameNe": "काली गण्डकी",
+      "aliases": ["Kali Gandaki River", "कालीगण्डकी", "काली गण्डकी नदी"],
+      "match": [
+        "Kali Gandaki",
+        "Kali Gandaki River",
+        "Kaligandaki river",
+        "Kali Gandaki river",
+        "कालीगण्डकी नदी",
+        "काली गण्डकी नदी",
+        "कालीगण्डकी",
+        "काली गण्डकी"
+      ],
+      "patterns": ["^kali ?gandaki( river)?$"],
+      "noteEn": "The deep gorge between Dhaulagiri and Annapurna.",
+      "noteNe": "धौलागिरि र अन्नपूर्णबीचको गहिरो खोंच।"
+    },
+    {
+      "id": "budhi-gandaki",
+      "nameEn": "Budhi Gandaki",
+      "nameNe": "बूढी गण्डकी",
+      "aliases": ["Budi Gandaki", "बुढी गण्डकी"],
+      "match": ["Budhi Gandaki", "Budi Gandaki", "बूढी गण्डकी", "बुढी गण्डकी"],
+      "patterns": ["^budhi? gandaki$", "^budi gandaki$"],
+      "noteEn": "A major Gandaki tributary from Gorkha and Dhading.",
+      "noteNe": "गोरखा र धादिङबाट बग्ने गण्डकीको प्रमुख सहायक नदी।"
+    },
+    {
+      "id": "marsyangdi",
+      "nameEn": "Marsyangdi",
+      "nameNe": "मर्स्याङ्दी",
+      "aliases": ["Marsyangdi River", "मर्स्याङ्दी नदी"],
+      "match": ["Marsyangdi", "Marsyangdi River", "मर्स्याङ्दी", "मर्स्याङ्दी नदी"],
+      "patterns": ["^marsyangdi( river)?$"],
+      "noteEn": "Drains the Annapurna circuit through Lamjung.",
+      "noteNe": "अन्नपूर्ण क्षेत्रबाट लमजुङ हुँदै बग्ने नदी।"
+    },
+    {
+      "id": "trishuli",
+      "nameEn": "Trishuli",
+      "nameNe": "त्रिशूली",
+      "aliases": ["Trishuli River", "Trisuli", "त्रिशुली", "त्रिशूली नदी"],
+      "match": [
+        "Trishuli Ganga River",
+        "Trishuli River",
+        "Trisuli",
+        "त्रिशुली नदी",
+        "त्रिशूली",
+        "त्रिशूली गंगा नदी",
+        "त्रिशुली"
+      ],
+      "patterns": ["^trish?uli( ganga river| river)?$"],
+      "noteEn": "A trans-Himalayan river along the Kathmandu–Pokhara route.",
+      "noteNe": "काठमाडौं–पोखरा मार्गसँगै बग्ने हिमाली नदी।"
+    },
+    {
+      "id": "narayani",
+      "nameEn": "Narayani",
+      "nameNe": "नारायणी",
+      "aliases": ["Narayani River", "नारायणी नदी"],
+      "match": ["Narayani", "Narayani River", "नारायणी", "नारायणी नदी"],
+      "patterns": ["^narayani( river)?$"],
+      "noteEn": "The lower Gandaki, forming the Chitwan floodplain.",
+      "noteNe": "चितवनको समथर भूभाग बनाउने तल्लो गण्डकी।"
+    },
+    {
+      "id": "daraudi",
+      "nameEn": "Daraudi",
+      "nameNe": "दरौंदी",
+      "aliases": ["Daraudi Khola", "दरौंदी नदी"],
+      "match": ["Daraudi Khola", "Daraudi", "दरौंदी", "दरौंदी नदी"],
+      "patterns": ["^daraudi( khola)?$"],
+      "noteEn": "A Gandaki tributary in Gorkha.",
+      "noteNe": "गोरखाको गण्डकी सहायक नदी।"
+    },
+    {
+      "id": "sunkoshi",
+      "nameEn": "Sunkoshi",
+      "nameNe": "सुनकोशी",
+      "aliases": ["Sun Kosi", "Sun Koshi", "सुन कोशी"],
+      "match": ["Sun Kosi", "Sun Koshi", "Sunkoshi", "Sunkosi", "सुनकोशी", "सुन कोशी"],
+      "patterns": ["^sun ?koshi?$"],
+      "noteEn": "The main headwater of the Koshi, from Tibet.",
+      "noteNe": "तिब्बतबाट आउने कोशीको मुख्य मुहान।"
+    },
+    {
+      "id": "arun",
+      "nameEn": "Arun",
+      "nameNe": "अरुण",
+      "aliases": ["Arun River", "अरुण नदी"],
+      "match": ["अरुण नदी", "Arun Khola", "Arun", "Arun River", "अरुण"],
+      "patterns": ["^arun( khola| river)?$"],
+      "noteEn": "A trans-Himalayan Koshi tributary in the east.",
+      "noteNe": "पूर्वको तिब्बतबाट आउने कोशी सहायक नदी।"
+    },
+    {
+      "id": "tamor",
+      "nameEn": "Tamor",
+      "nameNe": "तमोर",
+      "aliases": ["Tamor River", "Tamur", "तमोर नदी"],
+      "match": ["Tamor Nadi", "Tamor River", "Tamor", "Tamur", "तमोर", "तमोर नदी"],
+      "patterns": ["^tam[ou]r( nadi| river)?$"],
+      "noteEn": "The eastern Koshi tributary below Kanchenjunga.",
+      "noteNe": "कञ्चनजङ्घामुनिको पूर्वी कोशी सहायक नदी।"
+    },
+    {
+      "id": "dudh-koshi",
+      "nameEn": "Dudh Koshi",
+      "nameNe": "दूधकोशी",
+      "aliases": ["Dudh Kosi", "Dudh Koshi River", "दुधकोशी नदी"],
+      "match": [
+        "दुधकोशी नदी",
+        "Dudh Kosi",
+        "Dudh Koshi",
+        "Dudh Koshi River",
+        "दूधकोशी",
+        "दुधकोशी"
+      ],
+      "patterns": ["^dudh ?koshi?( river)?$"],
+      "noteEn": "Drains the Everest region past Namche and Lukla.",
+      "noteNe": "सगरमाथा क्षेत्रबाट नाम्चे र लुक्ला हुँदै बग्ने नदी।"
+    },
+    {
+      "id": "bhote-koshi",
+      "nameEn": "Bhote Koshi",
+      "nameNe": "भोटे कोशी",
+      "aliases": ["Bhote Kosi", "भोटे कोशी नदी"],
+      "match": ["भोटे कोशी", "Bhote Koshi", "Bhote Kosi", "भोटे कोशी नदी"],
+      "patterns": ["^bhote ?koshi?$"],
+      "noteEn": "The upper Sun Koshi on the Tibetan border.",
+      "noteNe": "तिब्बत सीमामा रहेको माथिल्लो सुनकोशी।"
+    },
+    {
+      "id": "indrawati",
+      "nameEn": "Indrawati",
+      "nameNe": "इन्द्रावती",
+      "aliases": ["Indrawati River", "इन्द्रावती नदी"],
+      "match": [
+        "Indrawati River",
+        "Indrawati river",
+        "Indrawati Nadi",
+        "Indrawati",
+        "इन्द्रावती",
+        "इन्द्रावती नदी"
+      ],
+      "patterns": ["^indrawati( nadi| river)?$"],
+      "noteEn": "A Bagmati tributary in Sindhupalchok.",
+      "noteNe": "सिन्धुपाल्चोकको बागमती सहायक नदी।"
+    },
+    {
+      "id": "bagmati",
+      "nameEn": "Bagmati",
+      "nameNe": "बागमती",
+      "aliases": ["Bagmati River", "बागमती नदी"],
+      "match": [
+        "Bagmati River (बागमती नदी)",
+        "Bagmati Nadi (बागमती नदी)",
+        "Bagmati River",
+        "Bagmati",
+        "बागमती नदी",
+        "बागमती"
+      ],
+      "patterns": ["^bagmati( river| nadi)?( .*)?$"],
+      "noteEn": "The river of Kathmandu Valley and the southern plains.",
+      "noteNe": "काठमाडौं उपत्यका र दक्षिणी समथर भूभागको नदी।"
+    },
+    {
+      "id": "bishnumati",
+      "nameEn": "Bishnumati",
+      "nameNe": "विष्णुमती",
+      "aliases": ["Bishnumati River", "विष्णुमती नदी"],
+      "match": ["Bishnumati River", "Bishnumati", "विष्णुमती", "विष्णुमती नदी"],
+      "patterns": ["^bishnumati( river)?$"],
+      "noteEn": "A small, sacred Kathmandu river.",
+      "noteNe": "काठमाडौंको सानो, पवित्र नदी।"
+    },
+    {
+      "id": "kamala",
+      "nameEn": "Kamala",
+      "nameNe": "कमला",
+      "aliases": ["Kamala River", "कमला नदी"],
+      "match": ["Kamala River", "Kamala", "कमला नदि", "कमला", "कमला नदी"],
+      "patterns": ["^kamala( river)?$"],
+      "noteEn": "A Terai river from Sindhuli to the Koshi.",
+      "noteNe": "सिन्धुलीदेखि कोशीसम्म बग्ने तराई नदी।"
+    },
+    {
+      "id": "kankai",
+      "nameEn": "Kankai",
+      "nameNe": "कन्काई",
+      "aliases": ["Kankai Mai", "Kankai River", "कन्काई माई"],
+      "match": ["Kankai", "kankai mai", "Kankai Mai", "Kankai River", "कन्काई", "कन्काई माई"],
+      "patterns": ["^kankai( mai| river)?$"],
+      "noteEn": "The main river of the far eastern Terai.",
+      "noteNe": "सुदूर पूर्वी तराईको मुख्य नदी।"
+    },
+    {
+      "id": "mechi",
+      "nameEn": "Mechi",
+      "nameNe": "मेची",
+      "aliases": ["Mechi River", "मेची नदी"],
+      "match": ["Mechi River", "Mechi", "मेची", "मेची नदी"],
+      "patterns": ["^mechi( river)?$"],
+      "noteEn": "The eastern border river.",
+      "noteNe": "पूर्वी सीमा नदी।"
+    },
+    {
+      "id": "koshi",
+      "nameEn": "Koshi",
+      "nameNe": "कोशी",
+      "aliases": ["Saptakoshi", "Koshi River", "सप्तकोशी"],
+      "match": ["Koshi", "Koshi River", "koshi river", "Koshi Khola", "सप्तकोशी", "कोशी"],
+      "patterns": ["^koshi( river| khola)?$", "^saptakoshi$"],
+      "noteEn": "The Saptakoshi, Nepal's largest river by volume.",
+      "noteNe": "सप्तकोशी, बहावको हिसाबले नेपालको सबैभन्दा ठूलो नदी।"
+    },
+    {
+      "id": "west-rapti",
+      "nameEn": "West Rapti",
+      "nameNe": "पश्चिमी राप्ती",
+      "aliases": ["Rapti", "Rapti River", "Budi Rapti", "राप्ती नदी"],
+      "match": ["Rapti River", "राप्ती नदी", "Rapti", "Budi-Rapti", "West Rapti"],
+      "patterns": ["^rapti( river)?$", "^west rapti$", "^budi rapti$"],
+      "noteEn": "Flows through Dang and the western Terai.",
+      "noteNe": "दाङ र पश्चिमी तराई हुँदै बग्ने।"
+    },
+    {
+      "id": "east-rapti",
+      "nameEn": "East Rapti",
+      "nameNe": "पूर्वी राप्ती",
+      "aliases": ["East Rapti River", "पूर्वी राप्ती नदी"],
+      "match": ["East Rapti River", "East Rapti", "पूर्वी राप्ती", "पूर्वी राप्ती नदी"],
+      "patterns": ["^east rapti( river)?$"],
+      "noteEn": "Drains Chitwan National Park.",
+      "noteNe": "चितवन राष्ट्रिय निकुञ्ज हुँदै बग्ने।"
+    },
+    {
+      "id": "babai",
+      "nameEn": "Babai",
+      "nameNe": "बबई",
+      "aliases": ["Babai River", "बबई नदी"],
+      "match": ["बबई नदी", "Babai River", "Babai Khola", "Babai", "बबई"],
+      "patterns": ["^babai( river| khola)?$"],
+      "noteEn": "A western Terai river through Bardiya.",
+      "noteNe": "बर्दिया हुँदै बग्ने पश्चिमी तराई नदी।"
+    },
+    {
+      "id": "mohana",
+      "nameEn": "Mohana",
+      "nameNe": "मोहना",
+      "aliases": ["Mohana River", "मोहना नदी"],
+      "match": ["Mohana", "Mohana River", "मोहना", "मोहना नदी"],
+      "patterns": ["^mohana( river)?$"],
+      "noteEn": "The far-western Terai river near Kailali.",
+      "noteNe": "कैलाली नजिकको सुदूर पश्चिमी तराई नदी।"
+    },
+    {
+      "id": "tinau",
+      "nameEn": "Tinau",
+      "nameNe": "तिनाउ",
+      "aliases": ["Tinau Khola", "Tinau River", "तिनाउ नदी"],
+      "match": [
+        "Tinau Khola",
+        "Tinau River (Tilottama)",
+        "Tinau River",
+        "Tinau",
+        "तिनाउ",
+        "तिनाउ नदी"
+      ],
+      "patterns": ["^tinau( khola| river)?( .*)?$"],
+      "noteEn": "A river of Palpa and Butwal.",
+      "noteNe": "पाल्पा र बुटवलको नदी।"
+    },
+    {
+      "id": "tamakoshi",
+      "nameEn": "Tamakoshi",
+      "nameNe": "तामाकोशी",
+      "aliases": ["Tamakoshi Nadi", "तामाकोशी नदी"],
+      "match": ["Tamakoshi", "Tamakoshi Nadi", "तामाकोशी", "तामाकोशी नदी"],
+      "patterns": ["^tamakoshi( nadi)?$"],
+      "noteEn": "A major Koshi tributary from Dolakha.",
+      "noteNe": "दोलखाबाट बग्ने कोशीको प्रमुख सहायक नदी।"
+    },
+    {
+      "id": "mugu-karnali",
+      "nameEn": "Mugu Karnali",
+      "nameNe": "मुगु कर्णाली",
+      "aliases": ["Mugu Karnali River", "मुगु कर्णाली नदी"],
+      "match": ["Mugu Karnali", "Mugu Karnali River", "मुगु कर्णाली"],
+      "patterns": ["^mugu karnali( river)?$"],
+      "noteEn": "A high Karnali tributary draining Mugu and Dolpa.",
+      "noteNe": "मुगु र डोल्पा हुँदै बग्ने उच्च कर्णाली सहायक नदी।"
+    },
+    {
+      "id": "seti-far-west",
+      "nameEn": "Seti (far west)",
+      "nameNe": "सेती (सुदूर पश्चिम)",
+      "aliases": ["Seti Nadi", "सेती नदी"],
+      "match": ["Seti Nadi", "सेती नदी"],
+      "patterns": ["^seti nadi$"],
+      "strict": true,
+      "noteEn": "The Seti of Doti and Bajhang, not the Seti Gandaki at Pokhara.",
+      "noteNe": "डोटी र बझाङको सेती, पोखराको सेती गण्डकी होइन।"
+    }
+  ],
+  "highways": [
+    {
+      "id": "mahendra",
+      "nameEn": "Mahendra Highway",
+      "nameNe": "महेन्द्र राजमार्ग",
+      "aliases": ["East-West Highway", "Mahendra Rajmarg", "महेन्द्र राज्मार्ग्"],
+      "match": [
+        "Mahendra Highway",
+        "Mahendra Rajmarg",
+        "महेन्द्र राज्मार्ग्",
+        "महेन्द्र राजमार्ग",
+        "East-West Highway"
+      ],
+      "patterns": ["^mahendra (highway|rajmarg)$", "^east west highway$"],
+      "noteEn": "The east–west spine across the Terai.",
+      "noteNe": "तराईभरि पूर्व–पश्चिम जोड्ने मुख्य राजमार्ग।"
+    },
+    {
+      "id": "prithvi",
+      "nameEn": "Prithvi Highway",
+      "nameNe": "पृथ्वी राजमार्ग",
+      "aliases": ["Prithvi Rajmarg", "पृथ्वी मार्ग"],
+      "match": [
+        "Prithvi Highway",
+        "Prithvi Rajmarg",
+        "Prithvi Rajmarga",
+        "Prithvi Path",
+        "पृथ्वी राजमार्ग",
+        "पृथ्वी मार्ग"
+      ],
+      "patterns": ["^prithvi (highway|rajmarg|rajmarga|path)$"],
+      "noteEn": "Links Kathmandu to Pokhara via the Trishuli valley.",
+      "noteNe": "त्रिशूली उपत्यकाबाट काठमाडौंलाई पोखरासँग जोड्छ।"
+    },
+    {
+      "id": "araniko",
+      "nameEn": "Araniko Highway",
+      "nameNe": "अरनिको राजमार्ग",
+      "aliases": ["Arniko Highway", "Araniko Rajmarg", "अरनिको राजमार्ग"],
+      "match": [
+        "Araniko Highway",
+        "Arniko Highway",
+        "Araniko Rajmarg",
+        "Arniko Rajmarg",
+        "Arniko Raj Marga",
+        "अरनिको राजमार्ग"
+      ],
+      "patterns": ["^ar[an]iko (highway|rajmarg|raj marga)$"],
+      "noteEn": "Kathmandu to the Tibetan border at Kodari.",
+      "noteNe": "काठमाडौंदेखि कोदारीको तिब्बत सीमासम्म।"
+    },
+    {
+      "id": "tribhuvan",
+      "nameEn": "Tribhuvan Highway",
+      "nameNe": "त्रिभुवन राजमार्ग",
+      "aliases": ["Tribhuvan Rajpath", "त्रिभुवन राजपथ"],
+      "match": [
+        "Tribhuvan Highway",
+        "Tribhuvan Rajpath",
+        "NH41: Tribhuvan Highway",
+        "त्रिभुवन राजपथ",
+        "त्रिभुवन राजमार्ग"
+      ],
+      "patterns": ["^tribhuvan (highway|rajpath)$"],
+      "noteEn": "The old Kathmandu–Birgunj route over the hills.",
+      "noteNe": "पहाड हुँदै काठमाडौं–वीरगन्जको पुरानो मार्ग।"
+    },
+    {
+      "id": "siddhartha",
+      "nameEn": "Siddhartha Highway",
+      "nameNe": "सिद्धार्थ राजमार्ग",
+      "aliases": ["Sidhartha Highway", "Siddhartha Rajmarg", "सिध्दार्थ राजमार्ग"],
+      "match": [
+        "Siddhartha Highway",
+        "Sidhartha Highway",
+        "Siddhartha Rajmarg",
+        "सिद्धार्थ राजमार्ग",
+        "सिध्दार्थ राजमार्ग"
+      ],
+      "patterns": ["^sidh?dhartha (highway|rajmarg)$"],
+      "noteEn": "Butwal to Pokhara through Palpa.",
+      "noteNe": "पाल्पा हुँदै बुटवलदेखि पोखरासम्म।"
+    },
+    {
+      "id": "bp-koirala",
+      "nameEn": "B.P. Koirala Highway",
+      "nameNe": "बी.पी. कोइराला राजमार्ग",
+      "aliases": ["BP Highway", "B.P. Koirala Rajmarg", "बीपी राजमार्ग"],
+      "match": [
+        "BP Highway",
+        "B.P. Koirala Highway",
+        "B.P. Koirala Rajmarg",
+        "बीपी राजमार्ग",
+        "बी.पी. कोइराला राजमार्ग"
+      ],
+      "patterns": ["^bp highway$", "^b\\.?p\\.? koirala (highway|rajmarg)$"],
+      "noteEn": "The fast Kathmandu–Terai link via Sindhuli.",
+      "noteNe": "सिन्धुली हुँदै काठमाडौं–तराई जोड्ने छिटो मार्ग।"
+    },
+    {
+      "id": "koshi",
+      "nameEn": "Koshi Highway",
+      "nameNe": "कोशी राजमार्ग",
+      "aliases": ["Koshi Rajmarg", "कोशी राजमार्ग"],
+      "match": ["Koshi Rajmarg", "Koshi Rajmarga", "Koshi Highway", "कोशी राजमार्ग"],
+      "patterns": ["^koshi (highway|rajmarg|rajmarga)$"],
+      "noteEn": "Dharan and the eastern hills to the Koshi plains.",
+      "noteNe": "धरान र पूर्वी पहाडबाट कोशीको समथर भूभागसम्म।"
+    },
+    {
+      "id": "mechi",
+      "nameEn": "Mechi Highway",
+      "nameNe": "मेची राजमार्ग",
+      "aliases": ["Mechi Rajmarg", "मेची राजमार्ग"],
+      "match": ["Mechi Highway", "Mechi Rajmarg", "मेची राजमार्ग"],
+      "patterns": ["^mechi (highway|rajmarg)$"],
+      "noteEn": "The eastern north–south highway from the Terai.",
+      "noteNe": "तराईबाट पूर्वी उत्तर–दक्षिण राजमार्ग।"
+    },
+    {
+      "id": "mahakali",
+      "nameEn": "Mahakali Highway",
+      "nameNe": "महाकाली राजमार्ग",
+      "aliases": ["Mahakali Rajmarg", "महाकाली राजमार्ग"],
+      "match": ["Mahakali Highway", "Mahakali Rajmarg", "महाकाली राजमार्ग"],
+      "patterns": ["^mahakali (highway|rajmarg)$"],
+      "noteEn": "The far-western north–south highway.",
+      "noteNe": "सुदूर पश्चिमको उत्तर–दक्षिण राजमार्ग।"
+    },
+    {
+      "id": "karnali",
+      "nameEn": "Karnali Highway",
+      "nameNe": "कर्णाली राजमार्ग",
+      "aliases": ["Karnali Rajmarg", "Karnali Corridor", "कर्णाली राजमार्ग"],
+      "match": ["Karnali Rajmarg", "Karnali Highway", "Karnali Corridor", "कर्णाली राजमार्ग"],
+      "patterns": ["^karnali (highway|rajmarg|corridor)$"],
+      "noteEn": "Surkhet to Jumla through the Karnali gorge.",
+      "noteNe": "कर्णाली खोंच हुँदै सुर्खेतदेखि जुम्लासम्म।"
+    },
+    {
+      "id": "ratna",
+      "nameEn": "Ratna Highway",
+      "nameNe": "रत्न राजमार्ग",
+      "aliases": ["Ratna Rajmarg", "रत्न राजमार्ग"],
+      "match": ["Ratna Rajmarg", "Ratna Rajmarga", "Ratna Highway", "रत्न राजमार्ग"],
+      "patterns": ["^ratna (highway|rajmarg|rajmarga)$"],
+      "noteEn": "Nepalgunj to Birendranagar across the Bheri.",
+      "noteNe": "भेरी हुँदै नेपालगन्जदेखि वीरेन्द्रनगरसम्म।"
+    },
+    {
+      "id": "rapti",
+      "nameEn": "Rapti Highway",
+      "nameNe": "राप्ती राजमार्ग",
+      "aliases": ["Rapti Rajmarg", "राप्ती राजमार्ग"],
+      "match": ["Rapti Highway", "Rapti Rajmarg", "राप्ती राजमार्ग"],
+      "patterns": ["^rapti (highway|rajmarg)$"],
+      "noteEn": "The western highway through Dang and Salyan.",
+      "noteNe": "दाङ र सल्यान हुँदै जाने पश्चिमी राजमार्ग।"
+    },
+    {
+      "id": "pasang-lhamu",
+      "nameEn": "Pasang Lhamu Highway",
+      "nameNe": "पासाङ ल्हामु राजमार्ग",
+      "aliases": ["Pasang Lhamu Rajmarg", "पासाङ ल्हामु राजमार्ग"],
+      "match": ["Pasang Lhamu Highway", "Pasang Lhamu Rajmarg", "पासाङ ल्हामु राजमार्ग"],
+      "patterns": ["^pasang lhamu (highway|rajmarg)$"],
+      "noteEn": "Kathmandu to Rasuwa and the Nepal–Tibet border.",
+      "noteNe": "काठमाडौंदेखि रसुवा र नेपाल–तिब्बत सीमासम्म।"
+    },
+    {
+      "id": "postal",
+      "nameEn": "Postal Highway",
+      "nameNe": "हुलाकी राजमार्ग",
+      "aliases": ["Hulaki Highway", "Hulaki Sadak", "हुलाकी सडक"],
+      "match": [
+        "Postal Highway",
+        "Hulaki Sadak",
+        "Hulaki Road",
+        "Hulaki sadak",
+        "हुलाकी राजमार्ग",
+        "हुलाकी सडक"
+      ],
+      "patterns": ["^postal highway$", "^hulaki (highway|sadak|road|marg)$"],
+      "noteEn": "The east–west Terai road linking district towns.",
+      "noteNe": "तराईका जिल्ला सहर जोड्ने पूर्व–पश्चिम सडक।"
+    },
+    {
+      "id": "mid-hill",
+      "nameEn": "Mid-Hill Highway",
+      "nameNe": "मध्यपहाडी राजमार्ग",
+      "aliases": ["Pushpalal Highway", "Mid Hill Highway", "पुष्पलाल राजमार्ग"],
+      "match": [
+        "Mid Hill Highway",
+        "Mid Hill  Highway",
+        "Mid Hilly Highway",
+        "Mid Hill Highway मध्यपहाडी राजमार्ग",
+        "Midhill Pushpalal Lokmarga",
+        "Madhya Pahadi Lokmarga",
+        "Madhya Pahadi Lokmarg",
+        "Madya Pahadi Lokmarga",
+        "Pushpalal highway",
+        "Pushpalal Highway",
+        "Madya-Pahadi (Puspalal) highway",
+        "मध्यपहाडी राजमार्ग",
+        "मध्य पहाडी राजमार्ग",
+        "पुष्पलाल राजमार्ग",
+        "पुस्पलाल राजमार्ग"
+      ],
+      "patterns": [
+        "^mid ?hill(ly)? (highway|lokmarga)$",
+        "^pushpalal (highway|lokmarga)$",
+        "^madh?ya pahadi (highway|lokmarga?)$"
+      ],
+      "noteEn": "The Pushpalal Highway along the mid-hills.",
+      "noteNe": "मध्यपहाडैपहाडै जाने पुष्पलाल राजमार्ग।"
+    },
+    {
+      "id": "pokhara-baglung",
+      "nameEn": "Pokhara–Baglung Highway",
+      "nameNe": "पोखरा–बागलुङ राजमार्ग",
+      "aliases": ["Pokhara Baglung Highway", "पोखरा बाग्लुङ्ग राजमार्ग"],
+      "match": [
+        "Pokhara Baglung Highway",
+        "Pokhara - Baglung Highway",
+        "Pokhara Baglung Rajmarg",
+        "पोखरा बाग्लुङ्ग राजमार्ग",
+        "पोखरा बाग्लुङ राजमार्ग"
+      ],
+      "patterns": ["^pokhara ?-? ?baglung (highway|rajmarg)$"],
+      "noteEn": "Pokhara to Baglung across the Kali Gandaki.",
+      "noteNe": "काली गण्डकी हुँदै पोखरादेखि बागलुङसम्म।"
+    },
+    {
+      "id": "kathmandu-ring",
+      "nameEn": "Kathmandu Ring Road",
+      "nameNe": "काठमाडौं चक्रपथ",
+      "aliases": ["Kathmandu Ringroad", "Ring Road", "काठमाडौं चक्रपथ"],
+      "match": ["Kathmandu Ringroad", "काठमाडाैँ चक्रपथ", "काठमाडौं चक्रपथ"],
+      "patterns": ["^kathmandu ring ?road$"],
+      "noteEn": "The ring road around Kathmandu Valley.",
+      "noteNe": "काठमाडौं उपत्यकाको चक्रपथ।"
+    },
+    {
+      "id": "madan-bhandari",
+      "nameEn": "Madan Bhandari Highway",
+      "nameNe": "मदन भण्डारी राजमार्ग",
+      "aliases": ["Madan Bhandari Lokmarg", "मदन भण्डारी लोकमार्ग"],
+      "match": [
+        "Madan Bhandari Highway",
+        "Madan Bhandari Lokmarg",
+        "Madan Bhandari Rajmarg",
+        "मदन भण्डारी राजमार्ग",
+        "मदन भण्डारी लोकमार्ग"
+      ],
+      "patterns": ["^madan bhandari (highway|rajmarg|lokmarg)$"],
+      "noteEn": "The east–west hill road through the eastern middle hills.",
+      "noteNe": "पूर्वी मध्यपहाड हुँदै जाने पूर्व–पश्चिम पहाडी मार्ग।"
+    },
+    {
+      "id": "kali-gandaki-corridor",
+      "nameEn": "Kali Gandaki Corridor",
+      "nameNe": "कालीगण्डकी करिडोर",
+      "aliases": ["Kali Gandaki Corridor Road", "काली गण्डकी करिडोर"],
+      "match": [
+        "Kali Gandaki Corridor",
+        "Kali Gandaki Corridor Road",
+        "कालीगण्डकी करिडोर",
+        "काली गण्डकी करिडोर"
+      ],
+      "patterns": ["^kali ?gandaki corridor( road)?$"],
+      "noteEn": "The north–south road along the Kali Gandaki gorge.",
+      "noteNe": "काली गण्डकी खोंचैखोंच जाने उत्तर–दक्षिण सडक।"
+    }
+  ]
+}

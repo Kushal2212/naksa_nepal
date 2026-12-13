@@ -7,7 +7,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "geo:build": "node scripts/build-geo.mjs",
+    "geo:build": "node scripts/build-geo.mjs && node scripts/build-lines.mjs",
     "geo:validate": "node scripts/validate-geo.mjs",
     "test": "vitest run"
   },

@@ -14,7 +14,9 @@ export interface NepalMapProps {
   layer: Layer;
   lang?: Lang;
   className?: string;
-  labels?: "none" | "provinces" | "districts" | "all";
+  labels?: "none" | "provinces" | "districts" | "lines" | "all";
+  /** Which line network to draw. Defaults to the active layer when it is a line layer. */
+  lineLayer?: "rivers" | "highways" | "both" | "none";
   /** Fill provinces with the seven quiet tints. Medium and hard use outlines only. */
   tinted?: boolean;
   /** Borders: "all", "provinces", or "none". */
@@ -65,6 +67,7 @@ export function NepalMap({
   lang = "en",
   className,
   labels = "none",
+  lineLayer,
   tinted = true,
   borders = "all",
   showPlaces = false,
@@ -101,6 +104,27 @@ export function NepalMap({
   const provinceById = useMemo(() => new Map(geo.provinces.map((p) => [p.id, p])), [geo.provinces]);
   const districtById = useMemo(() => new Map(geo.districts.map((d) => [d.id, d])), [geo.districts]);
   const placeById = useMemo(() => new Map(geo.places.map((p) => [p.id, p])), [geo.places]);
+  const riverById = useMemo(() => new Map(geo.rivers.map((r) => [r.id, r])), [geo.rivers]);
+  const highwayById = useMemo(() => new Map(geo.highways.map((h) => [h.id, h])), [geo.highways]);
+
+  const activeLineLayer =
+    lineLayer ?? (layer === "rivers" || layer === "highways" ? layer : "none");
+  const lineFeatures = useMemo(() => {
+    if (activeLineLayer === "none") return [];
+    const out: { line: GeoData["rivers"][number]; kind: "rivers" | "highways" }[] = [];
+    if (activeLineLayer === "rivers" || activeLineLayer === "both") {
+      out.push(...geo.rivers.map((line) => ({ line, kind: "rivers" as const })));
+    }
+    if (activeLineLayer === "highways" || activeLineLayer === "both") {
+      out.push(...geo.highways.map((line) => ({ line, kind: "highways" as const })));
+    }
+    return out;
+  }, [activeLineLayer, geo.rivers, geo.highways]);
+  const lineById = useMemo(
+    () => (layer === "highways" ? highwayById : layer === "rivers" ? riverById : undefined),
+    [layer, highwayById, riverById]
+  );
+  const isLineLayer = layer === "rivers" || layer === "highways";
 
   // Places to show: HQs for the selected layer, or marked places, or correct/wrong answers
   const places = useMemo(() => {
@@ -169,6 +193,9 @@ export function NepalMap({
     } else if (layer === "districts" && correct) {
       const d = districtById.get(correct);
       if (d) bbox = d.bbox;
+    } else if (isLineLayer && correct) {
+      const line = lineById?.get(correct);
+      if (line) bbox = line.bbox;
     } else if (correct) {
       const p = placeById.get(correct);
       if (p) bbox = [p.xy[0] - 6, p.xy[1] - 6, p.xy[0] + 6, p.xy[1] + 6];
@@ -188,7 +215,8 @@ export function NepalMap({
     const h = Math.max(24, y1 - y0);
     const pad = 90;
     // Keep the national shape in view for provinces; tiny districts and towns can zoom further.
-    const maxK = layer === "provinces" ? 2 : layer === "districts" ? 6 : 4;
+    const maxK =
+      layer === "provinces" ? 2 : layer === "districts" ? 6 : isLineLayer ? 3.5 : 4;
     let targetK = Math.min(
       maxK,
       Math.max(1.05, Math.min((geo.meta.width - pad * 2) / w, (geo.meta.height - pad * 2) / h))
@@ -217,7 +245,7 @@ export function NepalMap({
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [frameKey, correct, guess, answerPoint, layer, geo, provinceById, districtById, placeById]);
+  }, [frameKey, correct, guess, answerPoint, layer, geo, provinceById, districtById, placeById, isLineLayer, lineById]);
 
   // A new question starts at the full country, whatever the last reveal framed.
   useEffect(() => {
@@ -299,6 +327,12 @@ export function NepalMap({
         .map((id) => districtById.get(id))
         .filter((d): d is NonNullable<typeof d> => !!d)
         .map((d) => ({ id: d.id, point: d.centroid }));
+    } else if (isLineLayer) {
+      const pool = layer === "rivers" ? geo.rivers : geo.highways;
+      origin = pool.find((l) => l.id === fromId)?.centroid;
+      candidates = pool
+        .filter((l) => l.id !== fromId)
+        .map((l) => ({ id: l.id, point: l.centroid }));
     } else {
       origin = placeById.get(fromId)?.xy;
       candidates = places
@@ -364,10 +398,12 @@ export function NepalMap({
   const correctDistrict = correct && layer === "districts" ? districtById.get(correct) : undefined;
   const correctProvince = correct && layer === "provinces" ? provinceById.get(correct) : undefined;
   const correctPlace = correct ? placeById.get(correct) : undefined;
+  const correctLine = correct && isLineLayer ? lineById?.get(correct) : undefined;
   const answer =
     answerPoint ??
     correctDistrict?.centroid ??
     correctProvince?.centroid ??
+    correctLine?.centroid ??
     correctPlace?.xy ??
     undefined;
 
@@ -458,6 +494,74 @@ export function NepalMap({
       </g>
     ) : null;
 
+  const lineLabelIds = useMemo(() => {
+    if (labels !== "lines" && labels !== "all") return new Set<string>();
+    const ordered = [...lineFeatures]
+      .filter(({ line }) => !(hideHighlightLabel && highlight === line.id))
+      .sort((a, b) => {
+        if (a.line.id === correct) return -1;
+        if (b.line.id === correct) return 1;
+        return b.line.lengthKm - a.line.lengthKm;
+      });
+    const taken: [number, number][] = [];
+    const ids = new Set<string>();
+    for (const { line } of ordered) {
+      const [x, y] = line.centroid;
+      // Rough label-box collision test: keep the map readable when every line
+      // would otherwise print its name at once.
+      const clash = taken.some(([tx, ty]) => Math.abs(tx - x) < 46 && Math.abs(ty - y) < 12);
+      if (line.id === correct || !clash) {
+        ids.add(line.id);
+        taken.push([x, y]);
+      }
+    }
+    return ids;
+  }, [labels, lineFeatures, correct, hideHighlightLabel, highlight]);
+
+  const linePaths = lineFeatures.map(({ line, kind }) => {
+    const state = stateFor(line.id, "district");
+    const labelled =
+      correct === line.id ||
+      (lineLabelIds.has(line.id) && !(hideHighlightLabel && highlight === line.id));
+    return (
+      <g key={`${kind}-${line.id}`} className={`line-feature ${kind}`} data-state={state}>
+        <path
+          d={line.path}
+          className={`line-hit ${kind}`}
+          data-id={line.id}
+          role={isLineLayer && interactive ? "button" : undefined}
+          tabIndex={isLineLayer && interactive ? 0 : undefined}
+          aria-label={isLineLayer ? line.name[lang] : undefined}
+          style={{ pointerEvents: isLineLayer && interactive ? "stroke" : "none" }}
+          onClick={(e) => {
+            e.stopPropagation();
+            handlePick(line.id);
+          }}
+          onPointerDown={(e) => e.stopPropagation()}
+          onKeyDown={(e) => onRegionKeyDown(e, line.id)}
+        >
+          {showTooltips ? <title>{line.name[lang]}</title> : null}
+        </path>
+        <path
+          d={line.path}
+          className={`line-visible ${kind}`}
+          data-state={state}
+          style={{ pointerEvents: "none" }}
+        />
+        {labelled ? (
+          <text
+            className="line-label"
+            x={line.centroid[0]}
+            y={line.centroid[1] - 5}
+            textAnchor="middle"
+          >
+            {line.name[lang]}
+          </text>
+        ) : null}
+      </g>
+    );
+  });
+
   return (
     <div
       className={`map-stage ${borders === "none" ? "is-borderless" : ""} ${className ?? ""}`}
@@ -494,6 +598,8 @@ export function NepalMap({
           <g aria-hidden={layer !== "districts"}>
             {districtPaths}
           </g>
+
+          {linePaths.length ? <g aria-hidden={!isLineLayer}>{linePaths}</g> : null}
 
           {labels !== "none" ? (
             <g>

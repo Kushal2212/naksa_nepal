@@ -19,6 +19,8 @@ const geo: GeoData = {
   districts: read("districts"),
   provinces: read("provinces"),
   places: read("places"),
+  rivers: read("rivers"),
+  highways: read("highways"),
   country: read("country"),
   meta: read("meta"),
 };
@@ -72,6 +74,29 @@ describe("makeQuestions", () => {
     expect(questions.every((q) => q.format === "find")).toBe(true);
     expect(questions.every((q) => q.answerPoint === undefined)).toBe(true);
   });
+
+  it("builds find and name rounds for rivers and highways", () => {
+    for (const layer of ["rivers", "highways"] as const) {
+      const find = makeQuestions({ ...base, layer, format: "find", length: 5 });
+      expect(find).toHaveLength(5);
+      expect(find.every((q) => q.format === "find")).toBe(true);
+
+      const name = makeQuestions({ ...base, layer, format: "name", length: 5 });
+      expect(name).toHaveLength(5);
+      for (const question of name) {
+        expect(question.options).toHaveLength(4);
+        const ids = question.options!.map((option) => option.id);
+        expect(new Set(ids).size).toBe(4);
+        expect(ids).toContain(question.answerId);
+      }
+    }
+  });
+
+  it("falls back to Find it when a line layer is asked to pin", () => {
+    const questions = makeQuestions({ ...base, layer: "rivers", format: "pin", length: 5 });
+    expect(questions.every((q) => q.format === "find")).toBe(true);
+    expect(questions.every((q) => q.answerPoint === undefined)).toBe(true);
+  });
 });
 
 describe("names", () => {
@@ -91,6 +116,15 @@ describe("names", () => {
   it("localises a feature label", () => {
     expect(featureLabel(geo, "districts", "kaski", "ne")).toBe("कास्की");
     expect(placeAt(geo, "capital-gandaki")?.name.en).toBe("Pokhara");
+  });
+
+  it("labels rivers and highways in both languages", () => {
+    const river = geo.rivers[0];
+    const highway = geo.highways[0];
+    expect(featureLabel(geo, "rivers", river.id, "en")).toBe(river.name.en);
+    expect(featureLabel(geo, "highways", highway.id, "ne")).toBe(highway.name.ne);
+    expect(acceptedAnswers(geo, "rivers", river.id)).toContain(river.name.ne);
+    expect(acceptedAnswers(geo, "highways", highway.id)).toContain(highway.name.en);
   });
 });
 

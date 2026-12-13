@@ -38,3 +38,7 @@ next-registry.json*
 # Ignore big data files
 /public/geo/*
 !/public/geo/meta.json
+
+# Python cache from scripts/extract-lines.py
+__pycache__/
+*.pyc

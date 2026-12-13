@@ -1,4 +1,14 @@
-import type { Difficulty, District, Format, GeoData, Layer, Localized, Place, Province } from "@/lib/geo/types";
+import type {
+  Difficulty,
+  District,
+  Format,
+  GeoData,
+  Layer,
+  LineFeature,
+  Localized,
+  Place,
+  Province,
+} from "@/lib/geo/types";
 import { mulberry32, shuffle } from "./rng";
 
 export interface FeatureStat {
@@ -30,7 +40,11 @@ export interface Question {
   answerPoint?: [number, number];
 }
 
-type AnyFeature = Province | District | Place;
+type AnyFeature = Province | District | Place | LineFeature;
+
+export function isLineLayer(layer: Layer): layer is "rivers" | "highways" {
+  return layer === "rivers" || layer === "highways";
+}
 
 const WRONG_ATTEMPTS: Record<Difficulty, number> = { easy: 3, medium: 2, hard: 1 };
 
@@ -54,6 +68,10 @@ export function placeAt(geo: GeoData, id: string): Place | undefined {
   return geo.places.find((p) => p.id === id);
 }
 
+export function lineAt(geo: GeoData, layer: "rivers" | "highways", id: string): LineFeature | undefined {
+  return (layer === "rivers" ? geo.rivers : geo.highways).find((l) => l.id === id);
+}
+
 export function featureName(
   geo: GeoData,
   layer: Layer,
@@ -61,6 +79,7 @@ export function featureName(
 ): Localized | undefined {
   if (layer === "provinces") return provinceAt(geo, id)?.name;
   if (layer === "districts") return districtAt(geo, id)?.name;
+  if (isLineLayer(layer)) return lineAt(geo, layer, id)?.name;
   return placeAt(geo, id)?.name;
 }
 
@@ -74,6 +93,10 @@ function poolFor(geo: GeoData, layer: Layer): AnyFeature[] {
       return geo.places.filter((p) => p.kind === "district_hq");
     case "capitals":
       return geo.places.filter((p) => p.kind === "province_capital");
+    case "rivers":
+      return geo.rivers;
+    case "highways":
+      return geo.highways;
   }
 }
 
@@ -122,6 +145,8 @@ function pickDistractors(
     );
   } else if (layer === "provinces") {
     fallback = geo.provinces.filter((p) => p.id !== answer.id);
+  } else if (isLineLayer(layer)) {
+    fallback = (layer === "rivers" ? geo.rivers : geo.highways).filter((l) => l.id !== answer.id);
   } else {
     const answerPlace = answer as Place;
     fallback = geo.places.filter(
@@ -130,7 +155,11 @@ function pickDistractors(
   }
 
   const labelOf = (f: AnyFeature) =>
-    layer === "hqs" || layer === "capitals" ? placeLabel(f as Place, geo) : (f as Province | District).name;
+    isLineLayer(layer)
+      ? (f as LineFeature).name
+      : layer === "hqs" || layer === "capitals"
+        ? placeLabel(f as Place, geo)
+        : (f as Province | District).name;
 
   const seen = new Set<string>([answerLabel.en]);
   const chosen: AnyFeature[] = [];
@@ -186,11 +215,16 @@ export function makeQuestions({
   const picked = ordered.slice(0, Math.min(length, ordered.length));
 
   return picked.map((feature, index) => {
-    // A province can never be answered with Pin drop; fall back to centroid find.
+    // A line has no single point to pin, and a polygon has no pin target either.
     const effectiveFormat: Format =
       format === "pin" && layer !== "hqs" && layer !== "capitals" ? "find" : format;
     const isPlace = layer === "hqs" || layer === "capitals";
-    const label = isPlace ? placeLabel(feature as Place, geo) : (feature as Province | District).name;
+    const isLine = isLineLayer(layer);
+    const label = isPlace
+      ? placeLabel(feature as Place, geo)
+      : isLine
+        ? (feature as LineFeature).name
+        : (feature as Province | District).name;
     const q: Question = {
       id: `q${index}-${feature.id}`,
       index,
@@ -206,9 +240,10 @@ export function makeQuestions({
       const distractors = pickDistractors(geo, layer, feature, 3, rand, label);
       const options = [feature, ...distractors].map((f) => ({
         id: f.id,
-        label:
-          layer === "hqs" || layer === "capitals"
-            ? placeLabel(f as Place, geo)
+        label: isPlace
+          ? placeLabel(f as Place, geo)
+          : isLine
+            ? (f as LineFeature).name
             : (f as Province | District).name,
       }));
       q.options = shuffle(options, rand);
@@ -244,6 +279,7 @@ export function featureLabel(
 ): string {
   if (layer === "provinces") return provinceAt(geo, id)?.name[lang] ?? id;
   if (layer === "districts") return districtAt(geo, id)?.name[lang] ?? id;
+  if (isLineLayer(layer)) return lineAt(geo, layer, id)?.name[lang] ?? id;
   const place = placeAt(geo, id);
   return place ? placeLabel(place, geo)[lang] : id;
 }
@@ -259,6 +295,10 @@ export function acceptedAnswers(geo: GeoData, layer: Layer, id: string): string[
     const d = districtAt(geo, id);
     if (!d) return out;
     out.push(d.name.en, d.name.ne, ...d.aliases);
+  } else if (isLineLayer(layer)) {
+    const line = lineAt(geo, layer, id);
+    if (!line) return out;
+    out.push(line.name.en, line.name.ne, ...line.aliases);
   } else {
     const place = placeAt(geo, id);
     if (!place) return out;

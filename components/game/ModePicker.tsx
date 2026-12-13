@@ -105,7 +105,13 @@ export function ModePicker({
                   onClick={() => setFormat(item)}
                 >
                   <strong>{t(`format.${item}` as MsgKey)}</strong>
-                  <span>{t(`format.${item}.desc` as MsgKey)}</span>
+                  <span>
+                    {t(
+                      (item === "find" || item === "name") && (layer === "rivers" || layer === "highways")
+                        ? (`format.${item}.desc.line` as MsgKey)
+                        : (`format.${item}.desc` as MsgKey)
+                    )}
+                  </span>
                 </button>
               ))}
             </div>

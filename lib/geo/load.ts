@@ -14,13 +14,17 @@ export function loadGeo(): Promise<GeoData> {
       get<GeoData["districts"]>("districts"),
       get<GeoData["provinces"]>("provinces"),
       get<GeoData["places"]>("places"),
+      get<GeoData["rivers"]>("rivers"),
+      get<GeoData["highways"]>("highways"),
       get<GeoData["country"]>("country"),
       get<GeoData["meta"]>("meta"),
     ])
-      .then(([districts, provinces, places, country, meta]) => ({
+      .then(([districts, provinces, places, rivers, highways, country, meta]) => ({
         districts,
         provinces,
         places,
+        rivers,
+        highways,
         country,
         meta,
       }))

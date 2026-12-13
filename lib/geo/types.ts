@@ -42,7 +42,22 @@ export interface Place {
 
 export interface Country {
   path: string;
-  bounds: [number, number, number, number];
+  bounds: [[number, number], [number, number]];
+}
+
+export interface LineFeature {
+  id: string;
+  kind: "river" | "highway";
+  name: Localized;
+  aliases: string[];
+  /** One or more subpaths, already projected into map coordinates. */
+  path: string;
+  /** A sensible place to anchor the label, roughly the middle of the longest run. */
+  centroid: [number, number];
+  bbox: [number, number, number, number];
+  /** Length in kilometres, measured along the original source geometry. */
+  lengthKm: number;
+  note: Localized;
 }
 
 export interface Meta {
@@ -62,10 +77,19 @@ export interface GeoData {
   districts: District[];
   provinces: Province[];
   places: Place[];
+  rivers: LineFeature[];
+  highways: LineFeature[];
   country: Country;
   meta: Meta;
 }
 
-export type Layer = "provinces" | "districts" | "hqs" | "capitals";
+export type Layer =
+  | "provinces"
+  | "districts"
+  | "hqs"
+  | "capitals"
+  | "rivers"
+  | "highways";
+export type LineLayer = "rivers" | "highways";
 export type Format = "find" | "name" | "pin";
 export type Difficulty = "easy" | "medium" | "hard";
