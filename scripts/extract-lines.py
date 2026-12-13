@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """One-time extraction of curated rivers and highways from a Nepal OSM extract.
 
-Usage (needs pyosmium):
+Usage (needs pyosmium and numpy):
     python3 scripts/extract-lines.py /path/to/nepal.osm.pbf data/raw
 
 Writes data/raw/rivers.osm.json and data/raw/highways.osm.json: one feature per
