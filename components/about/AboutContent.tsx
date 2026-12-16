@@ -55,6 +55,10 @@ export function AboutContent({ countryPath, viewBox }: { countryPath: string; vi
           <h2>{t("about.licenceTitle")}</h2>
           <p>{t("about.licence")}</p>
 
+          <h2>{t("about.fontsTitle")}</h2>
+          <p>{t("about.fonts")}</p>
+
+          <div className="data-note">{t("about.independent")}</div>
           <div className="data-note">{t("footer.data")}</div>
         </div>
       </div>

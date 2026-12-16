@@ -5,6 +5,7 @@
   "description": "Naksa — a Nepal geography game",
   "scripts": {
     "dev": "next dev",
+    "prebuild": "npm run geo:build",
     "build": "next build",
     "start": "next start",
     "geo:build": "node scripts/build-geo.mjs && node scripts/build-lines.mjs",

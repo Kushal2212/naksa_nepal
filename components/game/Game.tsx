@@ -618,7 +618,11 @@ export function Game({ config, daily = false, dailyDate }: GameProps) {
 
           {typedMode && phase === "asking" ? (
             <form onSubmit={submitTyped} style={{ display: "grid", gap: 9 }}>
+              <label htmlFor="answer-input" className="sr-only">
+                {t("game.typePrompt")}
+              </label>
               <input
+                id="answer-input"
                 className="answer-input"
                 value={typed}
                 onChange={(e) => setTyped(e.target.value)}
@@ -626,7 +630,6 @@ export function Game({ config, daily = false, dailyDate }: GameProps) {
                 autoComplete="off"
                 autoCapitalize="words"
                 spellCheck={false}
-                aria-label={t("game.typePrompt")}
               />
               <button type="submit" className="btn btn-navy" disabled={!typed.trim()}>
                 {t("game.lock")} <ArrowRight size={16} />

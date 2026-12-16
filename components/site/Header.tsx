@@ -32,7 +32,7 @@ export function Header() {
   return (
     <header className="site-header">
       <div className="wrap header-inner">
-        <Link href="/" className="brand" aria-label="Naksa home">
+        <Link href="/" className="brand" aria-label={t("common.home")}>
           <span className="brand-mark">
             <BrandMark />
           </span>
@@ -41,7 +41,7 @@ export function Header() {
           </span>
         </Link>
 
-        <LiquidGlassTabBar items={tabs} activeIndex={activeIndex} ariaLabel="Main" />
+        <LiquidGlassTabBar items={tabs} activeIndex={activeIndex} ariaLabel={t("common.mainNav")} />
 
         <div className="header-actions">
           <div className="lang-toggle" role="group" aria-label={t("common.language")}>

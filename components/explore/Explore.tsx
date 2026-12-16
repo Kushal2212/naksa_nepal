@@ -251,8 +251,12 @@ export function Explore() {
           <aside className="explore-side">
             <div className="explore-search">
               <div className="search-box">
-                <Search size={17} />
+                <Search size={17} aria-hidden="true" />
+                <label htmlFor="explore-search" className="sr-only">
+                  {t("explore.search")}
+                </label>
                 <input
+                  id="explore-search"
                   ref={searchRef}
                   type="search"
                   value={query}
@@ -264,7 +268,6 @@ export function Explore() {
                     }
                   }}
                   placeholder={t("explore.searchPlaceholder")}
-                  aria-label={t("explore.search")}
                 />
               </div>
             </div>

@@ -48,9 +48,17 @@ export type MsgKey =
   | "about.title" | "about.lede" | "about.boundariesTitle" | "about.boundaries"
   | "about.placesTitle" | "about.places" | "about.linesTitle" | "about.lines"
   | "about.licenceTitle" | "about.licence"
+  | "about.fontsTitle" | "about.fonts" | "about.independent"
   | "about.buildTitle" | "about.build" | "about.scopeTitle" | "about.scope"
   | "footer.note" | "footer.data" | "footer.credit"
+  | "footer.legal" | "footer.copyright" | "footer.independent"
+  | "legal.settings" | "legal.privacy" | "legal.terms" | "legal.cookies" | "legal.refunds"
+  | "consent.title" | "consent.body" | "consent.accept" | "consent.manage" | "consent.policy"
+  | "consent.dialogTitle" | "consent.dialogIntro" | "consent.necessary" | "consent.necessaryDesc"
+  | "consent.alwaysOn" | "consent.analytics" | "consent.analyticsDesc" | "consent.marketing"
+  | "consent.marketingDesc" | "consent.notUsed" | "consent.save" | "consent.close"
   | "common.loading" | "common.error" | "common.retry" | "common.language"
+  | "common.mainNav" | "common.home" | "common.skip"
   | "common.km" | "common.points"
   | "common.districts" | "common.capital" | "common.hq" | "common.length"
 
@@ -246,6 +254,11 @@ export const messages: Record<Lang, Dict> = {
     "about.licenceTitle": "Licences",
     "about.licence":
       "Boundary data: CC BY 3.0 IGO, OCHA / Survey Department of Nepal. Place coordinates: GeoNames, CC BY 4.0. Rivers and highways: © OpenStreetMap contributors, ODbL 1.0. Map rendering and game code are original.",
+    "about.fontsTitle": "Fonts and copyright",
+    "about.fonts":
+      "Mukta, Copyright (c) 2014 Girish Dalvi / Ek Type, and Yatra One, Copyright 2014 The Yatra Project Authors. Both are used under the SIL Open Font License 1.1; the licence text is in /fonts/OFL.txt. Site code and original artwork are © Kushal Dahal 2026.",
+    "about.independent":
+      "Naksa is an independent project. It is not affiliated with, endorsed by, or operated by the Government of Nepal, the Survey Department, OCHA, GeoNames or OpenStreetMap.",
     "about.buildTitle": "How it is built",
     "about.build":
       "Next.js, TypeScript, Tailwind CSS, Zustand, d3-zoom and GSAP. Geometry is simplified and projected at build time; the browser only draws precomputed paths.",
@@ -255,12 +268,42 @@ export const messages: Record<Lang, Dict> = {
 
     "footer.note": "A map is a way of remembering.",
     "footer.data": "Boundaries: OCHA / Survey Department of Nepal. Places: GeoNames. Rivers and highways: © OpenStreetMap contributors.",
-    "footer.credit": "Naksa · built by Kushal Dahal · kushal-dahal.com.np",
+    "footer.credit": "kushal-dahal.com.np",
+    "footer.legal": "Legal",
+    "footer.copyright": "© 2026 Naksa · Kushal Dahal. Original code and artwork.",
+    "footer.independent": "An independent study project. Not affiliated with the Government of Nepal.",
+
+    "legal.settings": "Privacy settings",
+    "legal.privacy": "Privacy Policy",
+    "legal.terms": "Terms of Use",
+    "legal.cookies": "Cookie & storage",
+    "legal.refunds": "Refund Policy",
+
+    "consent.title": "Your privacy, in one line",
+    "consent.body": "Naksa stores your language and game progress in this browser. No cookies, analytics, ads or tracking. You can clear it any time.",
+    "consent.accept": "Got it",
+    "consent.manage": "Privacy settings",
+    "consent.policy": "Cookie & storage policy",
+    "consent.dialogTitle": "Privacy settings",
+    "consent.dialogIntro": "Naksa only uses storage that is necessary for the game. There are no optional analytics or marketing categories to enable.",
+    "consent.necessary": "Necessary storage",
+    "consent.necessaryDesc": "Language, map labels, game progress and your privacy choice. Kept in this browser only.",
+    "consent.alwaysOn": "Always on",
+    "consent.analytics": "Analytics",
+    "consent.analyticsDesc": "Not used. Naksa does not measure visits or build profiles.",
+    "consent.marketing": "Marketing",
+    "consent.marketingDesc": "Not used. No advertising, profiling or sale of data.",
+    "consent.notUsed": "Not used",
+    "consent.save": "Save choices",
+    "consent.close": "Close",
 
     "common.loading": "Drawing the map…",
     "common.error": "Couldn't load the map data. Check your connection and try again.",
     "common.retry": "Try again",
     "common.language": "Language",
+    "common.mainNav": "Main navigation",
+    "common.home": "Naksa home",
+    "common.skip": "Skip to content",
     "common.km": "km",
     "common.points": "pts",
     "common.districts": "districts",
@@ -457,6 +500,11 @@ export const messages: Record<Lang, Dict> = {
     "about.licenceTitle": "अनुमतिपत्र",
     "about.licence":
       "सीमा डेटा: CC BY 3.0 IGO, OCHA / नेपाल नापी विभाग। ठाउँका निर्देशाङ्क: GeoNames, CC BY 4.0। नदी र राजमार्ग: © OpenStreetMap contributors, ODbL 1.0। नक्सा र खेलको कोड मौलिक हो।",
+    "about.fontsTitle": "फन्ट र प्रतिलिपि अधिकार",
+    "about.fonts":
+      "मुक्ता, प्रतिलिपि अधिकार (c) २०१४ गिरीश दलवी / एक टाइप, र यात्रा वान, प्रतिलिपि अधिकार २०१४ यात्रा परियोजना लेखकहरू। दुवै SIL Open Font License 1.1 अन्तर्गत प्रयोग गरिएका छन्; अनुमतिपत्रको पाठ /fonts/OFL.txt मा छ। साइटको कोड र मौलिक कलाकृति © कुशल दाहाल २०२६।",
+    "about.independent":
+      "नक्सा स्वतन्त्र परियोजना हो। यो नेपाल सरकार, नापी विभाग, OCHA, GeoNames वा OpenStreetMapसँग सम्बद्ध, अनुमोदित वा तिनीहरूद्वारा सञ्चालित होइन।",
     "about.buildTitle": "कसरी बनेको",
     "about.build":
       "Next.js, TypeScript, Tailwind CSS, Zustand, d3-zoom र GSAP। ज्यामिति बिल्डको समयमै सरल र प्रक्षेपण गरिन्छ; ब्राउजरले तयार पथ मात्र कोर्छ।",
@@ -466,12 +514,42 @@ export const messages: Record<Lang, Dict> = {
 
     "footer.note": "नक्सा सम्झने एक तरिका हो।",
     "footer.data": "सीमा: OCHA / नेपाल नापी विभाग। ठाउँ: GeoNames। नदी र राजमार्ग: © OpenStreetMap contributors।",
-    "footer.credit": "नक्सा · नेपालको भूगोल सिक्न बनेको",
+    "footer.credit": "kushal-dahal.com.np",
+    "footer.legal": "कानुनी",
+    "footer.copyright": "© २०२६ नक्सा · कुशल दाहाल। मौलिक कोड र कलाकृति।",
+    "footer.independent": "स्वतन्त्र अध्ययन परियोजना। नेपाल सरकारसँग सम्बद्ध होइन।",
+
+    "legal.settings": "गोपनीयता सेटिङ",
+    "legal.privacy": "गोपनीयता नीति",
+    "legal.terms": "प्रयोगका सर्त",
+    "legal.cookies": "कुकी र भण्डारण",
+    "legal.refunds": "फिर्ता नीति",
+
+    "consent.title": "तपाईंको गोपनीयता, एक वाक्यमा",
+    "consent.body": "नक्साले तपाईंको भाषा र खेल प्रगति यही ब्राउजरमा राख्छ। कुकी, एनालिटिक्स, विज्ञापन वा ट्र्याकिङ छैन। तपाईं जुनसुकै बेला मेटाउन सक्नुहुन्छ।",
+    "consent.accept": "बुझें",
+    "consent.manage": "गोपनीयता सेटिङ",
+    "consent.policy": "कुकी र भण्डारण नीति",
+    "consent.dialogTitle": "गोपनीयता सेटिङ",
+    "consent.dialogIntro": "नक्साले खेलका लागि आवश्यक भण्डारण मात्र प्रयोग गर्छ। सक्षम गर्न मिल्ने वैकल्पिक एनालिटिक्स वा मार्केटिङ वर्ग छैन।",
+    "consent.necessary": "आवश्यक भण्डारण",
+    "consent.necessaryDesc": "भाषा, नक्साका लेबल, खेल प्रगति र तपाईंको गोपनीयता छनोट। यही ब्राउजरमा मात्र राखिन्छ।",
+    "consent.alwaysOn": "सधैं सक्रिय",
+    "consent.analytics": "एनालिटिक्स",
+    "consent.analyticsDesc": "प्रयोग हुँदैन। नक्साले भ्रमण मापन वा प्रोफाइल बनाउँदैन।",
+    "consent.marketing": "मार्केटिङ",
+    "consent.marketingDesc": "प्रयोग हुँदैन। विज्ञापन, प्रोफाइलिङ वा डेटा बिक्री छैन।",
+    "consent.notUsed": "प्रयोग हुँदैन",
+    "consent.save": "छनोट सुरक्षित गर्नुहोस्",
+    "consent.close": "बन्द गर्नुहोस्",
 
     "common.loading": "नक्सा कोर्दै…",
     "common.error": "नक्सा डेटा लोड भएन। इन्टरनेट जाँचेर फेरि प्रयास गर्नुहोस्।",
     "common.retry": "फेरि प्रयास",
     "common.language": "भाषा",
+    "common.mainNav": "मुख्य नेभिगेसन",
+    "common.home": "नक्सा गृहपृष्ठ",
+    "common.skip": "सामग्रीमा जानुहोस्",
     "common.km": "किमी",
     "common.points": "अङ्क",
     "common.districts": "जिल्ला",

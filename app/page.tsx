@@ -2,6 +2,11 @@ import country from "@/public/geo/country.json";
 import provinces from "@/public/geo/provinces.json";
 import places from "@/public/geo/places.json";
 import { Landing } from "@/components/landing/Landing";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function HomePage() {
   const bounds = country.bounds as [[number, number], [number, number]];

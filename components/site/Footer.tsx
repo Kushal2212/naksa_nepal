@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { useConsent } from "@/lib/store/consent";
 import { usePrefs } from "@/lib/store/prefs";
 import { translate } from "@/lib/i18n";
 
 export function Footer() {
   const lang = usePrefs((s) => s.lang);
+  const openSettings = useConsent((s) => s.openSettings);
   const t = (key: Parameters<typeof translate>[1]) => translate(lang, key);
 
   return (
@@ -32,10 +34,22 @@ export function Footer() {
             <Link href="/explore">{t("explore.title")}</Link>
             <Link href="/stats">{t("stats.title")}</Link>
           </div>
+          <div className="footer-col">
+            <h4>{t("footer.legal")}</h4>
+            <Link href="/privacy">{t("legal.privacy")}</Link>
+            <Link href="/terms">{t("legal.terms")}</Link>
+            <Link href="/cookies">{t("legal.cookies")}</Link>
+            <Link href="/refunds">{t("legal.refunds")}</Link>
+            <button type="button" className="footer-link-button" onClick={openSettings}>
+              {t("legal.settings")}
+            </button>
+          </div>
         </div>
+        <p className="footer-disclaimer">{t("footer.independent")}</p>
         <div className="footer-bottom">
           <span>{t("footer.data")}</span>
           <span>
+            {t("footer.copyright")}{" "}
             <a
               href="https://kushal-dahal.com.np"
               target="_blank"
