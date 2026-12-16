@@ -15,7 +15,9 @@ npm run geo:build   # writes public/geo/*.json from data/raw (gitignored)
 npm run dev
 ```
 
-`npm run build` also runs `geo:build` automatically through `prebuild`.
+`npm run build` runs `geo:build` itself before `next build` (it is part of the
+`build` script, not a `prebuild` hook — hosts such as Vercel run npm with
+lifecycle scripts disabled, which would skip `prebuild`).
 
 ## Production
 
@@ -40,8 +42,9 @@ a fully static export.
 2. Add an environment variable for **Production** (and **Preview**):
    `NEXT_PUBLIC_SITE_URL` = your final origin, e.g. `https://naksa.com.np`.
    Use `https://<project>.vercel.app` if you are not attaching a domain yet.
-3. Deploy. `npm run build` triggers `prebuild` → `geo:build`, so `public/geo/*`
-   is generated on the build machine; nothing generated needs committing.
+3. Deploy. The `build` script regenerates `public/geo/*` from `data/raw`, so the
+   generated geometry does not need committing. Do not move the geometry step
+   back into `prebuild`: Vercel builds with lifecycle scripts disabled.
 4. Attach the custom domain under **Settings → Domains**, then update
    `NEXT_PUBLIC_SITE_URL` to it and redeploy — canonical URLs are baked in at
    build time, so a domain change requires a rebuild.
