@@ -3,6 +3,7 @@ import type { Difficulty, Format, Layer } from "@/lib/geo/types";
 export const LAYERS: Layer[] = [
   "provinces",
   "districts",
+  "local",
   "hqs",
   "capitals",
   "rivers",
@@ -12,10 +13,11 @@ export const FORMATS: Format[] = ["find", "name", "pin"];
 export const DIFFICULTIES: Difficulty[] = ["easy", "medium", "hard"];
 export const LENGTHS = [5, 10, 20] as const;
 
-/** Formats that make sense for each layer. Provinces, districts and lines have no point to pin. */
+/** Formats that make sense for each layer. Provinces, districts, local levels and lines have no point to pin. */
 export const LAYER_FORMATS: Record<Layer, Format[]> = {
   provinces: ["find", "name"],
   districts: ["find", "name"],
+  local: ["find", "name"],
   hqs: ["find", "name", "pin"],
   capitals: ["find", "name", "pin"],
   rivers: ["find", "name"],
@@ -50,6 +52,7 @@ export function isPlaceLayer(layer: Layer): boolean {
 /** How many features a layer can draw from. */
 export function poolSize(layer: Layer): number {
   if (layer === "provinces" || layer === "capitals") return 7;
+  if (layer === "local") return 753;
   // Counts of the curated layers built by scripts/build-lines.mjs.
   if (layer === "rivers") return 32;
   if (layer === "highways") return 19;

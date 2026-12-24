@@ -4,12 +4,12 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Search } from "lucide-react";
 import type { GeoData, Layer, Localized } from "@/lib/geo/types";
 import { loadGeo } from "@/lib/geo/load";
-import { placeLabel } from "@/lib/game/questions";
+import { localLabel, placeLabel } from "@/lib/game/questions";
 import { translate, type MsgKey } from "@/lib/i18n";
 import { usePrefs } from "@/lib/store/prefs";
 import { NepalMap } from "@/components/map/NepalMap";
 
-type Tab = "all" | "provinces" | "districts" | "hqs" | "capitals" | "rivers" | "highways";
+type Tab = "all" | "provinces" | "districts" | "local" | "hqs" | "capitals" | "rivers" | "highways";
 
 interface ExploreItem {
   key: string;
@@ -20,11 +20,12 @@ interface ExploreItem {
   search: string;
 }
 
-const TABS: Tab[] = ["all", "provinces", "districts", "hqs", "capitals", "rivers", "highways"];
+const TABS: Tab[] = ["all", "provinces", "districts", "local", "hqs", "capitals", "rivers", "highways"];
 
 const TAB_LAYER: Record<Exclude<Tab, "all">, Layer> = {
   provinces: "provinces",
   districts: "districts",
+  local: "local",
   hqs: "hqs",
   capitals: "capitals",
   rivers: "rivers",
@@ -129,6 +130,36 @@ export function Explore() {
           province?.name.ne ?? "",
           label?.en ?? "",
           label?.ne ?? "",
+        ]
+          .join(" ")
+          .toLowerCase(),
+      });
+    }
+
+    for (const local of geo.localLevels) {
+      const label = localLabel(local, geo);
+      const district = districtById.get(local.districtId);
+      const province = provinceById.get(local.provinceId);
+      const typeLabelEn = translate("en", `localType.${local.type}` as MsgKey);
+      const typeLabelNe = translate("ne", `localType.${local.type}` as MsgKey);
+      out.push({
+        key: `local:${local.id}`,
+        layer: "local",
+        id: local.id,
+        label,
+        sub: district?.name ?? province?.name,
+        search: [
+          label.en,
+          label.ne,
+          local.name.en,
+          local.name.ne,
+          ...local.aliases,
+          typeLabelEn,
+          typeLabelNe,
+          district?.name.en ?? "",
+          district?.name.ne ?? "",
+          province?.name.en ?? "",
+          province?.name.ne ?? "",
         ]
           .join(" ")
           .toLowerCase(),
@@ -419,6 +450,26 @@ function Detail({
         <div className="detail-grid">
           <Item label={t("explore.capital")} value={capital ? placeLabel(capital, geo)[lang] : "—"} />
           <Item label={t("common.districts")} value={String(province.districtIds.length)} />
+        </div>
+      </div>
+    );
+  }
+
+  if (selected.layer === "local") {
+    const local = geo.localLevels.find((l) => l.id === selected.id);
+    if (!local) return null;
+    const district = geo.districts.find((d) => d.id === local.districtId);
+    const province = geo.provinces.find((p) => p.id === local.provinceId);
+    return (
+      <div className="detail-card">
+        <span className="eyebrow">{t("layer.local")}</span>
+        <h2 className="display" style={{ fontSize: 27, marginTop: 6 }}>
+          {localLabel(local, geo)[lang]}
+        </h2>
+        <div className="detail-grid">
+          <Item label={t("explore.localType")} value={t(`localType.${local.type}` as MsgKey)} />
+          <Item label={t("explore.district")} value={district?.name[lang] ?? "—"} />
+          <Item label={t("explore.province")} value={province?.name[lang] ?? "—"} />
         </div>
       </div>
     );

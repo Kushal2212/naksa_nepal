@@ -5,6 +5,7 @@ import type {
   GeoData,
   Layer,
   LineFeature,
+  LocalLevel,
   Localized,
   Place,
   Province,
@@ -40,7 +41,7 @@ export interface Question {
   answerPoint?: [number, number];
 }
 
-type AnyFeature = Province | District | Place | LineFeature;
+type AnyFeature = Province | District | LocalLevel | Place | LineFeature;
 
 export function isLineLayer(layer: Layer): layer is "rivers" | "highways" {
   return layer === "rivers" || layer === "highways";
@@ -72,6 +73,10 @@ export function lineAt(geo: GeoData, layer: "rivers" | "highways", id: string): 
   return (layer === "rivers" ? geo.rivers : geo.highways).find((l) => l.id === id);
 }
 
+export function localAt(geo: GeoData, id: string): LocalLevel | undefined {
+  return geo.localLevels.find((l) => l.id === id);
+}
+
 export function featureName(
   geo: GeoData,
   layer: Layer,
@@ -79,6 +84,7 @@ export function featureName(
 ): Localized | undefined {
   if (layer === "provinces") return provinceAt(geo, id)?.name;
   if (layer === "districts") return districtAt(geo, id)?.name;
+  if (layer === "local") return localAt(geo, id)?.name;
   if (isLineLayer(layer)) return lineAt(geo, layer, id)?.name;
   return placeAt(geo, id)?.name;
 }
@@ -89,6 +95,8 @@ function poolFor(geo: GeoData, layer: Layer): AnyFeature[] {
       return geo.provinces;
     case "districts":
       return geo.districts;
+    case "local":
+      return geo.localLevels;
     case "hqs":
       return geo.places.filter((p) => p.kind === "district_hq");
     case "capitals":
@@ -109,6 +117,49 @@ export function placeLabel(place: Place, geo: GeoData): Localized {
     en: `${place.name.en}, ${district.name.en}`,
     ne: `${place.name.ne}, ${district.name.ne}`,
   };
+}
+
+/**
+ * Local levels with the same name in different districts (in either language)
+ * get a district qualifier, so options and map labels stay unambiguous.
+ */
+export function localLabel(local: LocalLevel, geo: GeoData): Localized {
+  const duplicates = geo.localLevels.filter(
+    (l) => l.name.en === local.name.en || l.name.ne === local.name.ne
+  );
+  if (duplicates.length < 2) return local.name;
+  const district = districtAt(geo, local.districtId);
+  if (!district) return local.name;
+  return {
+    en: `${local.name.en}, ${district.name.en}`,
+    ne: `${local.name.ne}, ${district.name.ne}`,
+  };
+}
+
+const LOCAL_TYPE_SUFFIXES: Record<LocalLevel["type"], { en: string[]; ne: string[] }> = {
+  metropolis: {
+    en: ["Metropolitan City", "Metropolis", "Mahanagarpalika"],
+    ne: ["महानगरपालिका"],
+  },
+  "sub-metropolis": {
+    en: ["Sub-Metropolitan City", "Sub Metropolitan City", "Sub-Metropolis", "Upamahanagarpalika"],
+    ne: ["उपमहानगरपालिका"],
+  },
+  municipality: {
+    en: ["Municipality", "Nagarpalika"],
+    ne: ["नगरपालिका"],
+  },
+  "rural-municipality": {
+    en: ["Rural Municipality", "Gaunpalika", "Gaupalika"],
+    ne: ["गाउँपालिका"],
+  },
+};
+
+function featureLabelOf(geo: GeoData, layer: Layer, feature: AnyFeature): Localized {
+  if (layer === "provinces" || layer === "districts") return (feature as Province | District).name;
+  if (layer === "local") return localLabel(feature as LocalLevel, geo);
+  if (isLineLayer(layer)) return (feature as LineFeature).name;
+  return placeLabel(feature as Place, geo);
 }
 
 function weightedOrder<T>(items: T[], key: (item: T) => string, stats: StatsMap, rand: () => number): T[] {
@@ -145,6 +196,19 @@ function pickDistractors(
     );
   } else if (layer === "provinces") {
     fallback = geo.provinces.filter((p) => p.id !== answer.id);
+  } else if (layer === "local") {
+    const answerLocal = answer as LocalLevel;
+    priority.push(
+      ...geo.localLevels.filter(
+        (l) => l.districtId === answerLocal.districtId && l.id !== answer.id
+      )
+    );
+    fallback = geo.localLevels.filter(
+      (l) =>
+        l.provinceId === answerLocal.provinceId &&
+        l.districtId !== answerLocal.districtId &&
+        l.id !== answer.id
+    );
   } else if (isLineLayer(layer)) {
     fallback = (layer === "rivers" ? geo.rivers : geo.highways).filter((l) => l.id !== answer.id);
   } else {
@@ -154,12 +218,7 @@ function pickDistractors(
     );
   }
 
-  const labelOf = (f: AnyFeature) =>
-    isLineLayer(layer)
-      ? (f as LineFeature).name
-      : layer === "hqs" || layer === "capitals"
-        ? placeLabel(f as Place, geo)
-        : (f as Province | District).name;
+  const labelOf = (f: AnyFeature) => featureLabelOf(geo, layer, f);
 
   const seen = new Set<string>([answerLabel.en]);
   const chosen: AnyFeature[] = [];
@@ -219,12 +278,7 @@ export function makeQuestions({
     const effectiveFormat: Format =
       format === "pin" && layer !== "hqs" && layer !== "capitals" ? "find" : format;
     const isPlace = layer === "hqs" || layer === "capitals";
-    const isLine = isLineLayer(layer);
-    const label = isPlace
-      ? placeLabel(feature as Place, geo)
-      : isLine
-        ? (feature as LineFeature).name
-        : (feature as Province | District).name;
+    const label = featureLabelOf(geo, layer, feature);
     const q: Question = {
       id: `q${index}-${feature.id}`,
       index,
@@ -240,11 +294,7 @@ export function makeQuestions({
       const distractors = pickDistractors(geo, layer, feature, 3, rand, label);
       const options = [feature, ...distractors].map((f) => ({
         id: f.id,
-        label: isPlace
-          ? placeLabel(f as Place, geo)
-          : isLine
-            ? (f as LineFeature).name
-            : (f as Province | District).name,
+        label: featureLabelOf(geo, layer, f),
       }));
       q.options = shuffle(options, rand);
     }
@@ -279,6 +329,10 @@ export function featureLabel(
 ): string {
   if (layer === "provinces") return provinceAt(geo, id)?.name[lang] ?? id;
   if (layer === "districts") return districtAt(geo, id)?.name[lang] ?? id;
+  if (layer === "local") {
+    const local = localAt(geo, id);
+    return local ? localLabel(local, geo)[lang] : id;
+  }
   if (isLineLayer(layer)) return lineAt(geo, layer, id)?.name[lang] ?? id;
   const place = placeAt(geo, id);
   return place ? placeLabel(place, geo)[lang] : id;
@@ -295,6 +349,14 @@ export function acceptedAnswers(geo: GeoData, layer: Layer, id: string): string[
     const d = districtAt(geo, id);
     if (!d) return out;
     out.push(d.name.en, d.name.ne, ...d.aliases);
+  } else if (layer === "local") {
+    const local = localAt(geo, id);
+    if (!local) return out;
+    const label = localLabel(local, geo);
+    out.push(local.name.en, local.name.ne, label.en, label.ne, ...local.aliases);
+    const suffixes = LOCAL_TYPE_SUFFIXES[local.type];
+    for (const suffix of suffixes.en) out.push(`${local.name.en} ${suffix}`);
+    for (const suffix of suffixes.ne) out.push(`${local.name.ne} ${suffix}`);
   } else if (isLineLayer(layer)) {
     const line = lineAt(geo, layer, id);
     if (!line) return out;

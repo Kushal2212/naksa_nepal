@@ -1,7 +1,7 @@
 # Naksa
 
 A free bilingual (English / नेपाली) geography game about Nepal: seven provinces,
-77 districts, headquarters, provincial capitals, rivers and highways.
+77 districts, 753 local levels, headquarters, provincial capitals, rivers and highways.
 
 Built with Next.js 16 (App Router), TypeScript, Tailwind CSS v4, Zustand,
 d3-zoom and GSAP. The map geometry is generated at build time; the browser only
@@ -84,11 +84,16 @@ Contact and grievance address: `dahalkushal2212@gmail.com`.
 
 - Province/district boundaries: OCHA / HDX, derived from the Survey Department
   of Nepal — CC BY 3.0 IGO.
+- Local level boundaries: Open Knowledge Nepal, Local Boundaries — CC BY 4.0.
+- Local level names and status: Thomas Brinkhoff, City Population — CC BY 4.0.
 - Place coordinates: GeoNames — CC BY 4.0.
 - Rivers and highways: © OpenStreetMap contributors — ODbL 1.0.
 - Fonts: Mukta and Yatra One — SIL Open Font License 1.1. The licence text is at
   `public/fonts/OFL.txt`.
 - Code, site design and original SVG artwork: © 2026 Kushal Dahal.
 
-See `THIRD_PARTY_NOTICES.md` for links and full attribution. Boundaries are for
-study, not navigation, legal or administrative use.
+Local level geometry and names are prepared in `data/raw/local-levels.geojson`
+(753 features; the two duplicate source polygons are stored as MultiPolygons
+and protected areas are excluded). See `THIRD_PARTY_NOTICES.md` for links and
+full attribution. Boundaries are for study, not navigation, legal or
+administrative use.

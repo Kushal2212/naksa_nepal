@@ -4,9 +4,9 @@ export const siteInfo = {
   email: "dahalkushal2212@gmail.com",
   country: "Nepal",
   countryNe: "नेपाल",
-  updated: "16 December 2026",
-  updatedNe: "१६ डिसेम्बर २०२६",
-  version: "1.0",
+  updated: "24 December 2026",
+  updatedNe: "२४ डिसेम्बर २०२६",
+  version: "1.1",
 } as const;
 
 /** Bump this when the privacy/cookie text changes, so the banner asks again. */

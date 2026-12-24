@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Naksa — Nepal geography game",
     description:
-      "Find provinces, districts, headquarters and provincial capitals across Nepal. Learn the map by playing it.",
+      "Find provinces, districts, local levels, headquarters and provincial capitals across Nepal. Learn the map by playing it.",
     type: "website",
     siteName: "Naksa",
     url: "/",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Naksa — Nepal geography game",
     description:
-      "Find provinces, districts, headquarters and provincial capitals across Nepal. Learn the map by playing it.",
+      "Find provinces, districts, local levels, headquarters and provincial capitals across Nepal. Learn the map by playing it.",
     images: ["/api/og"],
   },
 };

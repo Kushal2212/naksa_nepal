@@ -48,6 +48,10 @@ export function Landing({ countryPath, viewBox, provinces, capitals, hqs }: Land
               <span>{t("hero.factDistricts")}</span>
             </div>
             <div className="hero-fact">
+              <strong>{n(753)}</strong>
+              <span>{t("hero.factLocalLevels")}</span>
+            </div>
+            <div className="hero-fact">
               <strong>{n(84)}</strong>
               <span>{t("hero.factPlaces")}</span>
             </div>
@@ -104,6 +108,15 @@ export function Landing({ countryPath, viewBox, provinces, capitals, hqs }: Land
               />
               <h3 className="display">{t("layer.capitals")}</h3>
               <p>{t("layer.capitals.desc")}</p>
+              <span className="tile-link">
+                {t("hero.start")} <ArrowRight size={14} />
+              </span>
+            </Link>
+
+            <Link href="/play?layer=local" className="tile tile-local">
+              <MiniMap countryPath={countryPath} viewBox={viewBox} provinces={provinces} variant="local" />
+              <h3 className="display">{t("layer.local")}</h3>
+              <p>{t("layer.local.desc")}</p>
               <span className="tile-link">
                 {t("hero.start")} <ArrowRight size={14} />
               </span>
@@ -174,7 +187,7 @@ function MiniMap({
   provinces: { id: string; path: string }[];
   capitals?: [number, number][];
   hqs?: [number, number][];
-  variant: "provinces" | "districts" | "hqs" | "capitals";
+  variant: "provinces" | "districts" | "local" | "hqs" | "capitals";
 }) {
   return (
     <svg className="tile-art" viewBox={viewBox} aria-hidden="true" fill="none">
@@ -193,6 +206,19 @@ function MiniMap({
               fill={TINTS[i % TINTS.length]}
               stroke="var(--navy)"
               strokeWidth="1"
+              vectorEffect="non-scaling-stroke"
+            />
+          ))
+        : null}
+      {variant === "local"
+        ? provinces.map((p, i) => (
+            <path
+              key={p.id}
+              d={p.path}
+              fill={TINTS[i % TINTS.length]}
+              fillOpacity="0.55"
+              stroke="var(--navy)"
+              strokeWidth="0.8"
               vectorEffect="non-scaling-stroke"
             />
           ))

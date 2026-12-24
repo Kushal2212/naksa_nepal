@@ -3,7 +3,7 @@ import { ModePicker } from "@/components/game/ModePicker";
 
 export const metadata: Metadata = {
   title: "Play",
-  description: "Build a round across Nepal's provinces, districts, headquarters and provincial capitals.",
+  description: "Build a round across Nepal's provinces, districts, local levels, headquarters and provincial capitals.",
 };
 
 type Search = Promise<Record<string, string | string[] | undefined>>;

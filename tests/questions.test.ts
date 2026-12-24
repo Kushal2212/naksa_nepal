@@ -5,6 +5,7 @@ import type { GeoData } from "../lib/geo/types";
 import {
   acceptedAnswers,
   featureLabel,
+  localLabel,
   makeQuestions,
   placeAt,
   placeLabel,
@@ -17,6 +18,7 @@ function read<T>(name: string): T {
 
 const geo: GeoData = {
   districts: read("districts"),
+  localLevels: read("local-levels"),
   provinces: read("provinces"),
   places: read("places"),
   rivers: read("rivers"),
@@ -97,6 +99,50 @@ describe("makeQuestions", () => {
     expect(questions.every((q) => q.format === "find")).toBe(true);
     expect(questions.every((q) => q.answerPoint === undefined)).toBe(true);
   });
+
+  it("builds find and name rounds for local levels and falls back from pin", () => {
+    const find = makeQuestions({ ...base, layer: "local", format: "find", length: 12 });
+    expect(find).toHaveLength(12);
+    expect(new Set(find.map((q) => q.answerId)).size).toBe(12);
+    expect(find.every((q) => q.format === "find")).toBe(true);
+
+    const name = makeQuestions({ ...base, layer: "local", format: "name", length: 12 });
+    expect(name).toHaveLength(12);
+    for (const question of name) {
+      expect(question.options).toHaveLength(4);
+      const labels = question.options!.map((option) => option.label.en);
+      expect(new Set(labels).size).toBe(4);
+      expect(question.options!.some((option) => option.id === question.answerId)).toBe(true);
+    }
+
+    const pin = makeQuestions({ ...base, layer: "local", format: "pin", length: 5 });
+    expect(pin).toHaveLength(5);
+    expect(pin.every((q) => q.format === "find")).toBe(true);
+    expect(pin.every((q) => q.answerPoint === undefined)).toBe(true);
+  });
+
+  it("can draw a full round of all 753 local levels without repeats", () => {
+    const questions = makeQuestions({ ...base, layer: "local", format: "find", length: 753 });
+    expect(questions).toHaveLength(753);
+    expect(new Set(questions.map((q) => q.answerId)).size).toBe(753);
+  });
+
+  it("prefers same-district distractors for local levels", () => {
+    const answer = geo.localLevels.find((l) => l.districtId === "sarlahi")!;
+    const [question] = makeQuestions({
+      ...base,
+      layer: "local",
+      format: "name",
+      length: 1,
+      onlyIds: [answer.id],
+    });
+    expect(question.answerId).toBe(answer.id);
+    expect(question.options).toHaveLength(4);
+    for (const option of question.options!) {
+      const local = geo.localLevels.find((l) => l.id === option.id)!;
+      expect(local.districtId).toBe("sarlahi");
+    }
+  });
 });
 
 describe("names", () => {
@@ -126,6 +172,48 @@ describe("names", () => {
     expect(acceptedAnswers(geo, "rivers", river.id)).toContain(river.name.ne);
     expect(acceptedAnswers(geo, "highways", highway.id)).toContain(highway.name.en);
   });
+
+  it("gives duplicate local level names a district qualifier in both languages", () => {
+    const triveni = geo.localLevels.filter((l) => l.name.en === "Triveni");
+    expect(triveni.length).toBeGreaterThan(1);
+    for (const local of triveni) {
+      const label = localLabel(local, geo);
+      const district = geo.districts.find((d) => d.id === local.districtId)!;
+      expect(label.en).toContain(local.name.en);
+      expect(label.en).toContain(district.name.en);
+      expect(label.ne).toContain(local.name.ne);
+      expect(label.ne).toContain(district.name.ne);
+      expect(featureLabel(geo, "local", local.id, "en")).toBe(label.en);
+    }
+
+    // Different English spellings that share one Nepali name must still be
+    // distinct in Nepali options.
+    const tarakeshwar = geo.localLevels.find((l) => l.name.en === "Tarakeshwar")!;
+    const tarkeshwar = geo.localLevels.find((l) => l.name.en === "Tarkeshwar")!;
+    expect(tarakeshwar.name.ne).toBe(tarkeshwar.name.ne);
+    expect(localLabel(tarakeshwar, geo).ne).not.toBe(localLabel(tarkeshwar, geo).ne);
+  });
+
+  it("keeps every local level label unique in both languages", () => {
+    for (const lang of ["en", "ne"] as const) {
+      const labels = geo.localLevels.map((local) => localLabel(local, geo)[lang]);
+      expect(new Set(labels).size).toBe(geo.localLevels.length);
+    }
+  });
+
+  it("accepts local level aliases, Nepali names and type suffixes, but not a bare district", () => {
+    const bannigadhi = geo.localLevels.find((l) => l.id === "achham-bannigadhi-jaygadh")!;
+    const accepted = acceptedAnswers(geo, "local", bannigadhi.id);
+    expect(accepted).toContain("Bannigadhi Jaygadh");
+    expect(accepted).toContain("बान्निगढी जयगढ");
+    expect(accepted).toContain("Bannigadhi Jayagadh");
+    expect(accepted).toContain("Bannigadhi Jaygadh Rural Municipality");
+    expect(accepted).toContain("बान्निगढी जयगढ गाउँपालिका");
+    expect(accepted).not.toContain("Achham");
+
+    const saipal = geo.localLevels.find((l) => l.id === "bajhang-saipal")!;
+    expect(acceptedAnswers(geo, "local", saipal.id)).toContain("Kanda");
+  });
 });
 
 describe("daily ten", () => {
@@ -136,8 +224,14 @@ describe("daily ten", () => {
     expect(a).toHaveLength(10);
   });
 
-  it("mixes provinces, districts and headquarters", () => {
-    const layers = new Set(makeDailyQuestions(geo, "2026-12-10").map((q) => q.layer));
-    expect(layers).toEqual(new Set(["provinces", "districts", "hqs"]));
+  it("mixes provinces, districts, local levels and headquarters", () => {
+    const questions = makeDailyQuestions(geo, "2026-12-10");
+    const layers = new Set(questions.map((q) => q.layer));
+    expect(layers).toEqual(new Set(["provinces", "districts", "local", "hqs"]));
+    const counts = questions.reduce<Record<string, number>>((acc, q) => {
+      acc[q.layer] = (acc[q.layer] ?? 0) + 1;
+      return acc;
+    }, {});
+    expect(counts).toEqual({ provinces: 2, districts: 4, local: 2, hqs: 2 });
   });
 });

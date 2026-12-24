@@ -5,6 +5,7 @@ import { select } from "d3-selection";
 import { zoom, zoomIdentity, ZoomBehavior, ZoomTransform } from "d3-zoom";
 import { Minus, Plus, RotateCcw } from "lucide-react";
 import type { GeoData, Lang, Layer } from "@/lib/geo/types";
+import { localLabel } from "@/lib/game/questions";
 
 const TINTS = ["#e9eef1", "#f6ead9", "#e8ecf2", "#f3eee3", "#f7e8dc", "#e6e9f0", "#f2ead8"];
 const VALLEY = ["kathmandu", "lalitpur", "bhaktapur"];
@@ -106,6 +107,7 @@ export function NepalMap({
 
   const provinceById = useMemo(() => new Map(geo.provinces.map((p) => [p.id, p])), [geo.provinces]);
   const districtById = useMemo(() => new Map(geo.districts.map((d) => [d.id, d])), [geo.districts]);
+  const localById = useMemo(() => new Map(geo.localLevels.map((l) => [l.id, l])), [geo.localLevels]);
   const placeById = useMemo(() => new Map(geo.places.map((p) => [p.id, p])), [geo.places]);
   const riverById = useMemo(() => new Map(geo.rivers.map((r) => [r.id, r])), [geo.rivers]);
   const highwayById = useMemo(() => new Map(geo.highways.map((h) => [h.id, h])), [geo.highways]);
@@ -196,6 +198,9 @@ export function NepalMap({
     } else if (layer === "districts" && correct) {
       const d = districtById.get(correct);
       if (d) bbox = d.bbox;
+    } else if (layer === "local" && correct) {
+      const l = localById.get(correct);
+      if (l) bbox = l.bbox;
     } else if (isLineLayer && correct) {
       const line = lineById?.get(correct);
       if (line) bbox = line.bbox;
@@ -217,9 +222,17 @@ export function NepalMap({
     const w = Math.max(24, x1 - x0);
     const h = Math.max(24, y1 - y0);
     const pad = 90;
-    // Keep the national shape in view for provinces; tiny districts and towns can zoom further.
+    // Keep the national shape in view for provinces; tiny districts, local levels and towns can zoom further.
     const maxK =
-      layer === "provinces" ? 2 : layer === "districts" ? 6 : isLineLayer ? 3.5 : 4;
+      layer === "provinces"
+        ? 2
+        : layer === "districts"
+          ? 6
+          : layer === "local"
+            ? 12
+            : isLineLayer
+              ? 3.5
+              : 4;
     let targetK = Math.min(
       maxK,
       Math.max(1.05, Math.min((geo.meta.width - pad * 2) / w, (geo.meta.height - pad * 2) / h))
@@ -248,7 +261,7 @@ export function NepalMap({
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [frameKey, correct, guess, answerPoint, layer, geo, provinceById, districtById, placeById, isLineLayer, lineById]);
+  }, [frameKey, correct, guess, answerPoint, layer, geo, provinceById, districtById, localById, placeById, isLineLayer, lineById]);
 
   // A new question starts at the full country, whatever the last reveal framed.
   useEffect(() => {
@@ -291,7 +304,9 @@ export function NepalMap({
   };
 
   const focusRegion = (id: string) => {
-    const el = groupRef.current?.querySelector(`[data-id="${id}"]`);
+    const el =
+      groupRef.current?.querySelector(`[data-id="${id}"][tabindex="0"]`) ??
+      groupRef.current?.querySelector(`[data-id="${id}"]`);
     (el as unknown as { focus?: () => void } | null)?.focus?.();
   };
 
@@ -330,6 +345,11 @@ export function NepalMap({
         .map((id) => districtById.get(id))
         .filter((d): d is NonNullable<typeof d> => !!d)
         .map((d) => ({ id: d.id, point: d.centroid }));
+    } else if (layer === "local") {
+      origin = localById.get(fromId)?.centroid;
+      candidates = geo.localLevels
+        .filter((l) => l.id !== fromId)
+        .map((l) => ({ id: l.id, point: l.centroid }));
     } else if (isLineLayer) {
       const pool = layer === "rivers" ? geo.rivers : geo.highways;
       origin = pool.find((l) => l.id === fromId)?.centroid;
@@ -374,7 +394,7 @@ export function NepalMap({
     }
   };
 
-  const stateFor = (id: string, kind: "district" | "province" | "place") => {
+  const stateFor = (id: string, kind: "district" | "province" | "local" | "place") => {
     if (correct === id) return "correct";
     if (wrong === id) return "wrong";
     if (highlight === id) return "target";
@@ -400,12 +420,14 @@ export function NepalMap({
   const guessPoint = guess;
   const correctDistrict = correct && layer === "districts" ? districtById.get(correct) : undefined;
   const correctProvince = correct && layer === "provinces" ? provinceById.get(correct) : undefined;
+  const correctLocal = correct && layer === "local" ? localById.get(correct) : undefined;
   const correctPlace = correct ? placeById.get(correct) : undefined;
   const correctLine = correct && isLineLayer ? lineById?.get(correct) : undefined;
   const answer =
     answerPoint ??
     correctDistrict?.centroid ??
     correctProvince?.centroid ??
+    correctLocal?.centroid ??
     correctLine?.centroid ??
     correctPlace?.xy ??
     undefined;
@@ -480,6 +502,43 @@ export function NepalMap({
       </path>
     </g>
   ));
+
+  const localPaths =
+    layer === "local"
+      ? geo.localLevels.map((l) => (
+          <g key={l.id}>
+            <path
+              d={l.path}
+              className="district-shape-hit"
+              data-id={l.id}
+              style={{ pointerEvents: interactive ? undefined : "none" }}
+              onClick={(e) => {
+                e.stopPropagation();
+                handlePick(l.id);
+              }}
+              onPointerDown={(e) => e.stopPropagation()}
+            />
+            <path
+              d={l.path}
+              className="district-shape local-shape"
+              data-id={l.id}
+              data-state={stateFor(l.id, "local")}
+              role="button"
+              tabIndex={0}
+              aria-label={localLabel(l, geo)[lang]}
+              style={{ pointerEvents: interactive ? undefined : "none" }}
+              onClick={(e) => {
+                e.stopPropagation();
+                handlePick(l.id);
+              }}
+              onPointerDown={(e) => e.stopPropagation()}
+              onKeyDown={(e) => onRegionKeyDown(e, l.id)}
+            >
+              {showTooltips ? <title>{localLabel(l, geo)[lang]}</title> : null}
+            </path>
+          </g>
+        ))
+      : null;
 
   const districtLabels =
     labels === "districts" || labels === "all" ? (
@@ -605,6 +664,8 @@ export function NepalMap({
           <g aria-hidden={layer !== "districts"}>
             {districtPaths}
           </g>
+
+          {localPaths ? <g aria-hidden={layer !== "local"}>{localPaths}</g> : null}
 
           {linePaths.length ? <g aria-hidden={!isLineLayer}>{linePaths}</g> : null}
 

@@ -33,4 +33,4 @@ export const siteUrl = (resolved || "https://naksa.example").replace(/\/$/, "");
 
 export const siteName = "Naksa";
 export const siteDescription =
-  "Learn Nepal's seven provinces, 77 districts, headquarters and provincial capitals on a map you can read.";
+  "Learn Nepal's seven provinces, 77 districts, 753 local levels, headquarters and provincial capitals on a map you can read.";

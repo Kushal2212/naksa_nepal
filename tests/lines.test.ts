@@ -17,6 +17,7 @@ const geo = {
   rivers,
   highways,
   districts: [],
+  localLevels: [],
   provinces: [],
   places: [],
   country,

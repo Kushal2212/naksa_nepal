@@ -12,6 +12,7 @@ const ROOT = path.resolve(import.meta.dirname, "..");
 const RAW = path.join(ROOT, "data/raw");
 const OUT = path.join(ROOT, "public/geo");
 const SEED = JSON.parse(fs.readFileSync(path.join(ROOT, "data/districts.seed.json"), "utf8"));
+const districtSeedById = new Map(SEED.districts.map((d) => [d.id, d]));
 
 const W = 1000;
 const H = 560;
@@ -22,6 +23,21 @@ const read = (name) => JSON.parse(fs.readFileSync(path.join(RAW, name), "utf8"))
 const admin0 = read("npl_admin0.geojson");
 const admin1 = read("npl_admin1.geojson");
 const admin2 = read("npl_admin2.geojson");
+const localRaw = read("local-levels.geojson");
+
+const LOCAL_TYPES = new Set([
+  "metropolis",
+  "sub-metropolis",
+  "municipality",
+  "rural-municipality",
+]);
+const slug = (value) =>
+  value
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
 
 // OCHA name -> seed id
 const byPcode = new Map(SEED.districts.map((d) => [d.pcode, d]));
@@ -80,16 +96,64 @@ for (const f of admin2.features) {
   f.properties.seedId = byPcode.get(f.properties.adm2_pcode).id;
 }
 
+// Local levels: 753 features (merged duplicates) with City Population names.
+const localIds = new Set();
+const localInput = localRaw.features.map((f) => {
+  const p = f.properties;
+  const district = districtSeedById.get(p.districtId);
+  if (!district) throw new Error(`Local level ${p.nameEn}: unknown district ${p.districtId}`);
+  if (!LOCAL_TYPES.has(p.type)) throw new Error(`Local level ${p.nameEn}: unknown type ${p.type}`);
+  const id = `${p.districtId}-${slug(p.nameEn)}`;
+  if (localIds.has(id)) throw new Error(`Duplicate local level id: ${id}`);
+  localIds.add(id);
+  const aliases = [];
+  for (const value of p.aliases ?? []) {
+    if (value && value !== p.nameEn && !aliases.some((a) => a.toLowerCase() === value.toLowerCase())) {
+      aliases.push(value);
+    }
+  }
+  return {
+    type: "Feature",
+    properties: {
+      id,
+      nameEn: p.nameEn,
+      nameNe: p.nameNe,
+      aliases,
+      type: p.type,
+      districtId: p.districtId,
+      provinceId: district.province,
+    },
+    geometry: f.geometry,
+  };
+});
+if (localInput.length !== 753) throw new Error(`Expected 753 local levels, got ${localInput.length}`);
+const localFC = {
+  type: "FeatureCollection",
+  features: localInput.map((f) => ({
+    ...f,
+    geometry: projectGeometry(f.geometry),
+  })),
+};
+
 const provincesFC = projected(rewind(admin1));
 const districtsFC = projected(rewind(admin2));
 
-let topo = topology({ districts: districtsFC, provinces: provincesFC, country: projected(admin0) }, 1e5);
+let topo = topology(
+  {
+    districts: districtsFC,
+    provinces: provincesFC,
+    country: projected(admin0),
+    localLevels: localFC,
+  },
+  1e5
+);
 topo = presimplify(topo);
 topo = simplify(topo, MIN_WEIGHT);
 
 const districtFeatures = feature(topo, topo.objects.districts).features;
 const provinceFeatures = feature(topo, topo.objects.provinces).features;
 const countryFeatures = feature(topo, topo.objects.country).features;
+const localFeatures = feature(topo, topo.objects.localLevels).features;
 
 const planar = geoPath();
 const roundPath = (d) => d.replace(/-?\d+\.\d+/g, (n) => String(Math.round(Number(n) * 10) / 10));
@@ -106,7 +170,6 @@ const districtOrder = districtFeatures.map((f) => f.properties.seedId);
 const nb = neighbors(topo.objects.districts.geometries);
 
 const provinceByCode = new Map(SEED.provinces.map((p) => [p.id, p]));
-const districtSeedById = new Map(SEED.districts.map((d) => [d.id, d]));
 
 const districts = districtFeatures
   .map((f) => {
@@ -248,6 +311,54 @@ if (problems.length) {
   console.warn("WARN place checks:\n " + problems.join("\n "));
 }
 
+// Local levels: projected and simplified in the same topology as the districts.
+const districtById = new Map(districts.map((d) => [d.id, d]));
+const localLevels = localFeatures
+  .map((f) => {
+    if (ringPoints(f.geometry) < 4) throw new Error(`Degenerate local level geometry: ${f.properties.nameEn}`);
+    const centroid = planar.centroid(f);
+    const [[x0, y0], [x1, y1]] = planar.bounds(f);
+    // OKNP local polygons and OCHA district polygons disagree slightly at the
+    // border (Byans, Susta), so require overlap rather than centroid containment.
+    const dGeom = districtGeom.get(f.properties.districtId);
+    const d = districtById.get(f.properties.districtId);
+    const polys =
+      f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates;
+    const vertices = polys.flatMap((rings) => rings[0]);
+    const overlaps =
+      !!dGeom &&
+      !!d &&
+      (inPolygon(centroid, dGeom) ||
+        vertices.some((pt) => inPolygon(pt, dGeom)) ||
+        inPolygon(d.centroid, f.geometry));
+    if (!overlaps) {
+      throw new Error(
+        `Local level ${f.properties.nameEn} (${f.properties.districtId}) does not overlap its district`
+      );
+    }
+    return {
+      id: f.properties.id,
+      name: { en: f.properties.nameEn, ne: f.properties.nameNe },
+      aliases: f.properties.aliases ?? [],
+      type: f.properties.type,
+      districtId: f.properties.districtId,
+      provinceId: f.properties.provinceId,
+      path: roundPath(planar(f)),
+      centroid: [Math.round(centroid[0] * 10) / 10, Math.round(centroid[1] * 10) / 10],
+      bbox: [
+        Math.round(x0 * 10) / 10,
+        Math.round(y0 * 10) / 10,
+        Math.round(x1 * 10) / 10,
+        Math.round(y1 * 10) / 10,
+      ],
+    };
+  })
+  .sort((a, b) => a.id.localeCompare(b.id));
+if (localLevels.length !== 753) throw new Error(`Expected 753 local levels after simplify, got ${localLevels.length}`);
+if (new Set(localLevels.map((l) => l.id)).size !== localLevels.length) {
+  throw new Error("Duplicate local level ids after build");
+}
+
 const meta = {
   viewBox: `0 0 ${W} ${H}`,
   width: W,
@@ -269,6 +380,18 @@ const meta = {
       publisher: "GeoNames",
       licence: "CC BY 4.0",
     },
+    {
+      name: "Local level boundaries",
+      publisher: "Open Knowledge Nepal, Local Boundaries",
+      licence: "CC BY 4.0",
+      date: localRaw.metadata?.prepared,
+    },
+    {
+      name: "Local level names and status",
+      publisher: "Thomas Brinkhoff, City Population",
+      licence: "CC BY 4.0",
+      date: localRaw.metadata?.prepared,
+    },
   ],
   generatedAt: new Date().toISOString().slice(0, 10),
 };
@@ -280,8 +403,11 @@ const write = (name, data) => {
   console.log(name.padEnd(18), (json.length / 1024).toFixed(1) + " KB");
 };
 write("districts.json", districts);
+write("local-levels.json", localLevels);
 write("provinces.json", provinces);
 write("places.json", places);
 write("country.json", country);
 write("meta.json", meta);
-console.log(`\n${districts.length} districts, ${provinces.length} provinces, ${places.length} places`);
+console.log(
+  `\n${districts.length} districts, ${localLevels.length} local levels, ${provinces.length} provinces, ${places.length} places`
+);

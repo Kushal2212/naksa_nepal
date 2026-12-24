@@ -148,6 +148,10 @@ export function Game({ config, daily = false, dailyDate }: GameProps) {
       const province = geo.provinces.find((p) => p.id === id);
       return province ? unprojectPoint(geo.meta, province.centroid[0], province.centroid[1]) : null;
     }
+    if (layer === "local") {
+      const local = geo.localLevels.find((l) => l.id === id);
+      return local ? unprojectPoint(geo.meta, local.centroid[0], local.centroid[1]) : null;
+    }
     if (layer === "rivers" || layer === "highways") {
       const line = (layer === "rivers" ? geo.rivers : geo.highways).find((l) => l.id === id);
       return line ? unprojectPoint(geo.meta, line.centroid[0], line.centroid[1]) : null;
@@ -349,7 +353,9 @@ export function Game({ config, daily = false, dailyDate }: GameProps) {
           ? geo.provinces.find((p) => p.id === selected)
           : current.layer === "districts"
             ? geo.districts.find((d) => d.id === selected)
-            : current.layer === "rivers"
+            : current.layer === "local"
+              ? geo.localLevels.find((l) => l.id === selected)
+              : current.layer === "rivers"
               ? geo.rivers.find((l) => l.id === selected)
               : current.layer === "highways"
                 ? geo.highways.find((l) => l.id === selected)
@@ -370,21 +376,29 @@ export function Game({ config, daily = false, dailyDate }: GameProps) {
     if (current.format === "find") {
       if (current.difficulty !== "easy") return "none";
       if (current.layer === "provinces") return "provinces";
-      if (current.layer === "districts") return "districts";
+      if (current.layer === "districts" || current.layer === "local") return "districts";
       if (current.layer === "rivers" || current.layer === "highways") return "lines";
       // Place layers print every HQ/capital name in easy mode, so province
       // names would only collide with them. Keep the map to the answer labels.
       return "none";
     }
-    // Easy "Name it" on a point layer keeps local context without printing the answer.
-    if (current.format === "name" && current.difficulty === "easy" && isPlaceLayer) {
-      return current.layer === "capitals" ? "provinces" : "districts";
+    // Easy "Name it" keeps local context without printing the answer.
+    if (current.format === "name" && current.difficulty === "easy") {
+      if (isPlaceLayer) return current.layer === "capitals" ? "provinces" : "districts";
+      if (current.layer === "local") return "districts";
     }
     return "none";
   })();
 
+  // Hard Find it removes internal borders on provinces and districts. Local
+  // levels keep their outlines: without them the 753 small polygons vanish.
   const borderMode: "all" | "provinces" | "none" =
-    current && current.format === "find" && current.difficulty === "hard" ? "none" : "all";
+    current &&
+    current.format === "find" &&
+    current.difficulty === "hard" &&
+    current.layer !== "local"
+      ? "none"
+      : "all";
 
   if (loadError) {
     return (
@@ -452,7 +466,9 @@ export function Game({ config, daily = false, dailyDate }: GameProps) {
             ? "game.namePromptProvince"
             : current.layer === "districts"
               ? "game.namePromptDistrict"
-              : current.layer === "rivers"
+              : current.layer === "local"
+                ? "game.namePromptLocalLevel"
+                : current.layer === "rivers"
                 ? "game.namePromptRiver"
                 : current.layer === "highways"
                   ? "game.namePromptHighway"
@@ -610,8 +626,11 @@ export function Game({ config, daily = false, dailyDate }: GameProps) {
                 <span>{t("play.difficulty")}</span>
                 <strong>{t(`diff.${current.difficulty}` as MsgKey)}</strong>
               </div>
-              {current.difficulty === "easy" && current.layer === "districts" ? (
-                <p className="brief-tip">{t("game.zoomHint")}</p>
+              {current.difficulty === "easy" &&
+              (current.layer === "districts" || current.layer === "local") ? (
+                <p className="brief-tip">
+                  {t(current.layer === "local" ? "game.zoomHintLocal" : "game.zoomHint")}
+                </p>
               ) : null}
             </div>
           ) : null}
@@ -823,6 +842,15 @@ function factLine(
     if (!province) return "";
     const capital = geo.places.find((p) => p.id === province.capitalId);
     return capital ? `${t("common.capital")}: ${capital.name[lang]}` : "";
+  }
+  if (question.layer === "local") {
+    const local = geo.localLevels.find((l) => l.id === question.answerId);
+    if (!local) return "";
+    const district = geo.districts.find((d) => d.id === local.districtId);
+    const province = geo.provinces.find((p) => p.id === local.provinceId);
+    return [t(`localType.${local.type}` as MsgKey), district?.name[lang], province?.name[lang]]
+      .filter(Boolean)
+      .join(" · ");
   }
   const place = geo.places.find((p) => p.id === question.answerId);
   if (!place) return "";

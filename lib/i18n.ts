@@ -4,16 +4,17 @@ export type MsgKey =
   | "nav.play" | "nav.explore" | "nav.daily" | "nav.stats" | "nav.about"
   | "brand.tagline"
   | "hero.eyebrow" | "hero.title" | "hero.lede" | "hero.start" | "hero.explore"
-  | "hero.factProvinces" | "hero.factDistricts" | "hero.factPlaces"
+  | "hero.factProvinces" | "hero.factDistricts" | "hero.factLocalLevels" | "hero.factPlaces"
   | "hero.find" | "hero.hint" | "hero.answeredCorrect" | "hero.answeredWrong" | "hero.next"
   | "home.tilesTitle" | "home.tilesLede"
   | "scoring.title" | "scoring.lede" | "scoring.findTitle" | "scoring.find"
   | "scoring.pinTitle" | "scoring.pin" | "scoring.streakTitle" | "scoring.streak"
   | "home.dataTitle" | "home.data" | "home.dataCta"
-  | "layer.provinces" | "layer.districts" | "layer.hqs" | "layer.capitals"
+  | "layer.provinces" | "layer.districts" | "layer.local" | "layer.hqs" | "layer.capitals"
   | "layer.rivers" | "layer.highways"
-  | "layer.provinces.desc" | "layer.districts.desc" | "layer.hqs.desc" | "layer.capitals.desc"
+  | "layer.provinces.desc" | "layer.districts.desc" | "layer.local.desc" | "layer.hqs.desc" | "layer.capitals.desc"
   | "layer.rivers.desc" | "layer.highways.desc"
+  | "localType.metropolis" | "localType.sub-metropolis" | "localType.municipality" | "localType.rural-municipality"
   | "format.find" | "format.name" | "format.pin"
   | "format.find.desc" | "format.name.desc" | "format.pin.desc"
   | "format.find.desc.line" | "format.name.desc.line"
@@ -23,11 +24,11 @@ export type MsgKey =
   | "play.title" | "play.lede" | "play.layer" | "play.format" | "play.difficulty" | "play.length"
   | "play.start" | "play.weak" | "play.weakDesc" | "play.selected"
   | "game.questionOf" | "game.score" | "game.streak" | "game.time"
-  | "game.namePromptDistrict" | "game.namePromptProvince" | "game.namePromptHQ" | "game.namePromptCapital"
+  | "game.namePromptDistrict" | "game.namePromptProvince" | "game.namePromptLocalLevel" | "game.namePromptHQ" | "game.namePromptCapital"
   | "game.namePromptRiver" | "game.namePromptHighway"
   | "game.typePrompt" | "game.placePrompt" | "game.lock" | "game.tapMap" | "game.skip"
   | "game.showAnswer" | "game.next" | "game.tryAgain" | "game.correct" | "game.notQuite"
-  | "game.timeUp" | "game.zoomHint" | "game.triesLeft" | "game.oneTryLeft"
+  | "game.timeUp" | "game.zoomHint" | "game.zoomHintLocal" | "game.triesLeft" | "game.oneTryLeft"
   | "game.tapMapFind" | "game.pinPlaced"
   | "feedback.direction" | "feedback.itWas" | "feedback.correct" | "feedback.wrong"
   | "feedback.tryAgainHint" | "feedback.pinDistance" | "feedback.pinPerfect"
@@ -38,7 +39,7 @@ export type MsgKey =
   | "summary.distance" | "summary.timeUp" | "summary.attempt" | "summary.daily"
   | "summary.image"
   | "explore.title" | "explore.search" | "explore.searchPlaceholder" | "explore.all"
-  | "explore.details" | "explore.province" | "explore.hq" | "explore.capital"
+  | "explore.details" | "explore.province" | "explore.district" | "explore.localType" | "explore.hq" | "explore.capital"
   | "explore.neighbours" | "explore.select" | "explore.clickHint" | "explore.noResults"
   | "stats.title" | "stats.lede" | "stats.accuracy" | "stats.answered" | "stats.weak"
   | "stats.practise" | "stats.reset" | "stats.resetConfirm" | "stats.empty" | "stats.emptyCta"
@@ -76,11 +77,12 @@ export const messages: Record<Lang, Dict> = {
     "hero.eyebrow": "Nepal geography, from memory",
     "hero.title": "Know the ground beneath the map.",
     "hero.lede":
-      "The map is the lesson. Find provinces, districts, headquarters, provincial capitals, rivers and highways on a survey sheet of Nepal — then try again without the labels.",
+      "The map is the lesson. Find provinces, districts, local levels, headquarters, provincial capitals, rivers and highways on a survey sheet of Nepal — then try again without the labels.",
     "hero.start": "Start 10 questions",
     "hero.explore": "Explore the map",
     "hero.factProvinces": "provinces",
     "hero.factDistricts": "districts",
+    "hero.factLocalLevels": "local levels",
     "hero.factPlaces": "headquarters & capitals",
     "hero.find": "Find Pokhara",
     "hero.hint": "It is a headquarters in Gandaki Province.",
@@ -89,7 +91,7 @@ export const messages: Record<Lang, Dict> = {
     "hero.next": "Choose a round",
 
     "home.tilesTitle": "Choose a map to learn",
-    "home.tilesLede": "Start with the seven provinces. Add districts when the shape of the country starts to make sense.",
+    "home.tilesLede": "Start with the seven provinces. Add districts, then all 753 local levels, when the shape of the country starts to make sense.",
 
     "scoring.title": "Scoring is simple, and it rewards knowing the shape.",
     "scoring.lede":
@@ -103,21 +105,28 @@ export const messages: Record<Lang, Dict> = {
 
     "home.dataTitle": "Where the map comes from",
     "home.data":
-      "Boundaries from OCHA / HDX, derived from the Survey Department of Nepal. Place coordinates from GeoNames. Rivers and highways from OpenStreetMap, © OpenStreetMap contributors. The far north-west follows the dataset as published.",
+      "Boundaries from OCHA / HDX, derived from the Survey Department of Nepal. Local level boundaries from Open Knowledge Nepal Local Boundaries; local level names from City Population. Place coordinates from GeoNames. Rivers and highways from OpenStreetMap, © OpenStreetMap contributors. Outer edges follow the datasets as published.",
     "home.dataCta": "Read the data notes",
 
     "layer.provinces": "Provinces",
     "layer.districts": "Districts",
+    "layer.local": "Local levels",
     "layer.hqs": "Headquarters",
     "layer.capitals": "Province capitals",
     "layer.rivers": "Rivers",
     "layer.highways": "Highways",
     "layer.provinces.desc": "The seven largest shapes. A good first map.",
     "layer.districts.desc": "All 77 districts, including the three in the Kathmandu Valley.",
+    "layer.local.desc": "All 753 local levels: 6 metropolitan cities, 11 sub-metropolitan cities, 276 municipalities and 460 rural municipalities.",
     "layer.hqs.desc": "Find each district's headquarters town — the seat of local government.",
     "layer.capitals.desc": "The seven provincial capitals, from Biratnagar to Godawari.",
     "layer.rivers.desc": "The major rivers: Karnali, Gandaki, Koshi and their headwaters.",
     "layer.highways.desc": "The national highways that stitch the country together.",
+
+    "localType.metropolis": "Metropolitan City",
+    "localType.sub-metropolis": "Sub-Metropolitan City",
+    "localType.municipality": "Municipality",
+    "localType.rural-municipality": "Rural Municipality",
 
     "format.find": "Find it",
     "format.name": "Name it",
@@ -155,6 +164,7 @@ export const messages: Record<Lang, Dict> = {
     "game.time": "Time",
     "game.namePromptDistrict": "Which district is highlighted?",
     "game.namePromptProvince": "Which province is highlighted?",
+    "game.namePromptLocalLevel": "Which local level is highlighted?",
     "game.namePromptHQ": "Which headquarters is highlighted?",
     "game.namePromptCapital": "Which capital is highlighted?",
     "game.namePromptRiver": "Which river is highlighted?",
@@ -171,6 +181,7 @@ export const messages: Record<Lang, Dict> = {
     "game.notQuite": "Not quite",
     "game.timeUp": "Time's up",
     "game.zoomHint": "Zoom in to separate small districts.",
+    "game.zoomHintLocal": "Local levels are small. Zoom in to separate them.",
     "game.triesLeft": "{n} tries left",
     "game.oneTryLeft": "One try left",
     "game.tapMapFind": "Tap the map to answer.",
@@ -206,10 +217,12 @@ export const messages: Record<Lang, Dict> = {
 
     "explore.title": "Explore Nepal",
     "explore.search": "Search",
-    "explore.searchPlaceholder": "District, province, headquarters, river or highway",
+    "explore.searchPlaceholder": "District, local level, province, headquarters, river or highway",
     "explore.all": "All",
     "explore.details": "Details",
     "explore.province": "Province",
+    "explore.district": "District",
+    "explore.localType": "Type",
     "explore.hq": "Headquarters",
     "explore.capital": "Capital",
     "explore.neighbours": "Neighbours",
@@ -238,7 +251,7 @@ export const messages: Record<Lang, Dict> = {
     "daily.title": "Daily ten",
     "daily.lede": "The same ten questions for everyone, seeded by today's date in Nepal time.",
     "daily.play": "Play today's ten",
-    "daily.mix": "Two provinces, five districts and three headquarters today.",
+    "daily.mix": "Two provinces, four districts, two local levels and two headquarters today.",
 
     "about.title": "About Naksa",
     "about.lede": "A small geography game about one country, built to be read like an atlas plate.",
@@ -253,21 +266,21 @@ export const messages: Record<Lang, Dict> = {
       "Rivers are drawn from OpenStreetMap waterways tagged as rivers, merged by name into a curated set of major courses. Highways come from OpenStreetMap roads carrying a national highway name, including the Mahendra, Prithvi, Araniko, Tribhuvan and mid-hill routes. The geometry is simplified for the game; alignments change on the ground and this is not a navigational map.",
     "about.licenceTitle": "Licences",
     "about.licence":
-      "Boundary data: CC BY 3.0 IGO, OCHA / Survey Department of Nepal. Place coordinates: GeoNames, CC BY 4.0. Rivers and highways: © OpenStreetMap contributors, ODbL 1.0. Map rendering and game code are original.",
+      "Boundary data: CC BY 3.0 IGO, OCHA / Survey Department of Nepal. Local level boundaries: CC BY 4.0, Open Knowledge Nepal Local Boundaries. Local level names: CC BY 4.0, Thomas Brinkhoff / City Population. Place coordinates: GeoNames, CC BY 4.0. Rivers and highways: © OpenStreetMap contributors, ODbL 1.0. Map rendering and game code are original.",
     "about.fontsTitle": "Fonts and copyright",
     "about.fonts":
       "Mukta, Copyright (c) 2014 Girish Dalvi / Ek Type, and Yatra One, Copyright 2014 The Yatra Project Authors. Both are used under the SIL Open Font License 1.1; the licence text is in /fonts/OFL.txt. Site code and original artwork are © Kushal Dahal 2026.",
     "about.independent":
-      "Naksa is an independent project. It is not affiliated with, endorsed by, or operated by the Government of Nepal, the Survey Department, OCHA, GeoNames or OpenStreetMap.",
+      "Naksa is an independent project. It is not affiliated with, endorsed by, or operated by the Government of Nepal, the Survey Department, OCHA, GeoNames, Open Knowledge Nepal, City Population or OpenStreetMap.",
     "about.buildTitle": "How it is built",
     "about.build":
       "Next.js, TypeScript, Tailwind CSS, Zustand, d3-zoom and GSAP. Geometry is simplified and projected at build time; the browser only draws precomputed paths.",
     "about.scopeTitle": "Scope",
     "about.scope":
-      "This release covers provinces, districts, headquarters, provincial capitals, major rivers and national highways, with Find it and Name it. Pin drop is available for the point layers. The Pair it card round is still to come; it is deliberately absent rather than half-made.",
+      "This release covers provinces, districts, all 753 local levels, headquarters, provincial capitals, major rivers and national highways, with Find it and Name it. Pin drop is available for the point layers. The Pair it card round is still to come; it is deliberately absent rather than half-made.",
 
     "footer.note": "A map is a way of remembering.",
-    "footer.data": "Boundaries: OCHA / Survey Department of Nepal. Places: GeoNames. Rivers and highways: © OpenStreetMap contributors.",
+    "footer.data": "Boundaries: OCHA / Survey Department of Nepal. Local levels: Open Knowledge Nepal / City Population. Places: GeoNames. Rivers and highways: © OpenStreetMap contributors.",
     "footer.credit": "kushal-dahal.com.np",
     "footer.legal": "Legal",
     "footer.copyright": "© 2026 Naksa · Kushal Dahal. Original code and artwork.",
@@ -322,11 +335,12 @@ export const messages: Record<Lang, Dict> = {
     "hero.eyebrow": "नेपालको भूगोल, सम्झनाबाट",
     "hero.title": "नक्साको जमिन चिन्नुहोस्।",
     "hero.lede":
-      "नक्सा नै पाठ हो। नेपालको नक्सामा प्रदेश, जिल्ला, सदरमुकाम, प्रदेश राजधानी, नदी र राजमार्ग खोज्नुहोस् — अनि लेबलबिना फेरि प्रयास गर्नुहोस्।",
+      "नक्सा नै पाठ हो। नेपालको नक्सामा प्रदेश, जिल्ला, स्थानीय तह, सदरमुकाम, प्रदेश राजधानी, नदी र राजमार्ग खोज्नुहोस् — अनि लेबलबिना फेरि प्रयास गर्नुहोस्।",
     "hero.start": "१० प्रश्न सुरु गर्नुहोस्",
     "hero.explore": "नक्सा घुम्नुहोस्",
     "hero.factProvinces": "प्रदेश",
     "hero.factDistricts": "जिल्ला",
+    "hero.factLocalLevels": "स्थानीय तह",
     "hero.factPlaces": "सदरमुकाम र राजधानी",
     "hero.find": "पोखरा खोज्नुहोस्",
     "hero.hint": "यो गण्डकी प्रदेशको सदरमुकाम हो।",
@@ -335,7 +349,7 @@ export const messages: Record<Lang, Dict> = {
     "hero.next": "राउन्ड छान्नुहोस्",
 
     "home.tilesTitle": "सिक्न नक्सा छान्नुहोस्",
-    "home.tilesLede": "सात प्रदेशबाट सुरु गर्नुहोस्। देशको आकार बुझिन थालेपछि जिल्ला थप्नुहोस्।",
+    "home.tilesLede": "सात प्रदेशबाट सुरु गर्नुहोस्। देशको आकार बुझिन थालेपछि जिल्ला, अनि सबै ७५३ स्थानीय तह थप्नुहोस्।",
 
     "scoring.title": "अङ्क सरल छ, र आकार चिन्नुलाई पुरस्कृत गर्छ।",
     "scoring.lede":
@@ -349,21 +363,28 @@ export const messages: Record<Lang, Dict> = {
 
     "home.dataTitle": "नक्सा कहाँबाट आयो",
     "home.data":
-      "सीमारेखा OCHA / HDX बाट, नेपाल नापी विभागमा आधारित। ठाउँका निर्देशाङ्क GeoNames बाट। नदी र राजमार्ग OpenStreetMap बाट, © OpenStreetMap contributors। उत्तर-पश्चिमी भाग प्रकाशित संग्रहअनुसार।",
+      "सीमारेखा OCHA / HDX बाट, नेपाल नापी विभागमा आधारित। स्थानीय तहका सीमारेखा Open Knowledge Nepal Local Boundaries बाट र नामहरू City Population बाट। ठाउँका निर्देशाङ्क GeoNames बाट। नदी र राजमार्ग OpenStreetMap बाट, © OpenStreetMap contributors। बाहिरी किनारा प्रकाशित संग्रहअनुसार।",
     "home.dataCta": "डेटा टिप्पणी पढ्नुहोस्",
 
     "layer.provinces": "प्रदेश",
     "layer.districts": "जिल्ला",
+    "layer.local": "स्थानीय तह",
     "layer.hqs": "सदरमुकाम",
     "layer.capitals": "प्रदेश राजधानी",
     "layer.rivers": "नदी",
     "layer.highways": "राजमार्ग",
     "layer.provinces.desc": "सात ठूला आकार। सुरु गर्न राम्रो नक्सा।",
     "layer.districts.desc": "काठमाडौं उपत्यकाका तीनसहित सबै ७७ जिल्ला।",
+    "layer.local.desc": "सबै ७५३ स्थानीय तह: ६ महानगरपालिका, ११ उपमहानगरपालिका, २७६ नगरपालिका र ४६० गाउँपालिका।",
     "layer.hqs.desc": "हरेक जिल्लाको सदरमुकाम सहर खोज्नुहोस् — स्थानीय प्रशासनको केन्द्र।",
     "layer.capitals.desc": "विराटनगरदेखि गोदावरीसम्म सात प्रदेश राजधानी।",
     "layer.rivers.desc": "मुख्य नदी: कर्णाली, गण्डकी, कोशी र तिनका मुहान।",
     "layer.highways.desc": "देश जोड्ने राष्ट्रिय राजमार्ग।",
+
+    "localType.metropolis": "महानगरपालिका",
+    "localType.sub-metropolis": "उपमहानगरपालिका",
+    "localType.municipality": "नगरपालिका",
+    "localType.rural-municipality": "गाउँपालिका",
 
     "format.find": "खोज्नुहोस्",
     "format.name": "नाम लेख्नुहोस्",
@@ -401,6 +422,7 @@ export const messages: Record<Lang, Dict> = {
     "game.time": "समय",
     "game.namePromptDistrict": "कुन जिल्ला देखाइएको छ?",
     "game.namePromptProvince": "कुन प्रदेश देखाइएको छ?",
+    "game.namePromptLocalLevel": "कुन स्थानीय तह देखाइएको छ?",
     "game.namePromptHQ": "कुन सदरमुकाम देखाइएको छ?",
     "game.namePromptCapital": "कुन राजधानी देखाइएको छ?",
     "game.namePromptRiver": "कुन नदी देखाइएको छ?",
@@ -417,6 +439,7 @@ export const messages: Record<Lang, Dict> = {
     "game.notQuite": "मिलेन",
     "game.timeUp": "समय सकियो",
     "game.zoomHint": "साना जिल्ला छुट्याउन जुम गर्नुहोस्।",
+    "game.zoomHintLocal": "स्थानीय तहहरू साना हुन्छन्। छुट्ट्याउन जुम गर्नुहोस्।",
     "game.triesLeft": "{n} प्रयास बाँकी",
     "game.oneTryLeft": "एक प्रयास बाँकी",
     "game.tapMapFind": "उत्तर दिन नक्सामा ट्याप गर्नुहोस्।",
@@ -452,10 +475,12 @@ export const messages: Record<Lang, Dict> = {
 
     "explore.title": "नेपाल घुम्नुहोस्",
     "explore.search": "खोज्नुहोस्",
-    "explore.searchPlaceholder": "जिल्ला, प्रदेश, सदरमुकाम, नदी वा राजमार्ग",
+    "explore.searchPlaceholder": "जिल्ला, स्थानीय तह, प्रदेश, सदरमुकाम, नदी वा राजमार्ग",
     "explore.all": "सबै",
     "explore.details": "विवरण",
     "explore.province": "प्रदेश",
+    "explore.district": "जिल्ला",
+    "explore.localType": "प्रकार",
     "explore.hq": "सदरमुकाम",
     "explore.capital": "राजधानी",
     "explore.neighbours": "छिमेकी",
@@ -484,7 +509,7 @@ export const messages: Record<Lang, Dict> = {
     "daily.title": "दैनिक दश",
     "daily.lede": "नेपालको समयअनुसार आजको मितिबाट बनेका सबैका लागि एउटै दश प्रश्न।",
     "daily.play": "आजका दश खेल्नुहोस्",
-    "daily.mix": "आज दुई प्रदेश, पाँच जिल्ला र तीन सदरमुकाम।",
+    "daily.mix": "आज दुई प्रदेश, चार जिल्ला, दुई स्थानीय तह र दुई सदरमुकाम।",
 
     "about.title": "नक्साबारे",
     "about.lede": "एउटै देशको सानो भूगोल खेल — एटलसको पाना जसरी पढिने।",
@@ -499,21 +524,21 @@ export const messages: Record<Lang, Dict> = {
       "नदीहरू OpenStreetMap का नदी वर्गका जलमार्गबाट लिएर नामअनुसार मुख्य धारामा मिलाइएका छन्। राजमार्गहरू राष्ट्रिय राजमार्गको नाम भएका OpenStreetMap सडकबाट आएका छन् — महेन्द्र, पृथ्वी, अरनिको, त्रिभुवन र मध्यपहाडी मार्गलगायत। खेलका लागि ज्यामिति सरल बनाइएको छ; जमिनमा मार्ग परिवर्तन हुन सक्छन् र यो नक्सा यात्राका लागि होइन।",
     "about.licenceTitle": "अनुमतिपत्र",
     "about.licence":
-      "सीमा डेटा: CC BY 3.0 IGO, OCHA / नेपाल नापी विभाग। ठाउँका निर्देशाङ्क: GeoNames, CC BY 4.0। नदी र राजमार्ग: © OpenStreetMap contributors, ODbL 1.0। नक्सा र खेलको कोड मौलिक हो।",
+      "सीमा डेटा: CC BY 3.0 IGO, OCHA / नेपाल नापी विभाग। स्थानीय तहका सीमारेखा: CC BY 4.0, Open Knowledge Nepal Local Boundaries। स्थानीय तहका नाम: CC BY 4.0, Thomas Brinkhoff / City Population। ठाउँका निर्देशाङ्क: GeoNames, CC BY 4.0। नदी र राजमार्ग: © OpenStreetMap contributors, ODbL 1.0। नक्सा र खेलको कोड मौलिक हो।",
     "about.fontsTitle": "फन्ट र प्रतिलिपि अधिकार",
     "about.fonts":
       "मुक्ता, प्रतिलिपि अधिकार (c) २०१४ गिरीश दलवी / एक टाइप, र यात्रा वान, प्रतिलिपि अधिकार २०१४ यात्रा परियोजना लेखकहरू। दुवै SIL Open Font License 1.1 अन्तर्गत प्रयोग गरिएका छन्; अनुमतिपत्रको पाठ /fonts/OFL.txt मा छ। साइटको कोड र मौलिक कलाकृति © कुशल दाहाल २०२६।",
     "about.independent":
-      "नक्सा स्वतन्त्र परियोजना हो। यो नेपाल सरकार, नापी विभाग, OCHA, GeoNames वा OpenStreetMapसँग सम्बद्ध, अनुमोदित वा तिनीहरूद्वारा सञ्चालित होइन।",
+      "नक्सा स्वतन्त्र परियोजना हो। यो नेपाल सरकार, नापी विभाग, OCHA, GeoNames, Open Knowledge Nepal, City Population वा OpenStreetMapसँग सम्बद्ध, अनुमोदित वा तिनीहरूद्वारा सञ्चालित होइन।",
     "about.buildTitle": "कसरी बनेको",
     "about.build":
       "Next.js, TypeScript, Tailwind CSS, Zustand, d3-zoom र GSAP। ज्यामिति बिल्डको समयमै सरल र प्रक्षेपण गरिन्छ; ब्राउजरले तयार पथ मात्र कोर्छ।",
     "about.scopeTitle": "दायरा",
     "about.scope":
-      "यो संस्करणमा प्रदेश, जिल्ला, सदरमुकाम, प्रदेश राजधानी, मुख्य नदी र राष्ट्रिय राजमार्ग छन्, र खोज्नुहोस् तथा नाम दिनुहोस् खेल्न सकिन्छ। बिन्दु तहका लागि पिन राख्नुहोस् पनि उपलब्ध छ। जोडी मिलाउने कार्ड खेल अझै बाँकी छ; अधुरा रूपमा राखिएको छैन।",
+      "यो संस्करणमा प्रदेश, जिल्ला, सबै ७५३ स्थानीय तह, सदरमुकाम, प्रदेश राजधानी, मुख्य नदी र राष्ट्रिय राजमार्ग छन्, र खोज्नुहोस् तथा नाम लेख्नुहोस् खेल्न सकिन्छ। बिन्दु तहका लागि पिन राख्नुहोस् पनि उपलब्ध छ। जोडी मिलाउने कार्ड खेल अझै बाँकी छ; अधुरा रूपमा राखिएको छैन।",
 
     "footer.note": "नक्सा सम्झने एक तरिका हो।",
-    "footer.data": "सीमा: OCHA / नेपाल नापी विभाग। ठाउँ: GeoNames। नदी र राजमार्ग: © OpenStreetMap contributors।",
+    "footer.data": "सीमा: OCHA / नेपाल नापी विभाग। स्थानीय तह: Open Knowledge Nepal / City Population। ठाउँ: GeoNames। नदी र राजमार्ग: © OpenStreetMap contributors।",
     "footer.credit": "kushal-dahal.com.np",
     "footer.legal": "कानुनी",
     "footer.copyright": "© २०२६ नक्सा · कुशल दाहाल। मौलिक कोड र कलाकृति।",

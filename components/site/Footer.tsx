@@ -22,6 +22,7 @@ export function Footer() {
             <h4>{t("nav.play")}</h4>
             <Link href="/play">{t("layer.provinces")}</Link>
             <Link href="/play?layer=districts">{t("layer.districts")}</Link>
+            <Link href="/play?layer=local">{t("layer.local")}</Link>
             <Link href="/play?layer=hqs">{t("layer.hqs")}</Link>
             <Link href="/play?layer=capitals">{t("layer.capitals")}</Link>
             <Link href="/play?layer=rivers">{t("layer.rivers")}</Link>

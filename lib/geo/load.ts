@@ -12,6 +12,7 @@ export function loadGeo(): Promise<GeoData> {
   if (!cache) {
     cache = Promise.all([
       get<GeoData["districts"]>("districts"),
+      get<GeoData["localLevels"]>("local-levels"),
       get<GeoData["provinces"]>("provinces"),
       get<GeoData["places"]>("places"),
       get<GeoData["rivers"]>("rivers"),
@@ -19,8 +20,9 @@ export function loadGeo(): Promise<GeoData> {
       get<GeoData["country"]>("country"),
       get<GeoData["meta"]>("meta"),
     ])
-      .then(([districts, provinces, places, rivers, highways, country, meta]) => ({
+      .then(([districts, localLevels, provinces, places, rivers, highways, country, meta]) => ({
         districts,
+        localLevels,
         provinces,
         places,
         rivers,

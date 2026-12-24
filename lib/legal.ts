@@ -57,11 +57,11 @@ export const legalDocs: Record<LegalSlug, LegalDoc> = {
         "हामी को हौं",
         [
           "Naksa is a free geography game about Nepal. It is operated by Kushal Dahal, an individual based in Nepal. In this policy, “we”, “us” and “our” mean Kushal Dahal, and “Naksa” means this website and its game, map and learning content.",
-          "Naksa is an independent project. It is not affiliated with, endorsed by, or operated by the Government of Nepal, the Survey Department, OCHA, GeoNames or OpenStreetMap.",
+          "Naksa is an independent project. It is not affiliated with, endorsed by, or operated by the Government of Nepal, the Survey Department, OCHA, GeoNames, Open Knowledge Nepal, City Population or OpenStreetMap.",
         ],
         [
           "नक्सा नेपालको भूगोल सिक्न बनाइएको निःशुल्क खेल हो। यो नेपालमा बस्ने व्यक्ति कुशल दाहालद्वारा सञ्चालित छ। यो नीतिमा “हामी” वा “हाम्रो” भन्नाले कुशल दाहाललाई जनाउँछ, र “नक्सा” भन्नाले यो वेबसाइट तथा यसको खेल, नक्सा र सिकाइ सामग्रीलाई जनाउँछ।",
-          "नक्सा स्वतन्त्र परियोजना हो। यो नेपाल सरकार, नापी विभाग, OCHA, GeoNames वा OpenStreetMapसँग सम्बद्ध, अनुमोदित वा तिनीहरूद्वारा सञ्चालित होइन।",
+          "नक्सा स्वतन्त्र परियोजना हो। यो नेपाल सरकार, नापी विभाग, OCHA, GeoNames, Open Knowledge Nepal, City Population वा OpenStreetMapसँग सम्बद्ध, अनुमोदित वा तिनीहरूद्वारा सञ्चालित होइन।",
         ]
       ),
       section(
@@ -302,11 +302,11 @@ export const legalDocs: Record<LegalSlug, LegalDoc> = {
         "Third-party data and attribution",
         "तेस्रो पक्षको डेटा र श्रेय",
         [
-          "Map boundaries: OCHA / HDX, derived from the Survey Department of Nepal, CC BY 3.0 IGO. Place coordinates: GeoNames, CC BY 4.0. Rivers and highways: © OpenStreetMap contributors, ODbL 1.0. These datasets remain subject to their own licences and attribution requirements.",
+          "Map boundaries: OCHA / HDX, derived from the Survey Department of Nepal, CC BY 3.0 IGO. Local level boundaries: Open Knowledge Nepal Local Boundaries, CC BY 4.0. Local level names: Thomas Brinkhoff, City Population, CC BY 4.0. Place coordinates: GeoNames, CC BY 4.0. Rivers and highways: © OpenStreetMap contributors, ODbL 1.0. These datasets remain subject to their own licences and attribution requirements.",
           "Nothing in these terms restricts rights you have under those licences.",
         ],
         [
-          "नक्साका सीमारेखा: OCHA / HDX, नेपाल नापी विभागमा आधारित, CC BY 3.0 IGO। ठाउँका निर्देशाङ्क: GeoNames, CC BY 4.0। नदी र राजमार्ग: © OpenStreetMap contributors, ODbL 1.0। यी संग्रहहरू तिनका आफ्नै अनुमतिपत्र र श्रेय आवश्यकताअधीन रहन्छन्।",
+          "नक्साका सीमारेखा: OCHA / HDX, नेपाल नापी विभागमा आधारित, CC BY 3.0 IGO। स्थानीय तहका सीमारेखा: Open Knowledge Nepal Local Boundaries, CC BY 4.0। स्थानीय तहका नाम: Thomas Brinkhoff, City Population, CC BY 4.0। ठाउँका निर्देशाङ्क: GeoNames, CC BY 4.0। नदी र राजमार्ग: © OpenStreetMap contributors, ODbL 1.0। यी संग्रहहरू तिनका आफ्नै अनुमतिपत्र र श्रेय आवश्यकताअधीन रहन्छन्।",
           "यी सर्तहरूले ती अनुमतिपत्रअन्तर्गत तपाईंलाई प्राप्त अधिकारहरूमा कुनै बन्देज लगाउँदैन।",
         ]
       ),

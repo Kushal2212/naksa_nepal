@@ -28,6 +28,20 @@ export interface Province {
   centroid: [number, number];
 }
 
+export type LocalType = "metropolis" | "sub-metropolis" | "municipality" | "rural-municipality";
+
+export interface LocalLevel {
+  id: string;
+  name: Localized;
+  aliases: string[];
+  type: LocalType;
+  districtId: string;
+  provinceId: string;
+  path: string;
+  centroid: [number, number];
+  bbox: [number, number, number, number];
+}
+
 export interface Place {
   id: string;
   kind: "district_hq" | "province_capital";
@@ -75,6 +89,7 @@ export interface Meta {
 
 export interface GeoData {
   districts: District[];
+  localLevels: LocalLevel[];
   provinces: Province[];
   places: Place[];
   rivers: LineFeature[];
@@ -86,6 +101,7 @@ export interface GeoData {
 export type Layer =
   | "provinces"
   | "districts"
+  | "local"
   | "hqs"
   | "capitals"
   | "rivers"

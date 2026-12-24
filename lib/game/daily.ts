@@ -3,15 +3,16 @@ import { hashSeed, mulberry32, nepalDateKey, shuffle } from "./rng";
 import { makeQuestions, type Question } from "./questions";
 
 export interface DailyPlan {
-  layer: "provinces" | "districts" | "hqs";
+  layer: "provinces" | "districts" | "local" | "hqs";
   count: number;
 }
 
-/** Two provinces, five districts and three headquarters: the ten-question daily mix. */
+/** Two provinces, four districts, two local levels and two headquarters: the ten-question daily mix. */
 export const DAILY_PLAN: DailyPlan[] = [
   { layer: "provinces", count: 2 },
-  { layer: "districts", count: 5 },
-  { layer: "hqs", count: 3 },
+  { layer: "districts", count: 4 },
+  { layer: "local", count: 2 },
+  { layer: "hqs", count: 2 },
 ];
 
 export function dailySeed(dateKey: string): number {

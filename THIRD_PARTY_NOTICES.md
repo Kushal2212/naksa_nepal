@@ -20,6 +20,14 @@ and served at `/fonts/OFL.txt`.
   administrative boundaries, derived from the Survey Department of Nepal.
   Licensed under **CC BY 3.0 IGO**.
   <https://data.humdata.org/dataset/nepal-administrative-levels-0-3>
+- **Local level boundaries** — Open Knowledge Nepal, *Local Boundaries*
+  (`localboundries.oknp.org`), including metropolitan cities, sub-metropolitan
+  cities, municipalities and rural municipalities. Licensed under
+  **CC BY 4.0**. <https://localboundries.oknp.org>
+  <https://github.com/OpenKnowledgeNepal/localboundaries>
+- **Local level names and status** — Thomas Brinkhoff, *City Population*
+  (Nepal administrative divisions table). Licensed under **CC BY 4.0**.
+  <https://www.citypopulation.de/en/nepal/mun/admin/>
 - **District headquarters and provincial capitals** — GeoNames.
   Licensed under **CC BY 4.0**.
   <https://www.geonames.org/>
