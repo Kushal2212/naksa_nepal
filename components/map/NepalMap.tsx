@@ -1,14 +1,17 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { select } from "d3-selection";
 import { zoom, zoomIdentity, ZoomBehavior, ZoomTransform } from "d3-zoom";
-import { Minus, Plus, RotateCcw } from "lucide-react";
+import { Map as MapIcon, Minus, Plus, RotateCcw, Satellite } from "lucide-react";
 import type { GeoData, Lang, Layer } from "@/lib/geo/types";
 import { localLabel } from "@/lib/game/questions";
+import { translate, type MsgKey } from "@/lib/i18n";
+import { usePrefs } from "@/lib/store/prefs";
 
 const TINTS = ["#e9eef1", "#f6ead9", "#e8ecf2", "#f3eee3", "#f7e8dc", "#e6e9f0", "#f2ead8"];
 const VALLEY = ["kathmandu", "lalitpur", "bhaktapur"];
+const SATELLITE_SRC = "/geo/satellite-nepal-2025.jpg";
 
 export interface NepalMapProps {
   geo: GeoData;
@@ -104,6 +107,10 @@ export function NepalMap({
   const dragStart = useRef<{ x: number; y: number } | null>(null);
   const [k, setK] = useState(1);
   const [mounted, setMounted] = useState(false);
+  const satellite = usePrefs((s) => s.satellite);
+  const setSatellite = usePrefs((s) => s.setSatellite);
+  const countryClipId = `naksa-country-${useId().replace(/:/g, "")}`;
+  const tr = (key: MsgKey) => translate(lang, key);
 
   const provinceById = useMemo(() => new Map(geo.provinces.map((p) => [p.id, p])), [geo.provinces]);
   const districtById = useMemo(() => new Map(geo.districts.map((d) => [d.id, d])), [geo.districts]);
@@ -439,7 +446,7 @@ export function NepalMap({
     <path
       key={p.id}
       d={p.path}
-      fill={tinted ? TINTS[i % TINTS.length] : "transparent"}
+      fill={!satellite && tinted ? TINTS[i % TINTS.length] : "transparent"}
       className={layer === "provinces" ? "province-hit" : "province-shape"}
       data-id={p.id}
       data-state={stateFor(p.id, "province")}
@@ -632,6 +639,7 @@ export function NepalMap({
     <div
       className={`map-stage ${borders === "none" ? "is-borderless" : ""} ${className ?? ""}`}
       data-zoomed={k > 1.35 ? "true" : undefined}
+      data-satellite={satellite ? "true" : undefined}
     >
       <svg
         ref={svgRef}
@@ -645,6 +653,9 @@ export function NepalMap({
         }}
       >
         <defs>
+          <clipPath id={countryClipId}>
+            <path d={geo.country.path} />
+          </clipPath>
           <pattern id="naksa-contour" width="90" height="90" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
             <path d="M-10 28 Q 22 14 45 28 T 100 28" fill="none" stroke="rgba(28,43,90,0.055)" strokeWidth="1" />
             <path d="M-10 54 Q 22 40 45 54 T 100 54" fill="none" stroke="rgba(28,43,90,0.045)" strokeWidth="1" />
@@ -652,9 +663,23 @@ export function NepalMap({
           </pattern>
         </defs>
 
-        <rect x="-400" y="-300" width="1800" height="1200" fill="url(#naksa-contour)" aria-hidden="true" />
+        {!satellite ? (
+          <rect x="-400" y="-300" width="1800" height="1200" fill="url(#naksa-contour)" aria-hidden="true" />
+        ) : null}
 
         <g ref={groupRef} className="map-layer">
+          {satellite ? (
+            <g clipPath={`url(#${countryClipId})`} aria-hidden="true" pointerEvents="none">
+              <image
+                href={SATELLITE_SRC}
+                x="0"
+                y="0"
+                width={geo.meta.width}
+                height={geo.meta.height}
+                preserveAspectRatio="none"
+              />
+            </g>
+          ) : null}
           <path d={geo.country.path} className="country-shape" aria-hidden="true" />
 
           <g aria-hidden={layer !== "provinces"}>
@@ -665,7 +690,11 @@ export function NepalMap({
             {districtPaths}
           </g>
 
-          {localPaths ? <g aria-hidden={layer !== "local"}>{localPaths}</g> : null}
+          {localPaths ? (
+            <g aria-hidden={layer !== "local"} clipPath={`url(#${countryClipId})`}>
+              {localPaths}
+            </g>
+          ) : null}
 
           {linePaths.length ? <g aria-hidden={!isLineLayer}>{linePaths}</g> : null}
 
@@ -741,6 +770,44 @@ export function NepalMap({
           ) : null}
         </g>
       </svg>
+
+      <div className="map-controls" role="group" aria-label={tr("map.controls")}>
+        <button type="button" onClick={() => zoomBy(1.5)} aria-label={tr("map.zoomIn")} title={tr("map.zoomIn")}>
+          <Plus size={18} aria-hidden="true" />
+        </button>
+        <button type="button" onClick={() => zoomBy(1 / 1.5)} aria-label={tr("map.zoomOut")} title={tr("map.zoomOut")}>
+          <Minus size={18} aria-hidden="true" />
+        </button>
+        <button type="button" onClick={resetZoom} aria-label={tr("map.reset")} title={tr("map.reset")}>
+          <RotateCcw size={16} aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          className={satellite ? "is-active" : undefined}
+          aria-pressed={satellite}
+          onClick={() => setSatellite(!satellite)}
+          aria-label={satellite ? tr("map.atlas") : tr("map.satellite")}
+          title={satellite ? tr("map.atlas") : tr("map.satellite")}
+        >
+          {satellite ? <MapIcon size={17} aria-hidden="true" /> : <Satellite size={17} aria-hidden="true" />}
+        </button>
+      </div>
+
+      {satellite ? (
+        <p className="map-credit">
+          <a href="https://cloudless.eox.at/" target="_blank" rel="noopener noreferrer">
+            {tr("map.credit")}
+          </a>
+          {" · "}
+          <a
+            href="https://creativecommons.org/licenses/by-nc-sa/4.0/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            CC BY-NC-SA 4.0
+          </a>
+        </p>
+      ) : null}
 
       {showInset && valleyBox && (
         <div className="map-inset">

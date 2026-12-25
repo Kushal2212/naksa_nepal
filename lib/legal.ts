@@ -57,21 +57,21 @@ export const legalDocs: Record<LegalSlug, LegalDoc> = {
         "हामी को हौं",
         [
           "Naksa is a free geography game about Nepal. It is operated by Kushal Dahal, an individual based in Nepal. In this policy, “we”, “us” and “our” mean Kushal Dahal, and “Naksa” means this website and its game, map and learning content.",
-          "Naksa is an independent project. It is not affiliated with, endorsed by, or operated by the Government of Nepal, the Survey Department, OCHA, GeoNames, Open Knowledge Nepal, City Population or OpenStreetMap.",
+          "Naksa is an independent project. It is not affiliated with, endorsed by, or operated by the Government of Nepal, the Survey Department, OCHA, GeoNames, Open Knowledge Nepal, City Population, EOX IT Services GmbH or OpenStreetMap.",
         ],
         [
           "नक्सा नेपालको भूगोल सिक्न बनाइएको निःशुल्क खेल हो। यो नेपालमा बस्ने व्यक्ति कुशल दाहालद्वारा सञ्चालित छ। यो नीतिमा “हामी” वा “हाम्रो” भन्नाले कुशल दाहाललाई जनाउँछ, र “नक्सा” भन्नाले यो वेबसाइट तथा यसको खेल, नक्सा र सिकाइ सामग्रीलाई जनाउँछ।",
-          "नक्सा स्वतन्त्र परियोजना हो। यो नेपाल सरकार, नापी विभाग, OCHA, GeoNames, Open Knowledge Nepal, City Population वा OpenStreetMapसँग सम्बद्ध, अनुमोदित वा तिनीहरूद्वारा सञ्चालित होइन।",
+          "नक्सा स्वतन्त्र परियोजना हो। यो नेपाल सरकार, नापी विभाग, OCHA, GeoNames, Open Knowledge Nepal, City Population, EOX IT Services GmbH वा OpenStreetMapसँग सम्बद्ध, अनुमोदित वा तिनीहरूद्वारा सञ्चालित होइन।",
         ]
       ),
       section(
         "What this policy covers",
         "यो नीतिको दायरा",
         [
-          "This policy covers your use of Naksa and any message you send to the contact address below. It does not cover third-party websites we link to, including kushal-dahal.com.np. Those sites have their own privacy policies.",
+          "This policy covers your use of Naksa and any message you send to the contact address below. It does not cover third-party websites we link to, including kushal-dahal.com.np, cloudless.eox.at and creativecommons.org. Those sites have their own privacy policies.",
         ],
         [
-          "यो नीति नक्साको प्रयोग र तल दिइएको सम्पर्क ठेगानामा तपाईंले पठाउनुभएको सन्देशमा लागू हुन्छ। हामीले लिङ्क गरेका तेस्रो पक्षका वेबसाइट, जस्तै kushal-dahal.com.np, मा यो लागू हुँदैन। तिनका आफ्नै गोपनीयता नीति हुन्छन्।",
+          "यो नीति नक्साको प्रयोग र तल दिइएको सम्पर्क ठेगानामा तपाईंले पठाउनुभएको सन्देशमा लागू हुन्छ। हामीले लिङ्क गरेका तेस्रो पक्षका वेबसाइट, जस्तै kushal-dahal.com.np, cloudless.eox.at र creativecommons.org, मा यो लागू हुँदैन। तिनका आफ्नै गोपनीयता नीति हुन्छन्।",
         ]
       ),
       section(
@@ -90,11 +90,11 @@ export const legalDocs: Record<LegalSlug, LegalDoc> = {
         "What is stored on your device",
         "तपाईंको यन्त्रमा के राखिन्छ",
         [
-          "Naksa saves a few preferences in your browser’s local storage so the site remembers them: your language (English or Nepali), whether map labels are on, your game statistics and weak spots, and your privacy choice. This information stays on your device. We do not receive it, and it is not linked to your identity.",
+          "Naksa saves a few preferences in your browser’s local storage so the site remembers them: your language (English or Nepali), whether map labels are on, whether the satellite map view is on, your game statistics and weak spots, and your privacy choice. This information stays on your device. We do not receive it, and it is not linked to your identity.",
           "You can clear it at any time using “Reset stats”, the privacy settings, or your browser’s site-data controls. Clearing it may reset your progress and language.",
         ],
         [
-          "नक्साले केही प्राथमिकता तपाईंको ब्राउजरको स्थानीय भण्डारणमा राख्छ, ताकि साइटले तिनलाई सम्झिराखोस्: तपाईंको भाषा (अङ्ग्रेजी वा नेपाली), नक्साका लेबल देखाउने वा नदेखाउने, तपाईंको खेल तथ्याङ्क र कमजोर विषय, र तपाईंको गोपनीयता छनोट। यी जानकारी तपाईंको यन्त्रमै रहन्छन्। हामीसम्म पुग्दैनन् र तपाईंको परिचयसँग जोडिँदैनन्।",
+          "नक्साले केही प्राथमिकता तपाईंको ब्राउजरको स्थानीय भण्डारणमा राख्छ, ताकि साइटले तिनलाई सम्झिराखोस्: तपाईंको भाषा (अङ्ग्रेजी वा नेपाली), नक्साका लेबल देखाउने वा नदेखाउने, स्याटलाइट नक्सा दृश्य देखाउने वा नदेखाउने, तपाईंको खेल तथ्याङ्क र कमजोर विषय, र तपाईंको गोपनीयता छनोट। यी जानकारी तपाईंको यन्त्रमै रहन्छन्। हामीसम्म पुग्दैनन् र तपाईंको परिचयसँग जोडिँदैनन्।",
           "तपाईं “तथ्याङ्क मेटाउनुहोस्”, गोपनीयता सेटिङ वा ब्राउजरको साइट-डेटा नियन्त्रण प्रयोग गरेर यी जुनसुकै बेला मेटाउन सक्नुहुन्छ। मेटाउँदा तपाईंको प्रगति र भाषा पुनः सेट हुन सक्छ।",
         ]
       ),
@@ -302,11 +302,11 @@ export const legalDocs: Record<LegalSlug, LegalDoc> = {
         "Third-party data and attribution",
         "तेस्रो पक्षको डेटा र श्रेय",
         [
-          "Map boundaries: OCHA / HDX, derived from the Survey Department of Nepal, CC BY 3.0 IGO. Local level boundaries: Open Knowledge Nepal Local Boundaries, CC BY 4.0. Local level names: Thomas Brinkhoff, City Population, CC BY 4.0. Place coordinates: GeoNames, CC BY 4.0. Rivers and highways: © OpenStreetMap contributors, ODbL 1.0. These datasets remain subject to their own licences and attribution requirements.",
+          "Map boundaries: OCHA / HDX, derived from the Survey Department of Nepal, CC BY 3.0 IGO. Local level boundaries: Open Knowledge Nepal Local Boundaries, CC BY 4.0. Local level names: Thomas Brinkhoff, City Population, CC BY 4.0. Place coordinates: GeoNames, CC BY 4.0. Rivers and highways: © OpenStreetMap contributors, ODbL 1.0. Optional satellite imagery: EOxCloudless 2025 by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2025), CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/), cropped and resampled for the map. Source: https://cloudless.eox.at. These datasets and the satellite basemap remain subject to their own licences and attribution requirements.",
           "Nothing in these terms restricts rights you have under those licences.",
         ],
         [
-          "नक्साका सीमारेखा: OCHA / HDX, नेपाल नापी विभागमा आधारित, CC BY 3.0 IGO। स्थानीय तहका सीमारेखा: Open Knowledge Nepal Local Boundaries, CC BY 4.0। स्थानीय तहका नाम: Thomas Brinkhoff, City Population, CC BY 4.0। ठाउँका निर्देशाङ्क: GeoNames, CC BY 4.0। नदी र राजमार्ग: © OpenStreetMap contributors, ODbL 1.0। यी संग्रहहरू तिनका आफ्नै अनुमतिपत्र र श्रेय आवश्यकताअधीन रहन्छन्।",
+          "नक्साका सीमारेखा: OCHA / HDX, नेपाल नापी विभागमा आधारित, CC BY 3.0 IGO। स्थानीय तहका सीमारेखा: Open Knowledge Nepal Local Boundaries, CC BY 4.0। स्थानीय तहका नाम: Thomas Brinkhoff, City Population, CC BY 4.0। ठाउँका निर्देशाङ्क: GeoNames, CC BY 4.0। नदी र राजमार्ग: © OpenStreetMap contributors, ODbL 1.0। वैकल्पिक उपग्रह तस्बिर: EOxCloudless 2025, EOX IT Services GmbH (परिमार्जित Copernicus Sentinel डेटा 2025), CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/), नक्साका लागि काटिएको र आकार बदलेको। स्रोत: https://cloudless.eox.at। यी संग्रहहरू र उपग्रह नक्सा तिनका आफ्नै अनुमतिपत्र र श्रेय आवश्यकताअधीन रहन्छन्।",
           "यी सर्तहरूले ती अनुमतिपत्रअन्तर्गत तपाईंलाई प्राप्त अधिकारहरूमा कुनै बन्देज लगाउँदैन।",
         ]
       ),
@@ -368,10 +368,10 @@ export const legalDocs: Record<LegalSlug, LegalDoc> = {
         "External links",
         "बाह्य लिङ्क",
         [
-          "Naksa links to external sites such as kushal-dahal.com.np. We do not control them and are not responsible for their content, policies or availability.",
+          "Naksa links to external sites such as kushal-dahal.com.np, cloudless.eox.at and creativecommons.org. We do not control them and are not responsible for their content, policies or availability.",
         ],
         [
-          "नक्सामा kushal-dahal.com.np जस्ता बाह्य साइटको लिङ्क छ। तिनलाई हामी नियन्त्रण गर्दैनौं र तिनको सामग्री, नीति वा उपलब्धताका लागि जिम्मेवार छैनौं।",
+          "नक्सामा kushal-dahal.com.np, cloudless.eox.at र creativecommons.org जस्ता बाह्य साइटको लिङ्क छ। तिनलाई हामी नियन्त्रण गर्दैनौं र तिनको सामग्री, नीति वा उपलब्धताका लागि जिम्मेवार छैनौं।",
         ]
       ),
       section(
@@ -482,12 +482,12 @@ export const legalDocs: Record<LegalSlug, LegalDoc> = {
           "यी मान हाम्रो सर्भरमा पठाइँदैनन् र अरू वेबसाइटले पढ्न सक्दैनन्। तपाईंले मेटाउनुभएसम्म ती तपाईंको ब्राउजरमै रहन्छन्।",
         ],
         [
-          "naksa-prefs — your language (English or Nepali) and whether map labels are shown. Functional; set when you change a preference.",
+          "naksa-prefs — your language (English or Nepali), whether map labels are shown and whether the satellite view is on. Functional; set when you change a preference.",
           "naksa-stats — your local game record, accuracy and weak spots. Functional; set when you play.",
           "naksa-consent — your privacy choice and the policy version you saw. Necessary to remember your choice.",
         ],
         [
-          "naksa-prefs — तपाईंको भाषा (अङ्ग्रेजी वा नेपाली) र नक्साका लेबल देखाउने वा नदेखाउने। कार्यात्मक; प्राथमिकता बदल्दा सेट हुन्छ।",
+          "naksa-prefs — तपाईंको भाषा (अङ्ग्रेजी वा नेपाली), नक्साका लेबल देखाउने वा नदेखाउने र स्याटलाइट दृश्य खुला वा बन्द। कार्यात्मक; प्राथमिकता बदल्दा सेट हुन्छ।",
           "naksa-stats — तपाईंको स्थानीय खेल रेकर्ड, शुद्धता र कमजोर विषय। कार्यात्मक; खेल्दा सेट हुन्छ।",
           "naksa-consent — तपाईंको गोपनीयता छनोट र देख्नुभएको नीतिको संस्करण। छनोट सम्झिराख्न आवश्यक।",
         ]
@@ -506,10 +506,10 @@ export const legalDocs: Record<LegalSlug, LegalDoc> = {
         "Third-party embeds and links",
         "तेस्रो पक्षका इम्बेड र लिङ्क",
         [
-          "Naksa does not embed third-party cookies or trackers. Links to external sites (for example kushal-dahal.com.np) are ordinary links; those sites may set their own cookies after you click them.",
+          "Naksa does not embed third-party cookies or trackers. The optional satellite view uses an image hosted on Naksa’s own site, so switching it on does not contact an external imagery provider. Links to external sites (for example kushal-dahal.com.np, cloudless.eox.at and creativecommons.org) are ordinary links; those sites may set their own cookies after you click them.",
         ],
         [
-          "नक्साले तेस्रो पक्षका कुकी वा ट्र्याकर इम्बेड गर्दैन। बाह्य साइट (जस्तै kushal-dahal.com.np) का लिङ्क सामान्य लिङ्क हुन्; ती साइटले तपाईंले क्लिक गरेपछि आफ्नै कुकी सेट गर्न सक्छन्।",
+          "नक्साले तेस्रो पक्षका कुकी वा ट्र्याकर इम्बेड गर्दैन। वैकल्पिक स्याटलाइट दृश्य नक्साकै साइटमा राखिएको तस्बिर प्रयोग गर्छ, त्यसैले यो खोल्दा बाह्य तस्बिर प्रदायकसँग सम्पर्क हुँदैन। बाह्य साइट (जस्तै kushal-dahal.com.np, cloudless.eox.at र creativecommons.org) का लिङ्क सामान्य लिङ्क हुन्; ती साइटले तपाईंले क्लिक गरेपछि आफ्नै कुकी सेट गर्न सक्छन्।",
         ]
       ),
       section(

@@ -34,6 +34,17 @@ and served at `/fonts/OFL.txt`.
 - **Rivers and highways** — © OpenStreetMap contributors.
   Licensed under the **Open Database License (ODbL) 1.0**.
   <https://www.openstreetmap.org/copyright>
+- **Optional satellite imagery view** — *EOxCloudless 2025* by EOX IT Services
+  GmbH (Contains modified Copernicus Sentinel data 2025). Licensed under
+  **CC BY-NC-SA 4.0**. <https://cloudless.eox.at/>
+  <https://creativecommons.org/licenses/by-nc-sa/4.0/>
+  The file `public/geo/satellite-nepal-2025.jpg` is a cropped and resampled
+  derivative of that imagery, aligned to Naksa's map projection, and is offered
+  under the same CC BY-NC-SA 4.0 licence. The required attribution, “EOxCloudless
+  https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus
+  Sentinel data 2025)”, is shown on the map while the satellite view is on. The
+  imagery is non-commercial: a commercial licence from EOX would be needed if
+  Naksa ever introduced paid features.
 
 The geometry in `public/geo` is simplified and projected at build time for the
 game. It remains subject to the source licences above. Boundaries are for study

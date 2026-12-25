@@ -39,6 +39,7 @@ next-registry.json*
 # Ignore big data files
 /public/geo/*
 !/public/geo/meta.json
+!/public/geo/satellite-nepal-2025.jpg
 
 # Python cache from scripts/extract-lines.py
 __pycache__/

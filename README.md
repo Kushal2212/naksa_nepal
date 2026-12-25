@@ -1,11 +1,13 @@
 # Naksa
 
 A free bilingual (English / नेपाली) geography game about Nepal: seven provinces,
-77 districts, 753 local levels, headquarters, provincial capitals, rivers and highways.
+77 districts, 753 local levels, headquarters, provincial capitals, rivers and
+highways, with an optional satellite basemap.
 
 Built with Next.js 16 (App Router), TypeScript, Tailwind CSS v4, Zustand,
 d3-zoom and GSAP. The map geometry is generated at build time; the browser only
-draws precomputed SVG paths.
+draws precomputed SVG paths, plus one self-hosted JPEG when satellite view is
+switched on.
 
 ## Local development
 
@@ -67,8 +69,11 @@ npm run build
 ## Privacy and consent
 
 - No accounts, payments, advertising, analytics or tracking.
-- No cookies. Preferences, game stats and the consent choice live in
-  `localStorage` under `naksa-prefs`, `naksa-stats` and `naksa-consent`.
+- No cookies. Preferences (language, labels, satellite view), game stats and the
+  consent choice live in `localStorage` under `naksa-prefs`, `naksa-stats` and
+  `naksa-consent`.
+- The satellite basemap is served from this site (`public/geo/satellite-nepal-2025.jpg`),
+  so switching it on makes no third-party request and needs no CSP change.
 - The consent banner records a necessary-storage choice. Optional analytics and
   marketing categories are shown as “not used” and are disabled.
 - If analytics is ever added, gate it with `hasConsent("analytics")` from
@@ -86,6 +91,11 @@ Contact and grievance address: `dahalkushal2212@gmail.com`.
   of Nepal — CC BY 3.0 IGO.
 - Local level boundaries: Open Knowledge Nepal, Local Boundaries — CC BY 4.0.
 - Local level names and status: Thomas Brinkhoff, City Population — CC BY 4.0.
+- Optional satellite imagery: *EOxCloudless 2025* by EOX IT Services GmbH
+  (Contains modified Copernicus Sentinel data 2025) — CC BY-NC-SA 4.0. The
+  local file is a cropped and resampled derivative under the same licence,
+  credit is shown on the map, and the non-commercial licence means paid
+  features would require an EOX commercial licence or a different image.
 - Place coordinates: GeoNames — CC BY 4.0.
 - Rivers and highways: © OpenStreetMap contributors — ODbL 1.0.
 - Fonts: Mukta and Yatra One — SIL Open Font License 1.1. The licence text is at
@@ -94,6 +104,9 @@ Contact and grievance address: `dahalkushal2212@gmail.com`.
 
 Local level geometry and names are prepared in `data/raw/local-levels.geojson`
 (753 features; the two duplicate source polygons are stored as MultiPolygons
-and protected areas are excluded). See `THIRD_PARTY_NOTICES.md` for links and
-full attribution. Boundaries are for study, not navigation, legal or
+and protected areas are excluded). The satellite JPEG is tracked (an exception
+in `.gitignore`) and can be regenerated manually with
+`node scripts/build-satellite.mjs` (needs network access and `sharp`; it is not
+part of `npm run build`). See `THIRD_PARTY_NOTICES.md` for links and full
+attribution. Boundaries are for study, not navigation, legal or
 administrative use.

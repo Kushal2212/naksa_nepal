@@ -62,6 +62,8 @@ export type MsgKey =
   | "common.mainNav" | "common.home" | "common.skip"
   | "common.km" | "common.points"
   | "common.districts" | "common.capital" | "common.hq" | "common.length"
+  | "map.controls" | "map.zoomIn" | "map.zoomOut" | "map.reset"
+  | "map.satellite" | "map.atlas" | "map.credit"
 
 type Dict = Record<MsgKey, string>;
 
@@ -105,7 +107,7 @@ export const messages: Record<Lang, Dict> = {
 
     "home.dataTitle": "Where the map comes from",
     "home.data":
-      "Boundaries from OCHA / HDX, derived from the Survey Department of Nepal. Local level boundaries from Open Knowledge Nepal Local Boundaries; local level names from City Population. Place coordinates from GeoNames. Rivers and highways from OpenStreetMap, © OpenStreetMap contributors. Outer edges follow the datasets as published.",
+      "Boundaries from OCHA / HDX, derived from the Survey Department of Nepal. Local level boundaries from Open Knowledge Nepal Local Boundaries; local level names from City Population. Place coordinates from GeoNames. Rivers and highways from OpenStreetMap, © OpenStreetMap contributors. The optional satellite view uses EOxCloudless 2025 by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2025), served from this site. Outer edges follow the datasets as published.",
     "home.dataCta": "Read the data notes",
 
     "layer.provinces": "Provinces",
@@ -266,21 +268,21 @@ export const messages: Record<Lang, Dict> = {
       "Rivers are drawn from OpenStreetMap waterways tagged as rivers, merged by name into a curated set of major courses. Highways come from OpenStreetMap roads carrying a national highway name, including the Mahendra, Prithvi, Araniko, Tribhuvan and mid-hill routes. The geometry is simplified for the game; alignments change on the ground and this is not a navigational map.",
     "about.licenceTitle": "Licences",
     "about.licence":
-      "Boundary data: CC BY 3.0 IGO, OCHA / Survey Department of Nepal. Local level boundaries: CC BY 4.0, Open Knowledge Nepal Local Boundaries. Local level names: CC BY 4.0, Thomas Brinkhoff / City Population. Place coordinates: GeoNames, CC BY 4.0. Rivers and highways: © OpenStreetMap contributors, ODbL 1.0. Map rendering and game code are original.",
+      "Boundary data: CC BY 3.0 IGO, OCHA / Survey Department of Nepal. Local level boundaries: CC BY 4.0, Open Knowledge Nepal Local Boundaries. Local level names: CC BY 4.0, Thomas Brinkhoff / City Population. Place coordinates: GeoNames, CC BY 4.0. Rivers and highways: © OpenStreetMap contributors, ODbL 1.0. Optional satellite imagery: EOxCloudless 2025 by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2025), CC BY-NC-SA 4.0, cropped and resampled for the map. Map rendering and game code are original.",
     "about.fontsTitle": "Fonts and copyright",
     "about.fonts":
       "Mukta, Copyright (c) 2014 Girish Dalvi / Ek Type, and Yatra One, Copyright 2014 The Yatra Project Authors. Both are used under the SIL Open Font License 1.1; the licence text is in /fonts/OFL.txt. Site code and original artwork are © Kushal Dahal 2026.",
     "about.independent":
-      "Naksa is an independent project. It is not affiliated with, endorsed by, or operated by the Government of Nepal, the Survey Department, OCHA, GeoNames, Open Knowledge Nepal, City Population or OpenStreetMap.",
+      "Naksa is an independent project. It is not affiliated with, endorsed by, or operated by the Government of Nepal, the Survey Department, OCHA, GeoNames, Open Knowledge Nepal, City Population, EOX IT Services GmbH or OpenStreetMap.",
     "about.buildTitle": "How it is built",
     "about.build":
       "Next.js, TypeScript, Tailwind CSS, Zustand, d3-zoom and GSAP. Geometry is simplified and projected at build time; the browser only draws precomputed paths.",
     "about.scopeTitle": "Scope",
     "about.scope":
-      "This release covers provinces, districts, all 753 local levels, headquarters, provincial capitals, major rivers and national highways, with Find it and Name it. Pin drop is available for the point layers. The Pair it card round is still to come; it is deliberately absent rather than half-made.",
+      "This release covers provinces, districts, all 753 local levels, headquarters, provincial capitals, major rivers and national highways, with Find it and Name it. Pin drop is available for the point layers, and the map can be switched to satellite imagery. The Pair it card round is still to come; it is deliberately absent rather than half-made.",
 
     "footer.note": "A map is a way of remembering.",
-    "footer.data": "Boundaries: OCHA / Survey Department of Nepal. Local levels: Open Knowledge Nepal / City Population. Places: GeoNames. Rivers and highways: © OpenStreetMap contributors.",
+    "footer.data": "Boundaries: OCHA / Survey Department of Nepal. Local levels: Open Knowledge Nepal / City Population. Places: GeoNames. Rivers and highways: © OpenStreetMap contributors. Satellite imagery: EOxCloudless © EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2025), CC BY-NC-SA 4.0.",
     "footer.credit": "kushal-dahal.com.np",
     "footer.legal": "Legal",
     "footer.copyright": "© 2026 Naksa · Kushal Dahal. Original code and artwork.",
@@ -323,6 +325,15 @@ export const messages: Record<Lang, Dict> = {
     "common.capital": "Capital",
     "common.hq": "HQ",
     "common.length": "Length",
+
+    "map.controls": "Map controls",
+    "map.zoomIn": "Zoom in",
+    "map.zoomOut": "Zoom out",
+    "map.reset": "Reset map view",
+    "map.satellite": "Show satellite imagery",
+    "map.atlas": "Back to the drawn map",
+    "map.credit":
+      "EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2025)",
   },
   ne: {
     "nav.play": "खेल्नुहोस्",
@@ -363,7 +374,7 @@ export const messages: Record<Lang, Dict> = {
 
     "home.dataTitle": "नक्सा कहाँबाट आयो",
     "home.data":
-      "सीमारेखा OCHA / HDX बाट, नेपाल नापी विभागमा आधारित। स्थानीय तहका सीमारेखा Open Knowledge Nepal Local Boundaries बाट र नामहरू City Population बाट। ठाउँका निर्देशाङ्क GeoNames बाट। नदी र राजमार्ग OpenStreetMap बाट, © OpenStreetMap contributors। बाहिरी किनारा प्रकाशित संग्रहअनुसार।",
+      "सीमारेखा OCHA / HDX बाट, नेपाल नापी विभागमा आधारित। स्थानीय तहका सीमारेखा Open Knowledge Nepal Local Boundaries बाट र नामहरू City Population बाट। ठाउँका निर्देशाङ्क GeoNames बाट। नदी र राजमार्ग OpenStreetMap बाट, © OpenStreetMap contributors। वैकल्पिक स्याटलाइट दृश्यमा EOX IT Services GmbH को EOxCloudless 2025 (परिमार्जित Copernicus Sentinel डेटा 2025) प्रयोग हुन्छ, जो यही साइटबाट दिइन्छ। बाहिरी किनारा प्रकाशित संग्रहअनुसार।",
     "home.dataCta": "डेटा टिप्पणी पढ्नुहोस्",
 
     "layer.provinces": "प्रदेश",
@@ -524,21 +535,21 @@ export const messages: Record<Lang, Dict> = {
       "नदीहरू OpenStreetMap का नदी वर्गका जलमार्गबाट लिएर नामअनुसार मुख्य धारामा मिलाइएका छन्। राजमार्गहरू राष्ट्रिय राजमार्गको नाम भएका OpenStreetMap सडकबाट आएका छन् — महेन्द्र, पृथ्वी, अरनिको, त्रिभुवन र मध्यपहाडी मार्गलगायत। खेलका लागि ज्यामिति सरल बनाइएको छ; जमिनमा मार्ग परिवर्तन हुन सक्छन् र यो नक्सा यात्राका लागि होइन।",
     "about.licenceTitle": "अनुमतिपत्र",
     "about.licence":
-      "सीमा डेटा: CC BY 3.0 IGO, OCHA / नेपाल नापी विभाग। स्थानीय तहका सीमारेखा: CC BY 4.0, Open Knowledge Nepal Local Boundaries। स्थानीय तहका नाम: CC BY 4.0, Thomas Brinkhoff / City Population। ठाउँका निर्देशाङ्क: GeoNames, CC BY 4.0। नदी र राजमार्ग: © OpenStreetMap contributors, ODbL 1.0। नक्सा र खेलको कोड मौलिक हो।",
+      "सीमा डेटा: CC BY 3.0 IGO, OCHA / नेपाल नापी विभाग। स्थानीय तहका सीमारेखा: CC BY 4.0, Open Knowledge Nepal Local Boundaries। स्थानीय तहका नाम: CC BY 4.0, Thomas Brinkhoff / City Population। ठाउँका निर्देशाङ्क: GeoNames, CC BY 4.0। नदी र राजमार्ग: © OpenStreetMap contributors, ODbL 1.0। वैकल्पिक उपग्रह तस्बिर: EOxCloudless 2025, EOX IT Services GmbH (परिमार्जित Copernicus Sentinel डेटा 2025), CC BY-NC-SA 4.0, नक्साका लागि काटिएको र आकार बदलेको। नक्सा र खेलको कोड मौलिक हो।",
     "about.fontsTitle": "फन्ट र प्रतिलिपि अधिकार",
     "about.fonts":
       "मुक्ता, प्रतिलिपि अधिकार (c) २०१४ गिरीश दलवी / एक टाइप, र यात्रा वान, प्रतिलिपि अधिकार २०१४ यात्रा परियोजना लेखकहरू। दुवै SIL Open Font License 1.1 अन्तर्गत प्रयोग गरिएका छन्; अनुमतिपत्रको पाठ /fonts/OFL.txt मा छ। साइटको कोड र मौलिक कलाकृति © कुशल दाहाल २०२६।",
     "about.independent":
-      "नक्सा स्वतन्त्र परियोजना हो। यो नेपाल सरकार, नापी विभाग, OCHA, GeoNames, Open Knowledge Nepal, City Population वा OpenStreetMapसँग सम्बद्ध, अनुमोदित वा तिनीहरूद्वारा सञ्चालित होइन।",
+      "नक्सा स्वतन्त्र परियोजना हो। यो नेपाल सरकार, नापी विभाग, OCHA, GeoNames, Open Knowledge Nepal, City Population, EOX IT Services GmbH वा OpenStreetMapसँग सम्बद्ध, अनुमोदित वा तिनीहरूद्वारा सञ्चालित होइन।",
     "about.buildTitle": "कसरी बनेको",
     "about.build":
       "Next.js, TypeScript, Tailwind CSS, Zustand, d3-zoom र GSAP। ज्यामिति बिल्डको समयमै सरल र प्रक्षेपण गरिन्छ; ब्राउजरले तयार पथ मात्र कोर्छ।",
     "about.scopeTitle": "दायरा",
     "about.scope":
-      "यो संस्करणमा प्रदेश, जिल्ला, सबै ७५३ स्थानीय तह, सदरमुकाम, प्रदेश राजधानी, मुख्य नदी र राष्ट्रिय राजमार्ग छन्, र खोज्नुहोस् तथा नाम लेख्नुहोस् खेल्न सकिन्छ। बिन्दु तहका लागि पिन राख्नुहोस् पनि उपलब्ध छ। जोडी मिलाउने कार्ड खेल अझै बाँकी छ; अधुरा रूपमा राखिएको छैन।",
+      "यो संस्करणमा प्रदेश, जिल्ला, सबै ७५३ स्थानीय तह, सदरमुकाम, प्रदेश राजधानी, मुख्य नदी र राष्ट्रिय राजमार्ग छन्, र खोज्नुहोस् तथा नाम लेख्नुहोस् खेल्न सकिन्छ। बिन्दु तहका लागि पिन राख्नुहोस् पनि उपलब्ध छ, र नक्सालाई उपग्रह तस्बिरमा बदल्न सकिन्छ। जोडी मिलाउने कार्ड खेल अझै बाँकी छ; अधुरा रूपमा राखिएको छैन।",
 
     "footer.note": "नक्सा सम्झने एक तरिका हो।",
-    "footer.data": "सीमा: OCHA / नेपाल नापी विभाग। स्थानीय तह: Open Knowledge Nepal / City Population। ठाउँ: GeoNames। नदी र राजमार्ग: © OpenStreetMap contributors।",
+    "footer.data": "सीमा: OCHA / नेपाल नापी विभाग। स्थानीय तह: Open Knowledge Nepal / City Population। ठाउँ: GeoNames। नदी र राजमार्ग: © OpenStreetMap contributors। उपग्रह तस्बिर: EOxCloudless © EOX IT Services GmbH (परिमार्जित Copernicus Sentinel डेटा 2025), CC BY-NC-SA 4.0।",
     "footer.credit": "kushal-dahal.com.np",
     "footer.legal": "कानुनी",
     "footer.copyright": "© २०२६ नक्सा · कुशल दाहाल। मौलिक कोड र कलाकृति।",
@@ -581,6 +592,15 @@ export const messages: Record<Lang, Dict> = {
     "common.capital": "राजधानी",
     "common.hq": "सदरमुकाम",
     "common.length": "लम्बाइ",
+
+    "map.controls": "नक्सा नियन्त्रण",
+    "map.zoomIn": "ठूलो पार्नुहोस्",
+    "map.zoomOut": "सानो पार्नुहोस्",
+    "map.reset": "नक्सा दृश्य रिसेट गर्नुहोस्",
+    "map.satellite": "स्याटलाइट तस्बिर देखाउनुहोस्",
+    "map.atlas": "नक्सी दृश्यमा फर्कनुहोस्",
+    "map.credit":
+      "EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2025)",
   },
 };
 
